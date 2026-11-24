@@ -5,28 +5,28 @@
       "path": "SmoothUI",
       "protected_qml": true,
       "qml_count": 46,
-      "qrc_sha256": "d5372f8c75834142f971118c21449b5411a36cfc428533e30c79e10dd687f39f",
+      "qrc_sha256": "28372f6a1ddec20cbcf4557e0e5f99895dfe641581400e3511be164560c5ae8d",
       "target": "SmoothUI"
     },
     "SmoothUI.Controls": {
       "path": "SmoothUI/Controls",
       "protected_qml": true,
       "qml_count": 118,
-      "qrc_sha256": "cfdb865b18da48bc655ab1ddf791f65ff72c95cf9828698c9665bee89bb8402f",
+      "qrc_sha256": "8dd1d164305e6a5328e69102ca9b823eb214bfdf01386221c8b52b8455f83f48",
       "target": "SmoothUIControls"
     },
     "SmoothUI.impl": {
       "path": "SmoothUI/impl",
       "protected_qml": true,
       "qml_count": 2,
-      "qrc_sha256": "f4da39b90641a5ac74045737593f93538f21f889cf12f6788263d93718384b13",
+      "qrc_sha256": "99d9b2268fbac02f7cef073dff3b28bf825a77986cbf6a26fad9cee9b4ac78ae",
       "target": "SmoothUIImpl"
     },
     "SmoothUIDock": {
       "path": "SmoothUIDock",
       "protected_qml": true,
       "qml_count": 11,
-      "qrc_sha256": "75e4b5494f43ad0fd0231e0bf97be01cc7578ffb95ff15824ff5e50d277daf9e",
+      "qrc_sha256": "23e5e987ea5b036549e405e3421034863bd746f21f2e61233b1fce9be5fa8771",
       "target": "SmoothUIDock"
     }
   },
@@ -102,7 +102,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/ColorPicker.qml": {
       "path": "qml/SmoothUI/Controls/ColorPicker.qml",
-      "sha256": "be2abbb28710c160d33fba02093c692003c413a276ca6105695ce3872e809d64"
+      "sha256": "a6153eb6909f3605d69e4ed4760c97d1d74e1db3ee33face3f0e5c3292e90d41"
     },
     ":/qt/qml/SmoothUI/Controls/ColorResource.qml": {
       "path": "qml/SmoothUI/Controls/ColorResource.qml",

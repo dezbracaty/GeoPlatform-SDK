@@ -111,7 +111,7 @@ color: Colors.grey160
 Layout.topMargin: 10
 }
 Label{
-text: `RGB: (${Math.floor(desktop_item.color.r*255)},${Math.floor(desktop_item.color.g*255)},${Math.floor(desktop_item.color.b*255)})`
+text: `RGB: (${Math.round(desktop_item.color.r*255)},${Math.round(desktop_item.color.g*255)},${Math.round(desktop_item.color.b*255)})`
 font: Typography.caption
 color: Colors.white
 background: Rectangle{
@@ -199,10 +199,10 @@ accentColor: control.accentColor
 }
 }
 Component.onCompleted: {
-text_box_r.text = String(Math.floor(control.current.r * 255))
-text_box_g.text = String(Math.floor(control.current.g * 255))
-text_box_b.text = String(Math.floor(control.current.b * 255))
-text_box_a.text = String(Math.floor(control.current.a * 100))
+text_box_r.text = String(Math.round(control.current.r * 255))
+text_box_g.text = String(Math.round(control.current.g * 255))
+text_box_b.text = String(Math.round(control.current.b * 255))
+text_box_a.text = String(Math.round(control.current.a * 100))
 layout_color_hue.updateColor()
 dialog.open()
 }
@@ -246,10 +246,10 @@ layout_color_hue.colorValue = opacityColor
 updateColorText(opacityColor)
 }
 function updateColorText(color){
-text_box_r.text = String(Math.floor(color.r*255))
-text_box_g.text = String(Math.floor(color.g*255))
-text_box_b.text = String(Math.floor(color.b*255))
-text_box_a.text = String(Math.floor(color.a*100))
+text_box_r.text = String(Math.round(color.r*255))
+text_box_g.text = String(Math.round(color.g*255))
+text_box_b.text = String(Math.round(color.b*255))
+text_box_a.text = String(Math.round(color.a*100))
 var colorString = color.toString().slice(1)
 if(color.a===1){
 colorString = "FF"+colorString
