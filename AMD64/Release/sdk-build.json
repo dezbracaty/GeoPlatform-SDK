@@ -2,7 +2,7 @@
   "APP_SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "f433bea38979c75f6851528965c50cbc37369262"
+    "HEAD": "ede2cd323397bcbb03708023a8091b4b351db702"
   },
   "CMAKE_BUILD_TYPE": "Release",
   "CMAKE_CXX_COMPILER_ID": "MSVC",
@@ -57,16 +57,16 @@
   "SDK_FORMAT": 3,
   "SOURCE_INPUTS": {
     "OrcaSlicer": {
-      "content_sha256": "56c28ec78034b6d24ce74cf7015d02f97cb48ab5ab3d2c19cfaa6cfd746d2379",
+      "content_sha256": "742833b1529f4a52e89f2374f6b4c0a33f7938132c6bc3a0ce6bfa231267f2b4",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "ed89caeb720bc9deba899dd6396dd5ae3da4f6aa"
+      "revision": "70ea3ccd3f94b9c3bea115bf2af6051ac5730acd"
     },
     "SmoothUI": {
-      "content_sha256": "d4a83fb12cc42b7817ead1ca8e044c1897520a3e4d0f8f14cbaa313372ffa540",
+      "content_sha256": "7123f283cc20c15e8251ceed58df0a147b9d3f93b5a14a4ba9dc48bd57815e03",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "99d7edccb247baa3830e0cd383d476e418a4f59a"
+      "revision": "7d25e70d53c51167e6ff0692c43b96034c02f613"
     },
     "SmoothUIDock": {
       "content_sha256": "ca3c2b2cc877bda47154eff038537e0a4252c7358ada4ddc4771098868fc6157",
@@ -88,17 +88,17 @@
     "SmoothUIDock/KDDockWidgets": false
   },
   "SOURCE_REVISIONS": {
-    "OrcaSlicer": "ed89caeb720bc9deba899dd6396dd5ae3da4f6aa",
-    "SmoothUI": "99d7edccb247baa3830e0cd383d476e418a4f59a",
+    "OrcaSlicer": "70ea3ccd3f94b9c3bea115bf2af6051ac5730acd",
+    "SmoothUI": "7d25e70d53c51167e6ff0692c43b96034c02f613",
     "SmoothUIDock": "0ef2365585071f28ff6f584d272547958dc69022",
     "SmoothUIDock/KDDockWidgets": "b2d189c677e15c391999f56ebb3683a08cc86f63"
   },
   "SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "840493e6b187512624cc4669737966cc43370bfc",
+    "HEAD": "c7df4ddad8895648770f644c33cee093923dc772",
     "MERGE_HEAD": ""
   },
   "UI_BINARY_PACKAGE_VERSION": 1,
-  "UI_PACKAGE_SHA256": "28ed17325863f9723eca375e1d96e1273a163ffbd605ace704262cc9636dda83"
+  "UI_PACKAGE_SHA256": "75f122641f2923046c8347b1647359af4ba8250ebc86a94cc5d9f342de117ea5"
 }

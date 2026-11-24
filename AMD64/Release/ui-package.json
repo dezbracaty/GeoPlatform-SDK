@@ -5,30 +5,30 @@
       "path": "SmoothUI",
       "protected_qml": true,
       "qml_count": 46,
-      "qrc_sha256": "54e3da8d18760d0bd115dd831847a83f33960ba7bb1f03ac68b68d5fb6a0d5db",
+      "qrc_sha256": "f614d56327cf86185c3eb2c985f89c0d29122dc2eafac9742739e23a94a4e7d6",
       "target": "SmoothUI"
     },
     "SmoothUI.Controls": {
       "path": "SmoothUI/Controls",
       "protected_qml": true,
       "qml_count": 118,
-      "qrc_sha256": "62a42d924b8b31e3f3020c64b677b023a794377b5f20edd7fadd914adb63cca2",
-      "resource_qrc_sha256": "17a1b409bd7187d30f7f48d2426d0a46341c24fc2accae1bdf2c548704b201ea",
+      "qrc_sha256": "7ce8694098ddf1245969a92e974cf409946dbbe0e82c1c2b7b26519802ff7ad6",
+      "resource_qrc_sha256": "529d59f0956e2b052554220e4577dcc72e498e145074b17c66a4bfcf20e0eb74",
       "target": "SmoothUIControls"
     },
     "SmoothUI.impl": {
       "path": "SmoothUI/impl",
       "protected_qml": true,
       "qml_count": 2,
-      "qrc_sha256": "a10e29fd31c90ddf4a621c112ecc40bb1dbc33bd6f2d2b8b03e87da6a0fe8355",
-      "resource_qrc_sha256": "38470553c52a2db4bef2934a925bc079d6449a4027b498d2def4435cdf0fcb9e",
+      "qrc_sha256": "390b40ec60384285bd96fac43f6274d8e97e6373da5b740c658abb980f27fc3a",
+      "resource_qrc_sha256": "7aec2e9975bccccd2c9a8b66c69f34fb013c90feb810b292c1f13db2335b531c",
       "target": "SmoothUIImpl"
     },
     "SmoothUIDock": {
       "path": "SmoothUIDock",
       "protected_qml": true,
       "qml_count": 11,
-      "qrc_sha256": "a36f6ed64051d8b4c4a5a6ad5b9939d3556403196ed70877075705f18d515c68",
+      "qrc_sha256": "8aad9495a5fb5318bb7f661fc443333b618ce51baa7211017741806d8106e9c3",
       "target": "SmoothUIDock"
     }
   },
@@ -104,7 +104,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/ColorPicker.qml": {
       "path": "qml/SmoothUI/Controls/ColorPicker.qml",
-      "sha256": "b1d5d723c707902cc1347f8f6a9e782699cb9a602ba295117d926249904bf236"
+      "sha256": "5f6ebb233839aabf992694c9910d2f9d90f02d26667301766bfd5b7c3c6fd539"
     },
     ":/qt/qml/SmoothUI/Controls/ColorResource.qml": {
       "path": "qml/SmoothUI/Controls/ColorResource.qml",
