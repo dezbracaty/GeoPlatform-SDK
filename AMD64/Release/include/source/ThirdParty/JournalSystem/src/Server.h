@@ -12,11 +12,15 @@ class Server final : public QObject {
 public:
     explicit Server(QObject* parent = nullptr, quint16 port = 0);
     void sendFrame(const QByteArray& payload);
+    void keepCurrentClient(bool exclusive) { m_exclusiveClient = exclusive; }
     bool drainWrites(int timeoutMs = 1000);
     bool isListening() const { return m_server->isListening(); }
+    quint16 serverPort() const { return m_server->serverPort(); }
+    QString errorString() const { return m_server->errorString(); }
 
 signals:
     void frameReceived(const QByteArray& payload);
+    void clientDisconnected();
 
 private slots:
     void acceptConnection();
@@ -29,6 +33,7 @@ private:
     QTcpSocket* m_socket{nullptr};
     QByteArray m_buffer;
     qint64 m_pendingLength{-1};
+    bool m_exclusiveClient{false};
 };
 
 #endif // JOURNALSERVER_H
