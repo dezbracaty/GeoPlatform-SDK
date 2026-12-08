@@ -14,18 +14,19 @@
 #include <QList>
 #include <QPointer>
 #include <QRect>
+#include <QTimer>
 #include <QVariantMap>
 #include <QWindow>
 
 #include <functional>
+#include <memory>
 
 class QQuickWindow;
 class QQuickItem;
 class Server;
 
 // Application-side Journal service. It records and dispatches input, invokes
-// existing Actions, and exposes raw DB/screenshot data. Validation and replay
-// scheduling intentionally live in the Python caller.
+// existing Actions, and shares its script engine between file replay and RPC.
 class JOURNALSYSTEM_EXPORT JournalSystem final : public QObject {
     Q_OBJECT
     Q_PROPERTY(quint16 serverPort READ serverPort NOTIFY listeningChanged)
@@ -35,11 +36,12 @@ class JOURNALSYSTEM_EXPORT JournalSystem final : public QObject {
 
 public:
     using ActionInvoker = std::function<bool(
-        const QString&, const QVariantMap&, QString&)>;
+        const QString&, const QVariantMap&, const QString& sourceDirectory, QString&)>;
     using DbStateProvider = std::function<bool(
         const QString&, QByteArray&, QString&)>;
     using ScreenshotProvider = std::function<QImage()>;
     using ReplayPreparationHandler = std::function<bool(const QString&, QString&)>;
+    using FileReplayFinished = std::function<void(const QJsonObject&)>;
 
     explicit JournalSystem(QGuiApplication* app);
     ~JournalSystem() override;
@@ -54,16 +56,23 @@ public:
     void setScreenshotProvider(ScreenshotProvider provider);
     void setReplayPreparationHandler(ReplayPreparationHandler handler);
     void setStartupReplayId(const QString& replayId);
+    bool startFileReplay(const QString& path, const QString& output, const QJsonObject& windowProfile,
+                         FileReplayFinished finished, QString& error, const QString& startupError = {});
+    void cancelFileReplay();
 
     bool isRecording() const { return m_recording; }
     bool isReplaying() const { return m_replayActive; }
-    void startRecording();
+    void startRecording(bool captureSignals = false);
+    QString signalCaptureId() const;
+    void reportSignal(const QString& name);
+    void reportEvent(const QString& source, const QString& event);
     QJsonArray stopRecording();
     bool executeEntry(const JournalEntry& entry, QString* error = nullptr);
 
 signals:
     void listeningChanged();
     void recordingChanged();
+    void signalCaptureStarted();
     void replayingChanged();
 
 protected:
@@ -71,8 +80,38 @@ protected:
 
 private slots:
     void processRequest(const QByteArray& frame);
+    void runScriptStep();
 
 private:
+    struct ScriptStep {
+        QString kind;
+        qint64 atMs{0};
+        JournalEntry entry;
+        QJsonObject payload;
+        QJsonArray expected;
+    };
+    struct FileReplay {
+        QString path;
+        QString output;
+        QByteArray sha256;
+        FileReplayFinished finished;
+        bool cancelRequested{false};
+        bool ownsWindow{false};
+    };
+    void updateFileReplay();
+    void finishFileReplay(const QString& error = {});
+    void verifyFileCheckpoint(const ScriptStep& step, QJsonObject& result);
+    bool startScript(const QString& source, bool validate, bool manual, bool captureSignals,
+                     const QString& sourceDirectory, QString& error);
+    bool continueScript(const QJsonObject& params, QString& error);
+    void clearScript();
+    static bool validSignalName(const QString& name);
+    QJsonObject scriptStatus(qsizetype after = 0) const;
+    QJsonObject scriptSignalGroup(const ScriptStep* step) const;
+    QJsonObject scriptWaitingSignalGroup() const;
+    bool scriptReadiness(const ScriptStep& step, bool& ready, QString& error) const;
+    bool executeScriptStep(const ScriptStep& step, QJsonObject& result, QString& error);
+    void failScript(const QString& error, const QJsonObject& group = {});
     QQuickWindow* resolveWindow(const QJsonObject& descriptor) const;
     bool prepareSessionWindow(const QJsonObject& params, QString& error);
     void restoreSessionWindow();
@@ -103,6 +142,32 @@ private:
     QString m_replayPreparationError;
     bool m_recording{false};
     QString m_recordingId;
+    bool m_recordSignals{false};
+    QJsonArray m_recordedSignals;
+    QString m_replaySignalCaptureId;
+    QList<ScriptStep> m_scriptSteps;
+    QJsonArray m_scriptTail;
+    QJsonArray m_observedSignals;
+    QJsonArray m_scriptGroups;
+    QJsonArray m_scriptResults;
+    QTimer m_scriptTimer;
+    std::unique_ptr<FileReplay> m_fileReplay;
+    QElapsedTimer m_scriptClock;
+    QString m_scriptSourceDirectory;
+    QString m_scriptStatus;
+    QString m_scriptError;
+    qsizetype m_scriptIndex{0};
+    qint64 m_scriptDue{0};
+    qint64 m_tailMatchedSince{-1};
+    qint64 m_targetWaitStart{-1};
+    qint64 m_validationStartedMs{0};
+    int m_targetProbeCount{0};
+    QString m_targetStartedAt;
+    bool m_scriptValidate{true};
+    bool m_scriptManual{false};
+    bool m_scriptHasSignals{false};
+    bool m_scriptCaptureSignals{false};
+    bool m_dispatchingScriptStep{false};
     bool m_replayActive{false};
     bool m_sendingSyntheticInput{false};
     bool m_recordMouseMoves{true};
