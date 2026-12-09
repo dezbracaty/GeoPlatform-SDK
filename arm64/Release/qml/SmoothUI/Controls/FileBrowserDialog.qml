@@ -22,7 +22,12 @@ property int sortField: FolderListModel.Name
 property bool sortReversed: false
 property var navigationHistory: []
 property int navigationIndex: -1
+property bool folderShortcutUnavailable: false
 property bool closingByAction: false
+property bool _interactionReadyReported: false
+readonly property bool useFinderAliases: Qt.platform.os === "osx"
+readonly property bool showDirectoryRows: mode === "openFolder" || searchText.trim().length === 0
+readonly property var visibleEntries: useFinderAliases ? folderAliases : folderModel
 readonly property bool canGoBack: navigationIndex > 0
 readonly property bool canGoForward: navigationIndex >= 0
 && navigationIndex < navigationHistory.length - 1
@@ -51,6 +56,17 @@ visible: false
 SmoothUI.theme: Theme.of(control)
 SmoothUI.dark: Theme.dark
 SmoothUI.primaryColor: Theme.primaryColor
+onVisibleChanged: {
+if (!visible)
+_interactionReadyReported = false
+}
+onFrameSwapped: {
+if (!_interactionReadyReported && visible && !closingByAction
+&& addressBox.enabled && addressBox.visible && addressBox.width > 0 && addressBox.height > 0) {
+_interactionReadyReported = true
+control.SmoothUI.reportComponentEvent("ready")
+}
+}
 function configure(requestMode, options) {
 var requestOptions = options || {}
 mode = requestMode
@@ -133,8 +149,11 @@ hide()
 accepted(urls)
 }
 function resetNavigation(folder) {
+var home = StandardPaths.writableLocation(StandardPaths.HomeLocation)
 var target = folder && String(folder).length > 0
-? folder : StandardPaths.writableLocation(StandardPaths.HomeLocation)
+? Tools.resolveFolderShortcut(folder) : home
+if (String(target).length === 0) target = home
+folderShortcutUnavailable = false
 navigationHistory = [target]
 navigationIndex = 0
 currentFolder = target
@@ -142,7 +161,12 @@ selectedUrls = mode === "openFolder" ? [target] : []
 }
 function navigateTo(folder, addToHistory) {
 if (!folder || String(folder).length === 0) return
-var target = folder
+var target = Tools.resolveFolderShortcut(folder)
+folderShortcutUnavailable = String(target).length === 0
+if (folderShortcutUnavailable) {
+addressBox.text = displayPath(currentFolder)
+return
+}
 if (addToHistory === undefined || addToHistory) {
 var updated = navigationHistory.slice(0, navigationIndex + 1)
 if (updated.length === 0 || String(updated[updated.length - 1]) !== String(target)) {
@@ -175,6 +199,7 @@ folderModel.folder = Qt.binding(function() { return control.currentFolder })
 })
 }
 function selectEntry(url, isFolder, index, modifiers) {
+folderShortcutUnavailable = false
 fileList.currentIndex = index
 if (isFolder) {
 selectedUrls = mode === "openFolder" ? [url] : []
@@ -216,7 +241,7 @@ if (mode !== "openFiles") acceptSelection()
 function activateCurrentEntry() {
 if (fileList.currentIndex < 0) return
 var index = fileList.currentIndex
-activateEntry(folderModel.get(index, "fileUrl"), folderModel.isFolder(index), index)
+activateEntry(visibleEntries.get(index, "fileUrl"), visibleEntries.isFolder(index), index)
 }
 function isSelected(url) {
 var target = String(url)
@@ -309,6 +334,7 @@ if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB
 return (bytes / (1024 * 1024 * 1024)).toFixed(1) + " GB"
 }
 function footerStatusText() {
+if (folderShortcutUnavailable) return qsTr("Cannot open the folder shortcut.")
 if (mode === "openFolder") {
 return displayPath(selectedUrls.length > 0
 ? selectedUrls[0] : currentFolder)
@@ -320,9 +346,9 @@ if (selectedUrls.length === 1) {
 return fileNameFromUrl(selectedUrls[0])
 }
 if (searchText.trim().length > 0) {
-return qsTr("%1 matches").arg(folderModel.count)
+return qsTr("%1 matches").arg(visibleEntries.count)
 }
-return qsTr("%1 items").arg(folderModel.count)
+return qsTr("%1 items").arg(visibleEntries.count)
 }
 onCurrentFolderChanged: {
 addressBox.text = displayPath(currentFolder)
@@ -352,10 +378,10 @@ onActivated: control.rejectSelection()
 FolderListModel {
 id: folderModel
 folder: control.currentFolder
-nameFilters: control.filteredGlobs()
-showDirs: control.mode === "openFolder" || control.searchText.trim().length === 0
-showFiles: control.mode !== "openFolder"
-showDirsFirst: true
+nameFilters: control.useFinderAliases ? [] : control.filteredGlobs()
+showDirs: control.useFinderAliases || control.showDirectoryRows
+showFiles: control.useFinderAliases || control.mode !== "openFolder"
+showDirsFirst: !control.useFinderAliases
 showDotAndDotDot: false
 showHidden: control.showHiddenFiles
 showOnlyReadable: true
@@ -364,6 +390,13 @@ sortReversed: control.sortField === FolderListModel.Time || control.sortField ==
 ? !control.sortReversed : control.sortReversed
 caseSensitive: false
 sortCaseSensitive: false
+}
+FolderAliasModel {
+id: folderAliases
+sourceModel: control.useFinderAliases ? folderModel : null
+nameFilters: control.filteredGlobs()
+showDirs: control.showDirectoryRows
+showFiles: control.mode !== "openFolder"
 }
 Rectangle {
 anchors.fill: parent
@@ -623,7 +656,7 @@ clip: true
 focus: true
 currentIndex: -1
 boundsBehavior: Flickable.StopAtBounds
-model: folderModel
+model: control.visibleEntries
 keyNavigationEnabled: true
 Keys.onReturnPressed: control.activateCurrentEntry()
 Keys.onEnterPressed: control.activateCurrentEntry()
@@ -703,7 +736,7 @@ fileDelegate.index)
 }
 Text {
 anchors.centerIn: parent
-visible: folderModel.status === FolderListModel.Ready && folderModel.count === 0
+visible: folderModel.status === FolderListModel.Ready && control.visibleEntries.count === 0
 text: control.searchText.trim().length > 0
 ? qsTr("No files match \"%1\"").arg(control.searchText.trim())
 : qsTr("This folder is empty")

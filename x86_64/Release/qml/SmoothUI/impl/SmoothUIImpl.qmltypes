@@ -174,6 +174,40 @@ Module {
         Signal { name: "fileChanged" }
     }
     Component {
+        file: "FolderAliasModel.h"
+        name: "FolderAliasModel"
+        accessSemantics: "reference"
+        prototype: "QSortFilterProxyModel"
+        exports: ["SmoothUI.impl/FolderAliasModel 1.0"]
+        exportMetaObjectRevisions: [256]
+        Property {
+            name: "count"
+            type: "int"
+            read: "count"
+            notify: "countChanged"
+            index: 0
+            isReadonly: true
+        }
+        Property { name: "nameFilters"; type: "QStringList"; notify: "filtersChanged"; index: 1 }
+        Property { name: "showDirs"; type: "bool"; notify: "filtersChanged"; index: 2 }
+        Property { name: "showFiles"; type: "bool"; notify: "filtersChanged"; index: 3 }
+        Signal { name: "countChanged" }
+        Signal { name: "filtersChanged" }
+        Method {
+            name: "get"
+            type: "QVariant"
+            isMethodConstant: true
+            Parameter { name: "row"; type: "int" }
+            Parameter { name: "roleName"; type: "QString" }
+        }
+        Method {
+            name: "isFolder"
+            type: "bool"
+            isMethodConstant: true
+            Parameter { name: "row"; type: "int" }
+        }
+    }
+    Component {
         file: "Frameless.h"
         name: "Frameless"
         accessSemantics: "reference"
@@ -326,10 +360,230 @@ Module {
         }
     }
     Component {
+        file: "qabstractproxymodel.h"
+        name: "QAbstractProxyModel"
+        accessSemantics: "reference"
+        prototype: "QAbstractItemModel"
+        Property {
+            name: "sourceModel"
+            type: "QAbstractItemModel"
+            isPointer: true
+            bindable: "bindableSourceModel"
+            read: "sourceModel"
+            write: "setSourceModel"
+            notify: "sourceModelChanged"
+            index: 0
+        }
+        Signal { name: "sourceModelChanged" }
+        Method { name: "_q_sourceModelDestroyed" }
+        Method {
+            name: "_q_sourceModelRowsAboutToBeInserted"
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelRowsInserted"
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelRowsRemoved"
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelColumnsAboutToBeInserted"
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelColumnsInserted"
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelColumnsRemoved"
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "mapToSource"
+            type: "QModelIndex"
+            isMethodConstant: true
+            Parameter { name: "proxyIndex"; type: "QModelIndex" }
+        }
+        Method {
+            name: "mapFromSource"
+            type: "QModelIndex"
+            isMethodConstant: true
+            Parameter { name: "sourceIndex"; type: "QModelIndex" }
+        }
+        Method {
+            name: "mapSelectionToSource"
+            type: "QItemSelection"
+            isMethodConstant: true
+            Parameter { name: "selection"; type: "QItemSelection" }
+        }
+        Method {
+            name: "mapSelectionFromSource"
+            type: "QItemSelection"
+            isMethodConstant: true
+            Parameter { name: "selection"; type: "QItemSelection" }
+        }
+    }
+    Component {
         file: "qquickattachedpropertypropagator.h"
         name: "QQuickAttachedPropertyPropagator"
         accessSemantics: "reference"
         prototype: "QObject"
+    }
+    Component {
+        file: "qsortfilterproxymodel.h"
+        name: "QSortFilterProxyModel"
+        accessSemantics: "reference"
+        prototype: "QAbstractProxyModel"
+        Property {
+            name: "filterRegularExpression"
+            type: "QRegularExpression"
+            bindable: "bindableFilterRegularExpression"
+            read: "filterRegularExpression"
+            write: "setFilterRegularExpression"
+            index: 0
+        }
+        Property {
+            name: "filterKeyColumn"
+            type: "int"
+            bindable: "bindableFilterKeyColumn"
+            read: "filterKeyColumn"
+            write: "setFilterKeyColumn"
+            index: 1
+        }
+        Property {
+            name: "dynamicSortFilter"
+            type: "bool"
+            bindable: "bindableDynamicSortFilter"
+            read: "dynamicSortFilter"
+            write: "setDynamicSortFilter"
+            index: 2
+        }
+        Property {
+            name: "filterCaseSensitivity"
+            type: "Qt::CaseSensitivity"
+            bindable: "bindableFilterCaseSensitivity"
+            read: "filterCaseSensitivity"
+            write: "setFilterCaseSensitivity"
+            notify: "filterCaseSensitivityChanged"
+            index: 3
+        }
+        Property {
+            name: "sortCaseSensitivity"
+            type: "Qt::CaseSensitivity"
+            bindable: "bindableSortCaseSensitivity"
+            read: "sortCaseSensitivity"
+            write: "setSortCaseSensitivity"
+            notify: "sortCaseSensitivityChanged"
+            index: 4
+        }
+        Property {
+            name: "isSortLocaleAware"
+            type: "bool"
+            bindable: "bindableIsSortLocaleAware"
+            read: "isSortLocaleAware"
+            write: "setSortLocaleAware"
+            notify: "sortLocaleAwareChanged"
+            index: 5
+        }
+        Property {
+            name: "sortRole"
+            type: "int"
+            bindable: "bindableSortRole"
+            read: "sortRole"
+            write: "setSortRole"
+            notify: "sortRoleChanged"
+            index: 6
+        }
+        Property {
+            name: "filterRole"
+            type: "int"
+            bindable: "bindableFilterRole"
+            read: "filterRole"
+            write: "setFilterRole"
+            notify: "filterRoleChanged"
+            index: 7
+        }
+        Property {
+            name: "recursiveFilteringEnabled"
+            type: "bool"
+            bindable: "bindableRecursiveFilteringEnabled"
+            read: "isRecursiveFilteringEnabled"
+            write: "setRecursiveFilteringEnabled"
+            notify: "recursiveFilteringEnabledChanged"
+            index: 8
+        }
+        Property {
+            name: "autoAcceptChildRows"
+            type: "bool"
+            bindable: "bindableAutoAcceptChildRows"
+            read: "autoAcceptChildRows"
+            write: "setAutoAcceptChildRows"
+            notify: "autoAcceptChildRowsChanged"
+            index: 9
+        }
+        Signal {
+            name: "dynamicSortFilterChanged"
+            Parameter { name: "dynamicSortFilter"; type: "bool" }
+        }
+        Signal {
+            name: "filterCaseSensitivityChanged"
+            Parameter { name: "filterCaseSensitivity"; type: "Qt::CaseSensitivity" }
+        }
+        Signal {
+            name: "sortCaseSensitivityChanged"
+            Parameter { name: "sortCaseSensitivity"; type: "Qt::CaseSensitivity" }
+        }
+        Signal {
+            name: "sortLocaleAwareChanged"
+            Parameter { name: "sortLocaleAware"; type: "bool" }
+        }
+        Signal {
+            name: "sortRoleChanged"
+            Parameter { name: "sortRole"; type: "int" }
+        }
+        Signal {
+            name: "filterRoleChanged"
+            Parameter { name: "filterRole"; type: "int" }
+        }
+        Signal {
+            name: "recursiveFilteringEnabledChanged"
+            Parameter { name: "recursiveFilteringEnabled"; type: "bool" }
+        }
+        Signal {
+            name: "autoAcceptChildRowsChanged"
+            Parameter { name: "autoAcceptChildRows"; type: "bool" }
+        }
+        Method {
+            name: "setFilterRegularExpression"
+            Parameter { name: "pattern"; type: "QString" }
+        }
+        Method {
+            name: "setFilterRegularExpression"
+            Parameter { name: "regularExpression"; type: "QRegularExpression" }
+        }
+        Method {
+            name: "setFilterWildcard"
+            Parameter { name: "pattern"; type: "QString" }
+        }
+        Method {
+            name: "setFilterFixedString"
+            Parameter { name: "pattern"; type: "QString" }
+        }
+        Method { name: "invalidate" }
     }
     Component {
         file: "qsyntaxhighlighter.h"
@@ -456,6 +710,10 @@ Module {
         Signal { name: "minimumHeightChanged" }
         Signal { name: "darkChanged" }
         Signal { name: "primaryColorChanged" }
+        Method {
+            name: "reportComponentEvent"
+            Parameter { name: "event"; type: "QString" }
+        }
     }
     Component {
         file: "StarterImpl.h"
@@ -605,6 +863,11 @@ Module {
             name: "toLocalFile"
             type: "QString"
             Parameter { name: "fileUrl"; type: "QString" }
+        }
+        Method {
+            name: "resolveFolderShortcut"
+            type: "QUrl"
+            Parameter { name: "url"; type: "QUrl" }
         }
         Method {
             name: "clipText"

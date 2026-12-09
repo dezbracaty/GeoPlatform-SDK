@@ -5,28 +5,28 @@
       "path": "SmoothUI",
       "protected_qml": true,
       "qml_count": 46,
-      "qrc_sha256": "28372f6a1ddec20cbcf4557e0e5f99895dfe641581400e3511be164560c5ae8d",
+      "qrc_sha256": "1515d24f6e5badadb4accc9519206c9e8183026f345f0bcdbf21dc5c924ee91a",
       "target": "SmoothUI"
     },
     "SmoothUI.Controls": {
       "path": "SmoothUI/Controls",
       "protected_qml": true,
       "qml_count": 118,
-      "qrc_sha256": "8dd1d164305e6a5328e69102ca9b823eb214bfdf01386221c8b52b8455f83f48",
+      "qrc_sha256": "900d783f6cdaedbf6fc514db1dd0300223ca29c11aeaf2a434714022cf5d3720",
       "target": "SmoothUIControls"
     },
     "SmoothUI.impl": {
       "path": "SmoothUI/impl",
       "protected_qml": true,
       "qml_count": 2,
-      "qrc_sha256": "99d9b2268fbac02f7cef073dff3b28bf825a77986cbf6a26fad9cee9b4ac78ae",
+      "qrc_sha256": "118b4f2b4d98462929c91cf4fb655d912bab437ad80b3c898fb8f3003b4f92a4",
       "target": "SmoothUIImpl"
     },
     "SmoothUIDock": {
       "path": "SmoothUIDock",
       "protected_qml": true,
       "qml_count": 11,
-      "qrc_sha256": "23e5e987ea5b036549e405e3421034863bd746f21f2e61233b1fce9be5fa8771",
+      "qrc_sha256": "9f089e676ad1abe7cc3761f825fd83655ac2304b19ab0d91b1f7f2b1aeb062d3",
       "target": "SmoothUIDock"
     }
   },
@@ -102,7 +102,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/ColorPicker.qml": {
       "path": "qml/SmoothUI/Controls/ColorPicker.qml",
-      "sha256": "a6153eb6909f3605d69e4ed4760c97d1d74e1db3ee33face3f0e5c3292e90d41"
+      "sha256": "0beb00dd156955d54bf16727e37e4701cc18e84cbb0fd354d0716327e4991dc1"
     },
     ":/qt/qml/SmoothUI/Controls/ColorResource.qml": {
       "path": "qml/SmoothUI/Controls/ColorResource.qml",
@@ -158,7 +158,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/FileBrowserDialog.qml": {
       "path": "qml/SmoothUI/Controls/FileBrowserDialog.qml",
-      "sha256": "1dd7dc315ed2a9a057e8d790b97934c00194faf82258ab3bc64854a9e418f6bc"
+      "sha256": "14a248487cfe51b4accf3febb63861f9ddf1c7995069e89d86d99b94e0856d0f"
     },
     ":/qt/qml/SmoothUI/Controls/FilePicker.qml": {
       "path": "qml/SmoothUI/Controls/FilePicker.qml",
@@ -442,7 +442,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/StandardButton.qml": {
       "path": "qml/SmoothUI/Controls/StandardButton.qml",
-      "sha256": "977c7c67f015e69f3461c08d271f93fdedb01700e067fb00030a3a56a68424c9"
+      "sha256": "0528d6cd8a928484388b7995e1484a8f64ccbecad27930fde937e279ea55013f"
     },
     ":/qt/qml/SmoothUI/Controls/Starter.qml": {
       "path": "qml/SmoothUI/Controls/Starter.qml",

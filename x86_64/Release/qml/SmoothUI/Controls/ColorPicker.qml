@@ -579,6 +579,7 @@ left:parent.left
 }
 TextBox{
 id: text_box_color
+objectName: control.objectName ? control.objectName + ".colorDialog.hex" : ""
 width: 136
 validator: RegularExpressionValidator {
 regularExpression: /^[0-9A-F]{8}$/

@@ -799,6 +799,15 @@
                     {
                         "isClass": false,
                         "isFlag": false,
+                        "name": "AntialiasingType",
+                        "values": [
+                            "FXAA",
+                            "MSAA"
+                        ]
+                    },
+                    {
+                        "isClass": false,
+                        "isFlag": false,
                         "name": "RefreshMode",
                         "values": [
                             "Auto",
@@ -811,7 +820,7 @@
                 "methods": [
                     {
                         "access": "public",
-                        "index": 4,
+                        "index": 6,
                         "isConst": true,
                         "name": "getAvailableRefreshRates",
                         "returnType": "QList<int>"
@@ -876,6 +885,79 @@
                         "type": "int",
                         "user": false,
                         "write": "setFixedRate"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "antialiasing",
+                        "notify": "antialiasingChanged",
+                        "read": "antialiasing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setAntialiasing"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "antialiasingType",
+                        "notify": "antialiasingChanged",
+                        "read": "antialiasingType",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "AntialiasingType",
+                        "user": false,
+                        "write": "setAntialiasingType"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "antialiasingSamples",
+                        "notify": "antialiasingChanged",
+                        "read": "antialiasingSamples",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "write": "setAntialiasingSamples"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "prepareAntialiasing",
+                        "notify": "antialiasingResultChanged",
+                        "read": "prepareAntialiasing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "previewAntialiasing",
+                        "notify": "antialiasingResultChanged",
+                        "read": "previewAntialiasing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
                     }
                 ],
                 "qualifiedClassName": "RefreshRateController",
@@ -902,6 +984,18 @@
                         "access": "public",
                         "index": 3,
                         "name": "fixedRateChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 4,
+                        "name": "antialiasingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 5,
+                        "name": "antialiasingResultChanged",
                         "returnType": "void"
                     }
                 ],
