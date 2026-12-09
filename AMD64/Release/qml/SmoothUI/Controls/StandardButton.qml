@@ -8,6 +8,9 @@ import SmoothUI.impl
 */
 T.Button {
 id: control
+Component.onCompleted: control.clicked.connect(function() {
+control.SmoothUI.reportComponentEvent("clicked")
+})
 SmoothUI.theme: Theme.of(control)
 SmoothUI.iconFamily: FluentIcons.fontLoader.name
 property bool iconMirrored: control.mirrored
