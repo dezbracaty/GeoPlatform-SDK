@@ -213,6 +213,50 @@ Module {
         Signal { name: "fileChanged"; lineNumber: 25 }
     }
     Component {
+        file: "FolderAliasModel.h"
+        lineNumber: 10
+        name: "FolderAliasModel"
+        accessSemantics: "reference"
+        prototype: "QSortFilterProxyModel"
+        exports: ["SmoothUI.impl/FolderAliasModel 1.0"]
+        exportMetaObjectRevisions: [256]
+        Property {
+            name: "count"
+            type: "int"
+            read: "count"
+            notify: "countChanged"
+            index: 0
+            lineNumber: 14
+            isReadonly: true
+        }
+        Property {
+            name: "nameFilters"
+            type: "QStringList"
+            notify: "filtersChanged"
+            index: 1
+            lineNumber: 15
+        }
+        Property { name: "showDirs"; type: "bool"; notify: "filtersChanged"; index: 2; lineNumber: 16 }
+        Property { name: "showFiles"; type: "bool"; notify: "filtersChanged"; index: 3; lineNumber: 17 }
+        Signal { name: "countChanged"; lineNumber: 28 }
+        Signal { name: "filtersChanged"; lineNumber: 29 }
+        Method {
+            name: "get"
+            type: "QVariant"
+            isMethodConstant: true
+            lineNumber: 24
+            Parameter { name: "row"; type: "int" }
+            Parameter { name: "roleName"; type: "QString" }
+        }
+        Method {
+            name: "isFolder"
+            type: "bool"
+            isMethodConstant: true
+            lineNumber: 25
+            Parameter { name: "row"; type: "int" }
+        }
+    }
+    Component {
         file: "Frameless.h"
         lineNumber: 26
         name: "Frameless"
@@ -984,11 +1028,266 @@ Module {
         prototype: "QAbstractItemModel"
     }
     Component {
+        file: "qabstractproxymodel.h"
+        lineNumber: 17
+        name: "QAbstractProxyModel"
+        accessSemantics: "reference"
+        prototype: "QAbstractItemModel"
+        Property {
+            name: "sourceModel"
+            type: "QAbstractItemModel"
+            isPointer: true
+            bindable: "bindableSourceModel"
+            read: "sourceModel"
+            write: "setSourceModel"
+            notify: "sourceModelChanged"
+            index: 0
+            lineNumber: 20
+        }
+        Signal { name: "sourceModelChanged"; lineNumber: 69 }
+        Method { name: "_q_sourceModelDestroyed"; lineNumber: 78 }
+        Method {
+            name: "_q_sourceModelRowsAboutToBeInserted"
+            lineNumber: 79
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelRowsInserted"
+            lineNumber: 80
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelRowsRemoved"
+            lineNumber: 81
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelColumnsAboutToBeInserted"
+            lineNumber: 82
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelColumnsInserted"
+            lineNumber: 83
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "_q_sourceModelColumnsRemoved"
+            lineNumber: 84
+            Parameter { type: "QModelIndex" }
+            Parameter { type: "int" }
+            Parameter { type: "int" }
+        }
+        Method {
+            name: "mapToSource"
+            type: "QModelIndex"
+            isMethodConstant: true
+            lineNumber: 31
+            Parameter { name: "proxyIndex"; type: "QModelIndex" }
+        }
+        Method {
+            name: "mapFromSource"
+            type: "QModelIndex"
+            isMethodConstant: true
+            lineNumber: 32
+            Parameter { name: "sourceIndex"; type: "QModelIndex" }
+        }
+        Method {
+            name: "mapSelectionToSource"
+            type: "QItemSelection"
+            isMethodConstant: true
+            lineNumber: 34
+            Parameter { name: "selection"; type: "QItemSelection" }
+        }
+        Method {
+            name: "mapSelectionFromSource"
+            type: "QItemSelection"
+            isMethodConstant: true
+            lineNumber: 35
+            Parameter { name: "selection"; type: "QItemSelection" }
+        }
+    }
+    Component {
         file: "qquickattachedpropertypropagator.h"
         lineNumber: 15
         name: "QQuickAttachedPropertyPropagator"
         accessSemantics: "reference"
         prototype: "QObject"
+    }
+    Component {
+        file: "qsortfilterproxymodel.h"
+        lineNumber: 21
+        name: "QSortFilterProxyModel"
+        accessSemantics: "reference"
+        prototype: "QAbstractProxyModel"
+        Property {
+            name: "filterRegularExpression"
+            type: "QRegularExpression"
+            bindable: "bindableFilterRegularExpression"
+            read: "filterRegularExpression"
+            write: "setFilterRegularExpression"
+            index: 0
+            lineNumber: 27
+        }
+        Property {
+            name: "filterKeyColumn"
+            type: "int"
+            bindable: "bindableFilterKeyColumn"
+            read: "filterKeyColumn"
+            write: "setFilterKeyColumn"
+            index: 1
+            lineNumber: 29
+        }
+        Property {
+            name: "dynamicSortFilter"
+            type: "bool"
+            bindable: "bindableDynamicSortFilter"
+            read: "dynamicSortFilter"
+            write: "setDynamicSortFilter"
+            index: 2
+            lineNumber: 31
+        }
+        Property {
+            name: "filterCaseSensitivity"
+            type: "Qt::CaseSensitivity"
+            bindable: "bindableFilterCaseSensitivity"
+            read: "filterCaseSensitivity"
+            write: "setFilterCaseSensitivity"
+            notify: "filterCaseSensitivityChanged"
+            index: 3
+            lineNumber: 33
+        }
+        Property {
+            name: "sortCaseSensitivity"
+            type: "Qt::CaseSensitivity"
+            bindable: "bindableSortCaseSensitivity"
+            read: "sortCaseSensitivity"
+            write: "setSortCaseSensitivity"
+            notify: "sortCaseSensitivityChanged"
+            index: 4
+            lineNumber: 36
+        }
+        Property {
+            name: "isSortLocaleAware"
+            type: "bool"
+            bindable: "bindableIsSortLocaleAware"
+            read: "isSortLocaleAware"
+            write: "setSortLocaleAware"
+            notify: "sortLocaleAwareChanged"
+            index: 5
+            lineNumber: 39
+        }
+        Property {
+            name: "sortRole"
+            type: "int"
+            bindable: "bindableSortRole"
+            read: "sortRole"
+            write: "setSortRole"
+            notify: "sortRoleChanged"
+            index: 6
+            lineNumber: 41
+        }
+        Property {
+            name: "filterRole"
+            type: "int"
+            bindable: "bindableFilterRole"
+            read: "filterRole"
+            write: "setFilterRole"
+            notify: "filterRoleChanged"
+            index: 7
+            lineNumber: 43
+        }
+        Property {
+            name: "recursiveFilteringEnabled"
+            type: "bool"
+            bindable: "bindableRecursiveFilteringEnabled"
+            read: "isRecursiveFilteringEnabled"
+            write: "setRecursiveFilteringEnabled"
+            notify: "recursiveFilteringEnabledChanged"
+            index: 8
+            lineNumber: 45
+        }
+        Property {
+            name: "autoAcceptChildRows"
+            type: "bool"
+            bindable: "bindableAutoAcceptChildRows"
+            read: "autoAcceptChildRows"
+            write: "setAutoAcceptChildRows"
+            notify: "autoAcceptChildRowsChanged"
+            index: 9
+            lineNumber: 48
+        }
+        Signal {
+            name: "dynamicSortFilterChanged"
+            lineNumber: 178
+            Parameter { name: "dynamicSortFilter"; type: "bool" }
+        }
+        Signal {
+            name: "filterCaseSensitivityChanged"
+            lineNumber: 179
+            Parameter { name: "filterCaseSensitivity"; type: "Qt::CaseSensitivity" }
+        }
+        Signal {
+            name: "sortCaseSensitivityChanged"
+            lineNumber: 180
+            Parameter { name: "sortCaseSensitivity"; type: "Qt::CaseSensitivity" }
+        }
+        Signal {
+            name: "sortLocaleAwareChanged"
+            lineNumber: 181
+            Parameter { name: "sortLocaleAware"; type: "bool" }
+        }
+        Signal {
+            name: "sortRoleChanged"
+            lineNumber: 182
+            Parameter { name: "sortRole"; type: "int" }
+        }
+        Signal {
+            name: "filterRoleChanged"
+            lineNumber: 183
+            Parameter { name: "filterRole"; type: "int" }
+        }
+        Signal {
+            name: "recursiveFilteringEnabledChanged"
+            lineNumber: 184
+            Parameter { name: "recursiveFilteringEnabled"; type: "bool" }
+        }
+        Signal {
+            name: "autoAcceptChildRowsChanged"
+            lineNumber: 185
+            Parameter { name: "autoAcceptChildRows"; type: "bool" }
+        }
+        Method {
+            name: "setFilterRegularExpression"
+            lineNumber: 113
+            Parameter { name: "pattern"; type: "QString" }
+        }
+        Method {
+            name: "setFilterRegularExpression"
+            lineNumber: 114
+            Parameter { name: "regularExpression"; type: "QRegularExpression" }
+        }
+        Method {
+            name: "setFilterWildcard"
+            lineNumber: 115
+            Parameter { name: "pattern"; type: "QString" }
+        }
+        Method {
+            name: "setFilterFixedString"
+            lineNumber: 116
+            Parameter { name: "pattern"; type: "QString" }
+        }
+        Method { name: "invalidate"; lineNumber: 117 }
     }
     Component {
         file: "qsyntaxhighlighter.h"
@@ -1096,7 +1395,7 @@ Module {
     }
     Component {
         file: "SmoothUI.h"
-        lineNumber: 49
+        lineNumber: 50
         name: "SmoothUI"
         accessSemantics: "reference"
         prototype: "QQuickAttachedPropertyPropagator"
@@ -1108,32 +1407,32 @@ Module {
             alias: "DarkMode"
             isFlag: true
             type: "int"
-            lineNumber: 76
+            lineNumber: 77
             values: ["Light", "Dark", "System"]
         }
-        Property { name: "radius"; type: "int"; notify: "radiusChanged"; index: 0; lineNumber: 53 }
+        Property { name: "radius"; type: "int"; notify: "radiusChanged"; index: 0; lineNumber: 54 }
         Property {
             name: "highlightMoveDuration"
             type: "int"
             notify: "highlightMoveDurationChanged"
             index: 1
-            lineNumber: 55
+            lineNumber: 56
         }
-        Property { name: "theme"; type: "QVariant"; notify: "themeChanged"; index: 2; lineNumber: 57 }
-        Property { name: "textColor"; type: "QColor"; notify: "textColorChanged"; index: 3; lineNumber: 59 }
+        Property { name: "theme"; type: "QVariant"; notify: "themeChanged"; index: 2; lineNumber: 58 }
+        Property { name: "textColor"; type: "QColor"; notify: "textColorChanged"; index: 3; lineNumber: 60 }
         Property {
             name: "iconFamily"
             type: "QString"
             notify: "iconFamilyChanged"
             index: 4
-            lineNumber: 61
+            lineNumber: 62
         }
         Property {
             name: "minimumHeight"
             type: "int"
             notify: "minimumHeightChanged"
             index: 5
-            lineNumber: 63
+            lineNumber: 64
         }
         Property {
             name: "dark"
@@ -1143,7 +1442,7 @@ Module {
             reset: "resetDark"
             notify: "darkChanged"
             index: 6
-            lineNumber: 65
+            lineNumber: 66
             isFinal: true
         }
         Property {
@@ -1154,17 +1453,22 @@ Module {
             reset: "resetPrimaryColor"
             notify: "primaryColorChanged"
             index: 7
-            lineNumber: 67
+            lineNumber: 68
             isFinal: true
         }
-        Signal { name: "radiusChanged"; lineNumber: 53 }
-        Signal { name: "highlightMoveDurationChanged"; lineNumber: 55 }
-        Signal { name: "themeChanged"; lineNumber: 57 }
-        Signal { name: "textColorChanged"; lineNumber: 59 }
-        Signal { name: "iconFamilyChanged"; lineNumber: 61 }
-        Signal { name: "minimumHeightChanged"; lineNumber: 63 }
-        Signal { name: "darkChanged"; lineNumber: 82 }
-        Signal { name: "primaryColorChanged"; lineNumber: 90 }
+        Signal { name: "radiusChanged"; lineNumber: 54 }
+        Signal { name: "highlightMoveDurationChanged"; lineNumber: 56 }
+        Signal { name: "themeChanged"; lineNumber: 58 }
+        Signal { name: "textColorChanged"; lineNumber: 60 }
+        Signal { name: "iconFamilyChanged"; lineNumber: 62 }
+        Signal { name: "minimumHeightChanged"; lineNumber: 64 }
+        Signal { name: "darkChanged"; lineNumber: 83 }
+        Signal { name: "primaryColorChanged"; lineNumber: 91 }
+        Method {
+            name: "reportComponentEvent"
+            lineNumber: 101
+            Parameter { name: "event"; type: "QString" }
+        }
     }
     Component {
         file: "StarterImpl.h"
@@ -1376,40 +1680,46 @@ Module {
             Parameter { name: "fileUrl"; type: "QString" }
         }
         Method {
-            name: "clipText"
+            name: "resolveFolderShortcut"
+            type: "QUrl"
             lineNumber: 43
+            Parameter { name: "url"; type: "QUrl" }
+        }
+        Method {
+            name: "clipText"
+            lineNumber: 45
             Parameter { name: "text"; type: "QString" }
         }
         Method {
             name: "deleteLater"
-            lineNumber: 45
+            lineNumber: 47
             Parameter { name: "p"; type: "QObject"; isPointer: true }
         }
         Method {
             name: "readFile"
             type: "QString"
-            lineNumber: 47
+            lineNumber: 49
             Parameter { name: "fileName"; type: "QString" }
         }
         Method {
             name: "writeFile"
             type: "bool"
-            lineNumber: 49
+            lineNumber: 51
             Parameter { name: "fileName"; type: "QString" }
             Parameter { name: "content"; type: "QString" }
         }
         Method {
             name: "setOverrideCursor"
-            lineNumber: 51
+            lineNumber: 53
             Parameter { name: "shape"; type: "Qt::CursorShape" }
         }
-        Method { name: "restoreOverrideCursor"; lineNumber: 53 }
-        Method { name: "captureDesktop"; type: "QImage"; lineNumber: 55 }
-        Method { name: "cursorScreenIndex"; type: "int"; lineNumber: 57 }
+        Method { name: "restoreOverrideCursor"; lineNumber: 55 }
+        Method { name: "captureDesktop"; type: "QImage"; lineNumber: 57 }
+        Method { name: "cursorScreenIndex"; type: "int"; lineNumber: 59 }
         Method {
             name: "formatNumber"
             type: "QString"
-            lineNumber: 59
+            lineNumber: 61
             Parameter { name: "value"; type: "double" }
             Parameter { name: "precision"; type: "int" }
             Parameter { name: "decimalSeparator"; type: "QString" }
@@ -1419,7 +1729,7 @@ Module {
             name: "formatNumber"
             type: "QString"
             isCloned: true
-            lineNumber: 59
+            lineNumber: 61
             Parameter { name: "value"; type: "double" }
             Parameter { name: "precision"; type: "int" }
             Parameter { name: "decimalSeparator"; type: "QString" }
@@ -1428,7 +1738,7 @@ Module {
             name: "formatNumber"
             type: "QString"
             isCloned: true
-            lineNumber: 59
+            lineNumber: 61
             Parameter { name: "value"; type: "double" }
             Parameter { name: "precision"; type: "int" }
         }
@@ -1436,13 +1746,13 @@ Module {
             name: "formatNumber"
             type: "QString"
             isCloned: true
-            lineNumber: 59
+            lineNumber: 61
             Parameter { name: "value"; type: "double" }
         }
         Method {
             name: "formatTimeStr"
             type: "QString"
-            lineNumber: 63
+            lineNumber: 65
             Parameter { name: "duration"; type: "qlonglong" }
             Parameter { name: "format"; type: "QString" }
         }
@@ -1450,13 +1760,13 @@ Module {
             name: "formatTimeStr"
             type: "QString"
             isCloned: true
-            lineNumber: 63
+            lineNumber: 65
             Parameter { name: "duration"; type: "qlonglong" }
         }
         Method {
             name: "isQtVersionOrGreater"
             type: "bool"
-            lineNumber: 65
+            lineNumber: 67
             Parameter { name: "major"; type: "int" }
             Parameter { name: "minor"; type: "int" }
             Parameter { name: "patch"; type: "int" }
@@ -1465,7 +1775,7 @@ Module {
             name: "isQtVersionOrGreater"
             type: "bool"
             isCloned: true
-            lineNumber: 65
+            lineNumber: 67
             Parameter { name: "major"; type: "int" }
             Parameter { name: "minor"; type: "int" }
         }
@@ -1473,7 +1783,7 @@ Module {
             name: "isQtVersionOrGreater"
             type: "bool"
             isCloned: true
-            lineNumber: 65
+            lineNumber: 67
             Parameter { name: "major"; type: "int" }
         }
     }
