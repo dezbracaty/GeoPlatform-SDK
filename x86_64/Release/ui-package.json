@@ -5,28 +5,28 @@
       "path": "SmoothUI",
       "protected_qml": true,
       "qml_count": 46,
-      "qrc_sha256": "c815a8b066aeb852ac182ee43519c2fb30eb4a17cffd0c21dd7b64d01af38778",
+      "qrc_sha256": "35d00066c6052a61b0bc4e5f9ff92cb4af9823fda1b2c132b70113cafb6b5130",
       "target": "SmoothUI"
     },
     "SmoothUI.Controls": {
       "path": "SmoothUI/Controls",
       "protected_qml": true,
       "qml_count": 118,
-      "qrc_sha256": "2d801d842be4aca39f41736254a119384036d24b7465d1e19c47b3d85623a010",
+      "qrc_sha256": "ac04f213e324b06908e0381dd7527a40ef8b3e130aa3d6b29cd3f0c7bdbfe38e",
       "target": "SmoothUIControls"
     },
     "SmoothUI.impl": {
       "path": "SmoothUI/impl",
       "protected_qml": true,
       "qml_count": 2,
-      "qrc_sha256": "d4d6852672f5d8d622da77d9315b73b78ae62c2f858519b28cf042561aeb8510",
+      "qrc_sha256": "3faf66a0afa0ec12e22fab1ae26bc03cf55e2983c3099deea5edea877336027c",
       "target": "SmoothUIImpl"
     },
     "SmoothUIDock": {
       "path": "SmoothUIDock",
       "protected_qml": true,
       "qml_count": 11,
-      "qrc_sha256": "ac1f96c48616ea85d2edaa3a4cd21e0577eb940d0fbca14f1e0cb141bf4eb542",
+      "qrc_sha256": "90d207798b8abe0428eb7d0c7a53d02656659814fdc0fc9fc3193db2b649cc0b",
       "target": "SmoothUIDock"
     }
   },
