@@ -12,6 +12,11 @@ import SmoothUI.Controls
 import SmoothUI.impl
 T.Popup {
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 SmoothUI.theme: Theme.of(control)
 property int elevation: 0
 property real shadowOpacity: 0.16

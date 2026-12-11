@@ -177,6 +177,10 @@ radius: control.SmoothUI.radius
 }
 }
 popup: T.Popup {
+id: selectorPopup
+objectName: control.objectName ? control.objectName + ".popup" : ""
+onOpened: selectorPopup.SmoothUI.reportComponentOpened("opened")
+onClosed: selectorPopup.SmoothUI.reportComponentClosed()
 topMargin: 8
 bottomMargin: 8
 width: control.width

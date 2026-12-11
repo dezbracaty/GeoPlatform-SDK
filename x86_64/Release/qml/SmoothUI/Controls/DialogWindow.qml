@@ -10,8 +10,9 @@ import QtQuick
 import QtQuick.Controls
 import SmoothUI.Controls
 import SmoothUI.impl
-Window {
+LifecycleWindow {
 id: control
+lifecycleReady: content_dialog.opened
 default property alias content: content_dialog.contentData
 property alias dialog: content_dialog
 property alias standardButtons: content_dialog.standardButtons

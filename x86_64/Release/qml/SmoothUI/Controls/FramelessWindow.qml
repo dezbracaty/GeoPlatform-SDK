@@ -9,7 +9,7 @@ and window effects (mica/acrylic).
 import QtQuick
 import QtQuick.Controls
 import SmoothUI.impl
-Window {
+LifecycleWindow {
 id: control
 SmoothUI.theme: Theme.of(control)
 required property var initialItem

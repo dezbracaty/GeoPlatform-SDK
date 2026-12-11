@@ -14,6 +14,11 @@ import SmoothUI.Controls
 import SmoothUI.impl
 T.Menu {
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 SmoothUI.theme: Theme.of(control)
 property var iconSource: ""
 property var isMenu

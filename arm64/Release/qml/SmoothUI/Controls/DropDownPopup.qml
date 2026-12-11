@@ -12,6 +12,11 @@ import QtQuick.Templates as T
 import SmoothUI.impl
 T.Popup{
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 SmoothUI.theme: Theme.of(control)
 SmoothUI.radius: Theme.popupRadius
 property int offsetY: 3

@@ -11,6 +11,11 @@ import QtQuick.Templates as T
 import SmoothUI.impl
 T.ToolTip {
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 SmoothUI.theme: Theme.of(control)
 SmoothUI.radius: Theme.popupRadius
 x: parent ? (parent.width - implicitWidth) / 2 : 0

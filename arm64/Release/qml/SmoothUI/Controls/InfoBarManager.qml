@@ -22,9 +22,9 @@ Objects{
 id: d
 property bool isBottom: (control.edge & Qt.BottomEdge)
 property var screenLayout: null
-function create(severity,title,duration,message,action){
+function create(severity,title,duration,message,action,journalKey=""){
 initScreenLayout()
-screenLayout.append({severity:severity,title:title,duration:duration,message:message,action:action})
+screenLayout.append({severity:severity,title:title,duration:duration,message:message,action:action,journalKey:journalKey})
 }
 function createCustom(customcomponent,duration){
 initScreenLayout()
@@ -48,6 +48,7 @@ id: data_model
 dynamicRoles: true
 onCountChanged: {
 if(count === 0){
+d.screenLayout = null
 info_control.destroy()
 }
 }
@@ -103,12 +104,24 @@ easing.type: Theme.animationCurve
 }
 }
 Repeater{
+id: notifications
 delegate: Item{
 id: item_layout
 property var __model: model
 property bool isExiting: false
+readonly property string journalKey: model.journalKey || ""
+property bool journalClosed: false
+objectName: journalKey && control.target?.objectName
+? control.target.objectName + "." + journalKey : ""
 implicitWidth: layout_column.width
 implicitHeight: loader_content.height
+function closeJournalNotification() {
+if (!objectName || journalClosed)
+return
+journalClosed = true
+visible = false
+SmoothUI.reportComponentEvent("closed")
+}
 Shadow{
 radius: Theme.controlRadius
 anchors.fill: loader_content
@@ -260,6 +273,9 @@ AutoLoader{
 id: loader_content
 property var model: item_layout.__model
 property var infoControl: info_control
+objectName: model?.severity === InfoBarType.Success && control.target?.objectName
+? control.target.objectName + ".success" : ""
+ItemLifecycle { item: loader_content }
 sourceComponent: {
 if(model.customcomponent){
 return model.customcomponent
@@ -302,8 +318,19 @@ data_model.append(data)
 }
 function remove(index){
 if(index>=0 && index<data_model.count){
+notifications.itemAt(index)?.closeJournalNotification()
 data_model.remove(index)
 }
+}
+function dismiss(journalKey) {
+for (let index = data_model.count - 1; index >= 0; --index) {
+if (data_model.get(index).journalKey === journalKey)
+remove(index)
+}
+}
+function closeJournalNotifications() {
+for (let index = 0; index < notifications.count; ++index)
+notifications.itemAt(index)?.closeJournalNotification()
 }
 }
 }
@@ -311,8 +338,12 @@ data_model.remove(index)
 function showSuccess(title,duration=1500,message,action){
 return d.create(InfoBarType.Success,title,duration,message ? message : "",action ? action : null)
 }
-function showInfo(title,duration=1500,message,action){
-return d.create(InfoBarType.Info,title,duration,message ? message : "",action ? action : null)
+function showInfo(title,duration=1500,message,action,journalKey=""){
+return d.create(InfoBarType.Info,title,duration,message ? message : "",action ? action : null,journalKey)
+}
+function dismiss(journalKey) {
+if (journalKey && d.screenLayout)
+d.screenLayout.dismiss(journalKey)
 }
 function showWarning(title,duration=1500,message,action){
 return d.create(InfoBarType.Warning,title,duration,message ? message : "",action ? action : null)
@@ -328,6 +359,7 @@ return d.createCustom(customcomponent,duration)
 }
 function clearAllInfo(){
 if(d.screenLayout != null) {
+d.screenLayout.closeJournalNotifications()
 d.screenLayout.destroy()
 d.screenLayout = null
 }

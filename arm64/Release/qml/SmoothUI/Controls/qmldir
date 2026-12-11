@@ -16,6 +16,8 @@ IconButton 1.0 IconButton.qml
 Icon 1.0 Icon.qml
 AutoLoader 1.0 AutoLoader.qml
 ColorResource 1.0 ColorResource.qml
+LifecycleWindow 1.0 LifecycleWindow.qml
+LifecycleColorDialog 1.0 LifecycleColorDialog.qml
 FramelessWindow 1.0 FramelessWindow.qml
 ListTile 1.0 ListTile.qml
 AutoSuggestBox 1.0 AutoSuggestBox.qml

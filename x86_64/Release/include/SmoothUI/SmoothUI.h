@@ -13,6 +13,7 @@ Each QML control can access these properties via \c{control.SmoothUI.theme},
 
 #include <QObject>
 #include <QtQml>
+#include <QWindow>
 #include <QColor>
 #include <functional>
 #include <QtQml/qqmlprivate.h>
@@ -99,11 +100,18 @@ public:
     using ComponentEventReporter = std::function<void(QObject*, const QString&)>;
     static void setComponentEventReporter(ComponentEventReporter reporter);
     Q_INVOKABLE void reportComponentEvent(const QString& event);
+    Q_INVOKABLE void reportComponentOpened(const QString& event);
+    Q_INVOKABLE void reportComponentClosed();
+    Q_INVOKABLE void reportDialogOpened(QWindow* owner);
 
     static SmoothUI *qmlAttachedProperties(QObject *object);
     static GlobalConfig *config;
 
 private:
+    void finishComponentLifecycle(QObject* component);
+
+    QMetaObject::Connection m_componentLifetime;
+    bool m_componentOpened = false;
     bool m_dark;
     bool m_explicitDark = false;
     QVariant m_primaryColor;

@@ -11,6 +11,11 @@ import SmoothUI.Controls
 import SmoothUI.impl
 T.Drawer {
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 SmoothUI.theme: Theme.of(control)
 parent: T.Overlay.overlay
 implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,

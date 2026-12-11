@@ -13,6 +13,11 @@ import SmoothUI.Controls
 import SmoothUI.impl
 T.Dialog {
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 SmoothUI.theme: Theme.of(control)
 implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
 contentWidth + leftPadding + rightPadding,

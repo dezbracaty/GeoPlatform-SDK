@@ -151,6 +151,10 @@ visible: !control.editable
 }
 }
 popup: T.Popup {
+id: comboPopup
+objectName: control.objectName ? control.objectName + ".popup" : ""
+onOpened: comboPopup.SmoothUI.reportComponentOpened("opened")
+onClosed: comboPopup.SmoothUI.reportComponentClosed()
 property int popupHeight: Math.min(contentItem.implicitHeight + topPadding + bottomPadding, control.Window.height - topMargin - bottomMargin)
 topMargin: 8
 bottomMargin: 8

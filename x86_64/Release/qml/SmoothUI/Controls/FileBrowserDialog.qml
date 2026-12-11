@@ -6,7 +6,7 @@ import QtQuick.Controls as QQC
 import Qt.labs.folderlistmodel
 import SmoothUI.Controls
 import SmoothUI.impl
-Window {
+LifecycleWindow {
 id: control
 objectName: "smoothui.fileBrowser"
 property string mode: "openFile"
@@ -24,7 +24,6 @@ property var navigationHistory: []
 property int navigationIndex: -1
 property bool folderShortcutUnavailable: false
 property bool closingByAction: false
-property bool _interactionReadyReported: false
 readonly property bool useFinderAliases: Qt.platform.os === "osx"
 readonly property bool showDirectoryRows: mode === "openFolder" || searchText.trim().length === 0
 readonly property var visibleEntries: useFinderAliases ? folderAliases : folderModel
@@ -56,17 +55,9 @@ visible: false
 SmoothUI.theme: Theme.of(control)
 SmoothUI.dark: Theme.dark
 SmoothUI.primaryColor: Theme.primaryColor
-onVisibleChanged: {
-if (!visible)
-_interactionReadyReported = false
-}
-onFrameSwapped: {
-if (!_interactionReadyReported && visible && !closingByAction
-&& addressBox.enabled && addressBox.visible && addressBox.width > 0 && addressBox.height > 0) {
-_interactionReadyReported = true
-control.SmoothUI.reportComponentEvent("ready")
-}
-}
+lifecycleOpenEvent: "ready"
+lifecycleReady: !closingByAction && addressBox.enabled && addressBox.visible
+&& addressBox.width > 0 && addressBox.height > 0
 function configure(requestMode, options) {
 var requestOptions = options || {}
 mode = requestMode

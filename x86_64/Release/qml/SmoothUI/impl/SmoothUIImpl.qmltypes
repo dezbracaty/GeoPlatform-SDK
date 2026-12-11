@@ -714,6 +714,15 @@ Module {
             name: "reportComponentEvent"
             Parameter { name: "event"; type: "QString" }
         }
+        Method {
+            name: "reportComponentOpened"
+            Parameter { name: "event"; type: "QString" }
+        }
+        Method { name: "reportComponentClosed" }
+        Method {
+            name: "reportDialogOpened"
+            Parameter { name: "owner"; type: "QWindow"; isPointer: true }
+        }
     }
     Component {
         file: "StarterImpl.h"

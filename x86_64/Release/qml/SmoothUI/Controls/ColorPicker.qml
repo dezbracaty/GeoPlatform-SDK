@@ -35,8 +35,9 @@ topPadding: Theme.controlPadding
 bottomPadding: Theme.controlPadding
 Component{
 id: comp_screen
-Window{
+LifecycleWindow {
 id: window_desktop
+objectName: control.objectName ? control.objectName + ".screenPicker" : ""
 visibility: Window.FullScreen
 flags: Qt.Window | Qt.WindowStaysOnTopHint | Qt.FramelessWindowHint
 visible: true
@@ -170,6 +171,7 @@ Component{
 id: comp_dialog
 Dialog {
 id: dialog
+objectName: control.objectName ? control.objectName + ".dialog" : ""
 title: control.titleText
 parent: Overlay.overlay
 x: Math.ceil((parent.width - width) / 2)

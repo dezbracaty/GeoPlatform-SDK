@@ -2,7 +2,7 @@
   "APP_SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "d0c4287005a7990946395fa4030b1ea1f6c2da40"
+    "HEAD": "7f6d94bb618b7a71d5527747226f7462a360b36f"
   },
   "CMAKE_BUILD_TYPE": "Release",
   "CMAKE_CXX_COMPILER_ID": "AppleClang",
@@ -63,10 +63,10 @@
       "revision": "bbcfa95fbac3302d06a45469f1c692c8870a2366"
     },
     "SmoothUI": {
-      "content_sha256": "fcc1c1c8971bd72818990dae3d285356d3c239e3c5c8a030fca5905fced64b64",
+      "content_sha256": "b04969a4df0de7fe3dc4f3ef5e5e9de37397227a6f664bbcfb0c9359dd40baa1",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "e956ce047feaba02ee2724ed61e60fe05eed9b71"
+      "revision": "e819ef61b98978ad04ac46cf789aedd93f978fb8"
     },
     "SmoothUIDock": {
       "content_sha256": "ca3c2b2cc877bda47154eff038537e0a4252c7358ada4ddc4771098868fc6157",
@@ -89,16 +89,16 @@
   },
   "SOURCE_REVISIONS": {
     "OrcaSlicer": "bbcfa95fbac3302d06a45469f1c692c8870a2366",
-    "SmoothUI": "e956ce047feaba02ee2724ed61e60fe05eed9b71",
+    "SmoothUI": "e819ef61b98978ad04ac46cf789aedd93f978fb8",
     "SmoothUIDock": "0ef2365585071f28ff6f584d272547958dc69022",
     "SmoothUIDock/KDDockWidgets": "b2d189c677e15c391999f56ebb3683a08cc86f63"
   },
   "SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "d686da1cd162faf150cfa13369f021de84fc97cc",
+    "HEAD": "3b65c03c8f3c60df3ad5f9cce4c1dbd37e259d2f",
     "MERGE_HEAD": ""
   },
   "UI_BINARY_PACKAGE_VERSION": 1,
-  "UI_PACKAGE_SHA256": "6bd53dda6c662855849202085c076009efe4507951444ddf8677fd3bb7141f7a"
+  "UI_PACKAGE_SHA256": "18d311dc0122299c80af6b7b0aa2cafd9204a308ed68059a5e33b660ce318cf3"
 }

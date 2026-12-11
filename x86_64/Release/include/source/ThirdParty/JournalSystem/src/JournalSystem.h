@@ -66,6 +66,7 @@ public:
     QString signalCaptureId() const;
     void reportSignal(const QString& name);
     void reportEvent(const QString& source, const QString& event);
+    void reportEvent(const QString& source, const QString& event, bool requireScriptDeclaration);
     QJsonArray stopRecording();
     bool executeEntry(const JournalEntry& entry, QString* error = nullptr);
 
@@ -73,6 +74,7 @@ signals:
     void listeningChanged();
     void recordingChanged();
     void signalCaptureStarted();
+    void replayScriptStarted();
     void replayingChanged();
 
 protected:
@@ -89,6 +91,16 @@ private:
         JournalEntry entry;
         QJsonObject payload;
         QJsonArray expected;
+    };
+    struct PendingScriptSignal {
+        QString name;
+        qsizetype arrivalGroup;
+        qint64 elapsedMs;
+    };
+    struct ScriptSignalMatch {
+        QList<qsizetype> matchedIndices;
+        QJsonObject missing;
+        QJsonObject remainingCounts;
     };
     struct FileReplay {
         QString path;
@@ -107,9 +119,11 @@ private:
     void clearScript();
     static bool validSignalName(const QString& name);
     QJsonObject scriptStatus(qsizetype after = 0) const;
-    QJsonObject scriptSignalGroup(const ScriptStep* step) const;
+    ScriptSignalMatch matchScriptSignals(const QJsonArray& expected) const;
+    void consumeScriptSignals(const ScriptSignalMatch& match);
+    QJsonObject scriptSignalGroup(const ScriptStep* step, const ScriptSignalMatch& match,
+                                  bool terminal) const;
     QJsonObject scriptWaitingSignalGroup() const;
-    bool scriptReadiness(const ScriptStep& step, bool& ready, QString& error) const;
     bool executeScriptStep(const ScriptStep& step, QJsonObject& result, QString& error);
     void failScript(const QString& error, const QJsonObject& group = {});
     QQuickWindow* resolveWindow(const QJsonObject& descriptor) const;
@@ -148,6 +162,7 @@ private:
     QList<ScriptStep> m_scriptSteps;
     QJsonArray m_scriptTail;
     QJsonArray m_observedSignals;
+    QList<PendingScriptSignal> m_pendingScriptSignals;
     QJsonArray m_scriptGroups;
     QJsonArray m_scriptResults;
     QTimer m_scriptTimer;
@@ -159,10 +174,7 @@ private:
     qsizetype m_scriptIndex{0};
     qint64 m_scriptDue{0};
     qint64 m_tailMatchedSince{-1};
-    qint64 m_targetWaitStart{-1};
     qint64 m_validationStartedMs{0};
-    int m_targetProbeCount{0};
-    QString m_targetStartedAt;
     bool m_scriptValidate{true};
     bool m_scriptManual{false};
     bool m_scriptHasSignals{false};

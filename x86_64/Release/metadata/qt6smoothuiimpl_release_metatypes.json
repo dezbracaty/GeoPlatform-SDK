@@ -1930,7 +1930,7 @@
                         ]
                     }
                 ],
-                "lineNumber": 50,
+                "lineNumber": 51,
                 "methods": [
                     {
                         "access": "public",
@@ -1942,6 +1942,36 @@
                         ],
                         "index": 8,
                         "name": "reportComponentEvent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "event",
+                                "type": "QString"
+                            }
+                        ],
+                        "index": 9,
+                        "name": "reportComponentOpened",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 10,
+                        "name": "reportComponentClosed",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "owner",
+                                "type": "QWindow*"
+                            }
+                        ],
+                        "index": 11,
+                        "name": "reportDialogOpened",
                         "returnType": "void"
                     }
                 ],

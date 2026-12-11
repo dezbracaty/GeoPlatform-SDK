@@ -11,6 +11,11 @@ import SmoothUI.impl
 */
 T.Menu {
 id: control
+Connections {
+target: control
+function onOpened() { control.SmoothUI.reportComponentOpened("opened") }
+function onClosed() { control.SmoothUI.reportComponentClosed() }
+}
 popupType: {
 if(Tools.isQtVersionOrGreater(6, 11, 0)){
 return Qt.platform.pluginName !== "wayland" ? Popup.Window : Popup.Item
