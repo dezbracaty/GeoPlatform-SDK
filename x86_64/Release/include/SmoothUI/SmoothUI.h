@@ -15,6 +15,7 @@ Each QML control can access these properties via \c{control.SmoothUI.theme},
 #include <QtQml>
 #include <QWindow>
 #include <QColor>
+#include <QPointer>
 #include <functional>
 #include <QtQml/qqmlprivate.h>
 #include "stdafx.h"
@@ -119,3 +120,24 @@ private:
 };
 
 QML_DECLARE_TYPEINFO(SmoothUI, QML_HAS_ATTACHED_PROPERTIES)
+
+class AnimationEventBinding : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+
+public:
+    Q_INVOKABLE void report(QObject* animation, bool running);
+
+private Q_SLOTS:
+    void invalidateOwner();
+
+private:
+    void bindOwner(QObject* animation);
+
+    QPointer<SmoothUI> m_owner;
+    QMetaObject::Connection m_targetDestroyed;
+    QByteArray m_nativeType;
+    bool m_watchingTarget = false;
+    bool m_targetInvalidated = false;
+};

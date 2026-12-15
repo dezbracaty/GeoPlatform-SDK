@@ -7,6 +7,20 @@ import QtQuick.tooling 1.2
 
 Module {
     Component {
+        file: "SmoothUI.h"
+        name: "AnimationEventBinding"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        exports: ["SmoothUI.impl/AnimationEventBinding 1.0"]
+        exportMetaObjectRevisions: [256]
+        Method { name: "invalidateOwner" }
+        Method {
+            name: "report"
+            Parameter { name: "animation"; type: "QObject"; isPointer: true }
+            Parameter { name: "running"; type: "bool" }
+        }
+    }
+    Component {
         file: "BaseDBObject.hpp"
         name: "BaseDBObject"
         accessSemantics: "reference"

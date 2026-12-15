@@ -2,7 +2,7 @@
   "APP_SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "7f6d94bb618b7a71d5527747226f7462a360b36f"
+    "HEAD": "6554bf14f5564f835256d216f24f06f14bf35d6d"
   },
   "CMAKE_BUILD_TYPE": "Release",
   "CMAKE_CXX_COMPILER_ID": "AppleClang",
@@ -57,22 +57,22 @@
   "SDK_FORMAT": 3,
   "SOURCE_INPUTS": {
     "OrcaSlicer": {
-      "content_sha256": "1a9318604e3fd5258e7e6d27fc9546f7ae56c2b7ee4f933db0284e91faa54a71",
+      "content_sha256": "61309c06cf16757d9b9a0a7053ede13e33776c02ae9249a8448ad0aaf8c486a0",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "bbcfa95fbac3302d06a45469f1c692c8870a2366"
+      "revision": "223d0696bdfa3c4efd2336d3166f7cc870902d61"
     },
     "SmoothUI": {
-      "content_sha256": "b04969a4df0de7fe3dc4f3ef5e5e9de37397227a6f664bbcfb0c9359dd40baa1",
+      "content_sha256": "53676b16098f1be572432e742b0bd1a9472f833f9fa13880a7ac991bd94fd4f4",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "e819ef61b98978ad04ac46cf789aedd93f978fb8"
+      "revision": "8f806d3bc511012a9c5aaec18d36469095a6db07"
     },
     "SmoothUIDock": {
-      "content_sha256": "ca3c2b2cc877bda47154eff038537e0a4252c7358ada4ddc4771098868fc6157",
+      "content_sha256": "615201cca46aa2803d266e8f86e1af1075e9353ec28e3f32f9aead613f710b41",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "0ef2365585071f28ff6f584d272547958dc69022"
+      "revision": "f73bdd4f4f0d9013caddaf0abe64fd0a9aaceaa6"
     },
     "SmoothUIDock/KDDockWidgets": {
       "content_sha256": "2afbb6b13659fcc9819cabae3218599879136caeb10098f3c52647e52748fe84",
@@ -88,17 +88,17 @@
     "SmoothUIDock/KDDockWidgets": false
   },
   "SOURCE_REVISIONS": {
-    "OrcaSlicer": "bbcfa95fbac3302d06a45469f1c692c8870a2366",
-    "SmoothUI": "e819ef61b98978ad04ac46cf789aedd93f978fb8",
-    "SmoothUIDock": "0ef2365585071f28ff6f584d272547958dc69022",
+    "OrcaSlicer": "223d0696bdfa3c4efd2336d3166f7cc870902d61",
+    "SmoothUI": "8f806d3bc511012a9c5aaec18d36469095a6db07",
+    "SmoothUIDock": "f73bdd4f4f0d9013caddaf0abe64fd0a9aaceaa6",
     "SmoothUIDock/KDDockWidgets": "b2d189c677e15c391999f56ebb3683a08cc86f63"
   },
   "SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "3b65c03c8f3c60df3ad5f9cce4c1dbd37e259d2f",
+    "HEAD": "d6dea275bd16a8ca267813fc12fe4b69e713b63e",
     "MERGE_HEAD": ""
   },
   "UI_BINARY_PACKAGE_VERSION": 1,
-  "UI_PACKAGE_SHA256": "18d311dc0122299c80af6b7b0aa2cafd9204a308ed68059a5e33b660ce318cf3"
+  "UI_PACKAGE_SHA256": "1afc5b5f140d2c1f02042c844651b7d257616a58cafbc9f1529a4c742958db31"
 }

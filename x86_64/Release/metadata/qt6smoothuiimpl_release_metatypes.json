@@ -1930,7 +1930,7 @@
                         ]
                     }
                 ],
-                "lineNumber": 51,
+                "lineNumber": 52,
                 "methods": [
                     {
                         "access": "public",
@@ -2149,6 +2149,50 @@
                     {
                         "access": "public",
                         "name": "QQuickAttachedPropertyPropagator"
+                    }
+                ]
+            },
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "className": "AnimationEventBinding",
+                "lineNumber": 124,
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "animation",
+                                "type": "QObject*"
+                            },
+                            {
+                                "name": "running",
+                                "type": "bool"
+                            }
+                        ],
+                        "index": 1,
+                        "name": "report",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "AnimationEventBinding",
+                "slots": [
+                    {
+                        "access": "private",
+                        "index": 0,
+                        "name": "invalidateOwner",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
                     }
                 ]
             }

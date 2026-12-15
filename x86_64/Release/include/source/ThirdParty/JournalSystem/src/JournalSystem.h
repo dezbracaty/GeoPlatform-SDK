@@ -165,6 +165,7 @@ private:
     QList<PendingScriptSignal> m_pendingScriptSignals;
     QJsonArray m_scriptGroups;
     QJsonArray m_scriptResults;
+    QJsonArray m_scriptReviewIssues;
     QTimer m_scriptTimer;
     std::unique_ptr<FileReplay> m_fileReplay;
     QElapsedTimer m_scriptClock;

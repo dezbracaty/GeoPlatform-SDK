@@ -820,7 +820,7 @@
                 "methods": [
                     {
                         "access": "public",
-                        "index": 6,
+                        "index": 7,
                         "isConst": true,
                         "name": "getAvailableRefreshRates",
                         "returnType": "QList<int>"
@@ -891,6 +891,34 @@
                         "designable": true,
                         "final": false,
                         "index": 4,
+                        "name": "backgroundRendering",
+                        "notify": "backgroundRenderingChanged",
+                        "read": "backgroundRendering",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setBackgroundRendering"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "backgroundRenderingOverridden",
+                        "read": "backgroundRenderingOverridden",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
                         "name": "antialiasing",
                         "notify": "antialiasingChanged",
                         "read": "antialiasing",
@@ -905,7 +933,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 5,
+                        "index": 7,
                         "name": "antialiasingType",
                         "notify": "antialiasingChanged",
                         "read": "antialiasingType",
@@ -920,7 +948,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 6,
+                        "index": 8,
                         "name": "antialiasingSamples",
                         "notify": "antialiasingChanged",
                         "read": "antialiasingSamples",
@@ -935,7 +963,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 7,
+                        "index": 9,
                         "name": "prepareAntialiasing",
                         "notify": "antialiasingResultChanged",
                         "read": "prepareAntialiasing",
@@ -949,7 +977,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 8,
+                        "index": 10,
                         "name": "previewAntialiasing",
                         "notify": "antialiasingResultChanged",
                         "read": "previewAntialiasing",
@@ -989,12 +1017,18 @@
                     {
                         "access": "public",
                         "index": 4,
-                        "name": "antialiasingChanged",
+                        "name": "backgroundRenderingChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 5,
+                        "name": "antialiasingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 6,
                         "name": "antialiasingResultChanged",
                         "returnType": "void"
                     }

@@ -5,6 +5,13 @@ classname SmoothUI_ControlsPlugin
 designersupported
 typeinfo SmoothUIControls.qmltypes
 prefer :/qt/qml/SmoothUI/Controls/
+ColorAnimation 1.0 ColorAnimation.qml
+NumberAnimation 1.0 NumberAnimation.qml
+ParallelAnimation 1.0 ParallelAnimation.qml
+PropertyAnimation 1.0 PropertyAnimation.qml
+RotationAnimator 1.0 RotationAnimator.qml
+SequentialAnimation 1.0 SequentialAnimation.qml
+Transition 1.0 Transition.qml
 StandardButton 1.0 StandardButton.qml
 NavigationView 1.0 NavigationView.qml
 PaneItem 1.0 PaneItem.qml
