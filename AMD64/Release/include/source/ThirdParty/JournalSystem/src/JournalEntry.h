@@ -12,6 +12,7 @@ class QObject;
 enum class JournalEntryKind {
     MouseInput,
     KeyInput,
+    InputMethodCommit,
     PointerInput,
     WheelInput,
     DragDropInput,
@@ -28,7 +29,7 @@ struct JOURNALSYSTEM_EXPORT JournalEntry {
 
 JOURNALSYSTEM_EXPORT QString journalEntryKindName(JournalEntryKind kind);
 
-// Strict Journal v2 entry codec. Entries without kind/atMs/payload are invalid.
+// Strict Journal entry codec. Entries without kind/atMs/payload are invalid.
 JOURNALSYSTEM_EXPORT bool parseJournalEntry(
     const QJsonObject& object,
     JournalEntry* entry,
@@ -36,7 +37,7 @@ JOURNALSYSTEM_EXPORT bool parseJournalEntry(
 
 JOURNALSYSTEM_EXPORT QJsonObject serializeJournalEntry(const JournalEntry& entry);
 
-// Converts one physical Qt input event into the strict Journal v2 shape.
+// Converts one physical Qt input event into the strict Journal shape.
 JOURNALSYSTEM_EXPORT bool recordJournalInput(
     QObject* target,
     QEvent* event,

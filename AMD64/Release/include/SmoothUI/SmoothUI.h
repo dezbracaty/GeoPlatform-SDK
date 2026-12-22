@@ -13,6 +13,7 @@ Each QML control can access these properties via \c{control.SmoothUI.theme},
 
 #include <QObject>
 #include <QtQml>
+#include <QWindow>
 #include <QColor>
 #include <functional>
 #include <QtQml/qqmlprivate.h>
@@ -96,14 +97,21 @@ public:
     void propagatePrimaryColor();
 
     // The host may observe the original component's event on the GUI thread.
-    using ComponentEventReporter = std::function<void(QObject*, const QString&)>;
+    using ComponentEventReporter = std::function<void(const QString& source, const QString& event)>;
     static void setComponentEventReporter(ComponentEventReporter reporter);
     Q_INVOKABLE void reportComponentEvent(const QString& event);
+    Q_INVOKABLE void reportComponentOpened(const QString& event);
+    Q_INVOKABLE void reportComponentClosed();
+    Q_INVOKABLE void reportDialogOpened(QWindow* owner);
 
     static SmoothUI *qmlAttachedProperties(QObject *object);
     static GlobalConfig *config;
 
 private:
+    void finishComponentLifecycle(QObject* component);
+
+    QMetaObject::Connection m_componentLifetime;
+    bool m_componentOpened = false;
     bool m_dark;
     bool m_explicitDark = false;
     QVariant m_primaryColor;
@@ -111,3 +119,24 @@ private:
 };
 
 QML_DECLARE_TYPEINFO(SmoothUI, QML_HAS_ATTACHED_PROPERTIES)
+
+class AnimationEventBinding : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+
+public:
+    ~AnimationEventBinding() override;
+    Q_INVOKABLE void report(QObject* animation, bool running);
+
+private Q_SLOTS:
+    void finish();
+
+private:
+    QString bindOwner(QObject* animation);
+
+    QString m_activeSource;
+    QMetaObject::Connection m_targetDestroyed;
+    QByteArray m_nativeType;
+    bool m_watchingTarget = false;
+};

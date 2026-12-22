@@ -7,6 +7,22 @@ import QtQuick.tooling 1.2
 
 Module {
     Component {
+        file: "SmoothUI.h"
+        lineNumber: 123
+        name: "AnimationEventBinding"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        exports: ["SmoothUI.impl/AnimationEventBinding 1.0"]
+        exportMetaObjectRevisions: [256]
+        Method { name: "finish"; lineNumber: 133 }
+        Method {
+            name: "report"
+            lineNumber: 130
+            Parameter { name: "animation"; type: "QObject"; isPointer: true }
+            Parameter { name: "running"; type: "bool" }
+        }
+    }
+    Component {
         file: "BaseDBObject.hpp"
         lineNumber: 9
         name: "BaseDBObject"
@@ -285,44 +301,45 @@ Module {
         Property { name: "topmost"; type: "bool"; notify: "topmostChanged"; index: 2; lineNumber: 35 }
         Property { name: "disabled"; type: "bool"; notify: "disabledChanged"; index: 3; lineNumber: 37 }
         Property { name: "fixSize"; type: "bool"; notify: "fixSizeChanged"; index: 4; lineNumber: 39 }
-        Property { name: "dark"; type: "bool"; notify: "darkChanged"; index: 5; lineNumber: 41 }
+        Property { name: "addAppBarHeight"; type: "bool"; index: 5; lineNumber: 41 }
+        Property { name: "dark"; type: "bool"; notify: "darkChanged"; index: 6; lineNumber: 43 }
         Property {
             name: "windowEffect"
             type: "int"
             notify: "windowEffectChanged"
-            index: 6
-            lineNumber: 43
+            index: 7
+            lineNumber: 45
         }
         Property {
             name: "useQtFrameless"
             type: "bool"
             notify: "useQtFramelessChanged"
-            index: 7
-            lineNumber: 45
+            index: 8
+            lineNumber: 47
         }
         Signal { name: "appbarChanged"; lineNumber: 31 }
         Signal { name: "buttonMaximizedChanged"; lineNumber: 33 }
         Signal { name: "topmostChanged"; lineNumber: 35 }
         Signal { name: "disabledChanged"; lineNumber: 37 }
         Signal { name: "fixSizeChanged"; lineNumber: 39 }
-        Signal { name: "darkChanged"; lineNumber: 41 }
-        Signal { name: "windowEffectChanged"; lineNumber: 43 }
-        Signal { name: "useQtFramelessChanged"; lineNumber: 45 }
-        Method { name: "showFullScreen"; lineNumber: 54 }
-        Method { name: "showMaximized"; lineNumber: 56 }
-        Method { name: "showMinimized"; lineNumber: 58 }
-        Method { name: "showNormal"; lineNumber: 60 }
+        Signal { name: "darkChanged"; lineNumber: 43 }
+        Signal { name: "windowEffectChanged"; lineNumber: 45 }
+        Signal { name: "useQtFramelessChanged"; lineNumber: 47 }
+        Method { name: "showFullScreen"; lineNumber: 56 }
+        Method { name: "showMaximized"; lineNumber: 58 }
+        Method { name: "showMinimized"; lineNumber: 60 }
+        Method { name: "showNormal"; lineNumber: 62 }
         Method {
             name: "setHitTestVisible"
-            lineNumber: 62
+            lineNumber: 64
             Parameter { type: "QQuickItem"; isPointer: true }
         }
         Method {
             name: "setHitTestInvisible"
-            lineNumber: 64
+            lineNumber: 66
             Parameter { type: "QQuickItem"; isPointer: true }
         }
-        Method { name: "onDestruction"; lineNumber: 66 }
+        Method { name: "onDestruction"; lineNumber: 68 }
     }
     Component {
         file: "ImageItem.h"
@@ -1395,7 +1412,7 @@ Module {
     }
     Component {
         file: "SmoothUI.h"
-        lineNumber: 50
+        lineNumber: 51
         name: "SmoothUI"
         accessSemantics: "reference"
         prototype: "QQuickAttachedPropertyPropagator"
@@ -1407,32 +1424,32 @@ Module {
             alias: "DarkMode"
             isFlag: true
             type: "int"
-            lineNumber: 77
+            lineNumber: 78
             values: ["Light", "Dark", "System"]
         }
-        Property { name: "radius"; type: "int"; notify: "radiusChanged"; index: 0; lineNumber: 54 }
+        Property { name: "radius"; type: "int"; notify: "radiusChanged"; index: 0; lineNumber: 55 }
         Property {
             name: "highlightMoveDuration"
             type: "int"
             notify: "highlightMoveDurationChanged"
             index: 1
-            lineNumber: 56
+            lineNumber: 57
         }
-        Property { name: "theme"; type: "QVariant"; notify: "themeChanged"; index: 2; lineNumber: 58 }
-        Property { name: "textColor"; type: "QColor"; notify: "textColorChanged"; index: 3; lineNumber: 60 }
+        Property { name: "theme"; type: "QVariant"; notify: "themeChanged"; index: 2; lineNumber: 59 }
+        Property { name: "textColor"; type: "QColor"; notify: "textColorChanged"; index: 3; lineNumber: 61 }
         Property {
             name: "iconFamily"
             type: "QString"
             notify: "iconFamilyChanged"
             index: 4
-            lineNumber: 62
+            lineNumber: 63
         }
         Property {
             name: "minimumHeight"
             type: "int"
             notify: "minimumHeightChanged"
             index: 5
-            lineNumber: 64
+            lineNumber: 65
         }
         Property {
             name: "dark"
@@ -1442,7 +1459,7 @@ Module {
             reset: "resetDark"
             notify: "darkChanged"
             index: 6
-            lineNumber: 66
+            lineNumber: 67
             isFinal: true
         }
         Property {
@@ -1453,21 +1470,32 @@ Module {
             reset: "resetPrimaryColor"
             notify: "primaryColorChanged"
             index: 7
-            lineNumber: 68
+            lineNumber: 69
             isFinal: true
         }
-        Signal { name: "radiusChanged"; lineNumber: 54 }
-        Signal { name: "highlightMoveDurationChanged"; lineNumber: 56 }
-        Signal { name: "themeChanged"; lineNumber: 58 }
-        Signal { name: "textColorChanged"; lineNumber: 60 }
-        Signal { name: "iconFamilyChanged"; lineNumber: 62 }
-        Signal { name: "minimumHeightChanged"; lineNumber: 64 }
-        Signal { name: "darkChanged"; lineNumber: 83 }
-        Signal { name: "primaryColorChanged"; lineNumber: 91 }
+        Signal { name: "radiusChanged"; lineNumber: 55 }
+        Signal { name: "highlightMoveDurationChanged"; lineNumber: 57 }
+        Signal { name: "themeChanged"; lineNumber: 59 }
+        Signal { name: "textColorChanged"; lineNumber: 61 }
+        Signal { name: "iconFamilyChanged"; lineNumber: 63 }
+        Signal { name: "minimumHeightChanged"; lineNumber: 65 }
+        Signal { name: "darkChanged"; lineNumber: 84 }
+        Signal { name: "primaryColorChanged"; lineNumber: 92 }
         Method {
             name: "reportComponentEvent"
-            lineNumber: 101
+            lineNumber: 102
             Parameter { name: "event"; type: "QString" }
+        }
+        Method {
+            name: "reportComponentOpened"
+            lineNumber: 103
+            Parameter { name: "event"; type: "QString" }
+        }
+        Method { name: "reportComponentClosed"; lineNumber: 104 }
+        Method {
+            name: "reportDialogOpened"
+            lineNumber: 105
+            Parameter { name: "owner"; type: "QWindow"; isPointer: true }
         }
     }
     Component {

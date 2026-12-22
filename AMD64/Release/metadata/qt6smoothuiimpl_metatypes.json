@@ -771,28 +771,28 @@
                     {
                         "access": "public",
                         "index": 8,
-                        "lineNumber": 54,
+                        "lineNumber": 56,
                         "name": "showFullScreen",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 9,
-                        "lineNumber": 56,
+                        "lineNumber": 58,
                         "name": "showMaximized",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 10,
-                        "lineNumber": 58,
+                        "lineNumber": 60,
                         "name": "showMinimized",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 11,
-                        "lineNumber": 60,
+                        "lineNumber": 62,
                         "name": "showNormal",
                         "returnType": "void"
                     },
@@ -804,7 +804,7 @@
                             }
                         ],
                         "index": 12,
-                        "lineNumber": 62,
+                        "lineNumber": 64,
                         "name": "setHitTestVisible",
                         "returnType": "void"
                     },
@@ -816,14 +816,14 @@
                             }
                         ],
                         "index": 13,
-                        "lineNumber": 64,
+                        "lineNumber": 66,
                         "name": "setHitTestInvisible",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 14,
-                        "lineNumber": 66,
+                        "lineNumber": 68,
                         "name": "onDestruction",
                         "returnType": "void"
                     }
@@ -921,6 +921,22 @@
                         "final": false,
                         "index": 5,
                         "lineNumber": 41,
+                        "member": "m_addAppBarHeight",
+                        "name": "addAppBarHeight",
+                        "override": false,
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "lineNumber": 43,
                         "member": "m_dark",
                         "name": "dark",
                         "notify": "darkChanged",
@@ -936,8 +952,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 6,
-                        "lineNumber": 43,
+                        "index": 7,
+                        "lineNumber": 45,
                         "member": "m_windowEffect",
                         "name": "windowEffect",
                         "notify": "windowEffectChanged",
@@ -953,8 +969,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 7,
-                        "lineNumber": 45,
+                        "index": 8,
+                        "lineNumber": 47,
                         "member": "m_useQtFrameless",
                         "name": "useQtFrameless",
                         "notify": "useQtFramelessChanged",
@@ -1007,21 +1023,21 @@
                     {
                         "access": "public",
                         "index": 5,
-                        "lineNumber": 41,
+                        "lineNumber": 43,
                         "name": "darkChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 6,
-                        "lineNumber": 43,
+                        "lineNumber": 45,
                         "name": "windowEffectChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 7,
-                        "lineNumber": 45,
+                        "lineNumber": 47,
                         "name": "useQtFramelessChanged",
                         "returnType": "void"
                     }
@@ -2169,7 +2185,7 @@
                         "alias": "DarkMode",
                         "isClass": false,
                         "isFlag": true,
-                        "lineNumber": 77,
+                        "lineNumber": 78,
                         "name": "DarkModes",
                         "type": "int",
                         "values": [
@@ -2179,7 +2195,7 @@
                         ]
                     }
                 ],
-                "lineNumber": 50,
+                "lineNumber": 51,
                 "methods": [
                     {
                         "access": "public",
@@ -2190,8 +2206,41 @@
                             }
                         ],
                         "index": 8,
-                        "lineNumber": 101,
+                        "lineNumber": 102,
                         "name": "reportComponentEvent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "event",
+                                "type": "QString"
+                            }
+                        ],
+                        "index": 9,
+                        "lineNumber": 103,
+                        "name": "reportComponentOpened",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 10,
+                        "lineNumber": 104,
+                        "name": "reportComponentClosed",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "owner",
+                                "type": "QWindow*"
+                            }
+                        ],
+                        "index": 11,
+                        "lineNumber": 105,
+                        "name": "reportDialogOpened",
                         "returnType": "void"
                     }
                 ],
@@ -2202,7 +2251,7 @@
                         "designable": true,
                         "final": false,
                         "index": 0,
-                        "lineNumber": 54,
+                        "lineNumber": 55,
                         "member": "m_radius",
                         "name": "radius",
                         "notify": "radiusChanged",
@@ -2219,7 +2268,7 @@
                         "designable": true,
                         "final": false,
                         "index": 1,
-                        "lineNumber": 56,
+                        "lineNumber": 57,
                         "member": "m_highlightMoveDuration",
                         "name": "highlightMoveDuration",
                         "notify": "highlightMoveDurationChanged",
@@ -2236,7 +2285,7 @@
                         "designable": true,
                         "final": false,
                         "index": 2,
-                        "lineNumber": 58,
+                        "lineNumber": 59,
                         "member": "m_theme",
                         "name": "theme",
                         "notify": "themeChanged",
@@ -2253,7 +2302,7 @@
                         "designable": true,
                         "final": false,
                         "index": 3,
-                        "lineNumber": 60,
+                        "lineNumber": 61,
                         "member": "m_textColor",
                         "name": "textColor",
                         "notify": "textColorChanged",
@@ -2270,7 +2319,7 @@
                         "designable": true,
                         "final": false,
                         "index": 4,
-                        "lineNumber": 62,
+                        "lineNumber": 63,
                         "member": "m_iconFamily",
                         "name": "iconFamily",
                         "notify": "iconFamilyChanged",
@@ -2287,7 +2336,7 @@
                         "designable": true,
                         "final": false,
                         "index": 5,
-                        "lineNumber": 64,
+                        "lineNumber": 65,
                         "member": "m_minimumHeight",
                         "name": "minimumHeight",
                         "notify": "minimumHeightChanged",
@@ -2304,7 +2353,7 @@
                         "designable": true,
                         "final": true,
                         "index": 6,
-                        "lineNumber": 66,
+                        "lineNumber": 67,
                         "name": "dark",
                         "notify": "darkChanged",
                         "override": false,
@@ -2323,7 +2372,7 @@
                         "designable": true,
                         "final": true,
                         "index": 7,
-                        "lineNumber": 68,
+                        "lineNumber": 69,
                         "name": "primaryColor",
                         "notify": "primaryColorChanged",
                         "override": false,
@@ -2343,56 +2392,56 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 54,
+                        "lineNumber": 55,
                         "name": "radiusChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 56,
+                        "lineNumber": 57,
                         "name": "highlightMoveDurationChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 2,
-                        "lineNumber": 58,
+                        "lineNumber": 59,
                         "name": "themeChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 60,
+                        "lineNumber": 61,
                         "name": "textColorChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 4,
-                        "lineNumber": 62,
+                        "lineNumber": 63,
                         "name": "iconFamilyChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 5,
-                        "lineNumber": 64,
+                        "lineNumber": 65,
                         "name": "minimumHeightChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 6,
-                        "lineNumber": 83,
+                        "lineNumber": 84,
                         "name": "darkChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 7,
-                        "lineNumber": 91,
+                        "lineNumber": 92,
                         "name": "primaryColorChanged",
                         "returnType": "void"
                     }
@@ -2401,6 +2450,52 @@
                     {
                         "access": "public",
                         "name": "QQuickAttachedPropertyPropagator"
+                    }
+                ]
+            },
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "auto"
+                    }
+                ],
+                "className": "AnimationEventBinding",
+                "lineNumber": 123,
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "animation",
+                                "type": "QObject*"
+                            },
+                            {
+                                "name": "running",
+                                "type": "bool"
+                            }
+                        ],
+                        "index": 1,
+                        "lineNumber": 130,
+                        "name": "report",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "AnimationEventBinding",
+                "slots": [
+                    {
+                        "access": "private",
+                        "index": 0,
+                        "lineNumber": 133,
+                        "name": "finish",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
                     }
                 ]
             }

@@ -72,7 +72,7 @@ add_library(JournalSystem STATIC IMPORTED)
 set_target_properties(JournalSystem PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "JOURNALSYSTEM_LIBRARY"
   INTERFACE_INCLUDE_DIRECTORIES "${_GPLATFORM_SDK_ROOT}/include/source/ThirdParty/JournalSystem/src"
-  INTERFACE_LINK_LIBRARIES "Qt6::Core;Qt6::Gui;Qt6::Quick;Qt6::Network"
+  INTERFACE_LINK_LIBRARIES "Qt6::Core;Qt6::Gui;Qt6::Quick;Qt6::Network;\$<LINK_ONLY:Qt6::GuiPrivate>"
 )
 
 # Create imported target RenderPreferences
@@ -128,7 +128,7 @@ add_library(FacetPaintingCore STATIC IMPORTED)
 set_target_properties(FacetPaintingCore PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_GPLATFORM_SDK_ROOT}/include/source/Core/src/FacetPaintingCore/include"
-  INTERFACE_LINK_LIBRARIES "BaseTypes;BaseGeometry;AppDB;Foundation;Qt6::Core;Qt6::Gui;Eigen3::Eigen"
+  INTERFACE_LINK_LIBRARIES "BaseTypes;Foundation;Qt6::Core;Qt6::Gui;Eigen3::Eigen"
 )
 
 # Create imported target Parametric

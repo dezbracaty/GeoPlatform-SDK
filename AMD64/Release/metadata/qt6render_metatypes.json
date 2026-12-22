@@ -30,6 +30,10 @@
                             {
                                 "name": "presentedAtNs",
                                 "type": "qint64"
+                            },
+                            {
+                                "name": "sceneSyncStartedNs",
+                                "type": "qint64"
                             }
                         ],
                         "index": 1,
@@ -42,21 +46,21 @@
                     {
                         "access": "public",
                         "index": 2,
-                        "lineNumber": 64,
+                        "lineNumber": 65,
                         "name": "prepareNode",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 65,
+                        "lineNumber": 66,
                         "name": "releaseRetiredFrames",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 4,
-                        "lineNumber": 66,
+                        "lineNumber": 67,
                         "name": "detachPresentation",
                         "returnType": "void"
                     },
@@ -69,7 +73,7 @@
                             }
                         ],
                         "index": 5,
-                        "lineNumber": 68,
+                        "lineNumber": 69,
                         "name": "setRenderSession",
                         "returnType": "void"
                     }
@@ -103,7 +107,7 @@
                     {
                         "isClass": true,
                         "isFlag": false,
-                        "lineNumber": 107,
+                        "lineNumber": 108,
                         "name": "RenderingMode",
                         "values": [
                             "Standard",
@@ -115,7 +119,7 @@
                     {
                         "isClass": true,
                         "isFlag": false,
-                        "lineNumber": 115,
+                        "lineNumber": 116,
                         "name": "RendererRole",
                         "values": [
                             "Compatibility",
@@ -125,12 +129,12 @@
                         ]
                     }
                 ],
-                "lineNumber": 74,
+                "lineNumber": 75,
                 "methods": [
                     {
                         "access": "public",
-                        "index": 14,
-                        "lineNumber": 141,
+                        "index": 15,
+                        "lineNumber": 142,
                         "name": "activateView",
                         "returnType": "void"
                     },
@@ -142,8 +146,8 @@
                                 "type": "ThreadRendererQmlItem*"
                             }
                         ],
-                        "index": 15,
-                        "lineNumber": 142,
+                        "index": 16,
+                        "lineNumber": 143,
                         "name": "copyCameraStateFrom",
                         "returnType": "bool"
                     }
@@ -155,7 +159,7 @@
                         "designable": true,
                         "final": false,
                         "index": 0,
-                        "lineNumber": 78,
+                        "lineNumber": 79,
                         "name": "viewId",
                         "notify": "viewIdChanged",
                         "override": false,
@@ -172,7 +176,7 @@
                         "designable": true,
                         "final": false,
                         "index": 1,
-                        "lineNumber": 81,
+                        "lineNumber": 82,
                         "name": "fpsMonitor",
                         "notify": "fpsMonitorChanged",
                         "override": false,
@@ -189,7 +193,7 @@
                         "designable": true,
                         "final": false,
                         "index": 2,
-                        "lineNumber": 84,
+                        "lineNumber": 85,
                         "name": "renderingMode",
                         "notify": "renderingModeChanged",
                         "override": false,
@@ -207,7 +211,7 @@
                         "designable": true,
                         "final": false,
                         "index": 3,
-                        "lineNumber": 88,
+                        "lineNumber": 89,
                         "name": "rendererRole",
                         "notify": "rendererRoleChanged",
                         "override": false,
@@ -225,7 +229,7 @@
                         "designable": true,
                         "final": false,
                         "index": 4,
-                        "lineNumber": 92,
+                        "lineNumber": 93,
                         "name": "resolvedBackendId",
                         "notify": "resolvedBackendIdChanged",
                         "override": false,
@@ -242,7 +246,7 @@
                         "designable": true,
                         "final": false,
                         "index": 5,
-                        "lineNumber": 96,
+                        "lineNumber": 97,
                         "name": "renderActive",
                         "notify": "renderActiveChanged",
                         "override": false,
@@ -260,7 +264,7 @@
                         "designable": true,
                         "final": false,
                         "index": 6,
-                        "lineNumber": 99,
+                        "lineNumber": 100,
                         "name": "isFrameReady",
                         "notify": "frameReadyChanged",
                         "override": false,
@@ -277,7 +281,7 @@
                         "designable": true,
                         "final": false,
                         "index": 7,
-                        "lineNumber": 102,
+                        "lineNumber": 103,
                         "name": "hasPresentedFrame",
                         "notify": "hasPresentedFrameChanged",
                         "override": false,
@@ -294,7 +298,7 @@
                         "designable": true,
                         "final": false,
                         "index": 8,
-                        "lineNumber": 103,
+                        "lineNumber": 104,
                         "name": "renderingError",
                         "notify": "renderingErrorChanged",
                         "override": false,
@@ -312,35 +316,35 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 169,
+                        "lineNumber": 173,
                         "name": "fpsMonitorChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 170,
+                        "lineNumber": 174,
                         "name": "renderingModeChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 2,
-                        "lineNumber": 171,
+                        "lineNumber": 175,
                         "name": "rendererRoleChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 172,
+                        "lineNumber": 176,
                         "name": "resolvedBackendIdChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 4,
-                        "lineNumber": 173,
+                        "lineNumber": 177,
                         "name": "renderActiveChanged",
                         "returnType": "void"
                     },
@@ -353,35 +357,60 @@
                             }
                         ],
                         "index": 5,
-                        "lineNumber": 174,
+                        "lineNumber": 178,
                         "name": "presentationActiveChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 6,
-                        "lineNumber": 175,
+                        "lineNumber": 179,
                         "name": "frameReadyChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 7,
-                        "lineNumber": 176,
+                        "lineNumber": 180,
                         "name": "hasPresentedFrameChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
+                        "arguments": [
+                            {
+                                "name": "generation",
+                                "type": "quint64"
+                            },
+                            {
+                                "name": "frameId",
+                                "type": "quint64"
+                            },
+                            {
+                                "name": "sceneSyncStartedNs",
+                                "type": "qint64"
+                            },
+                            {
+                                "name": "presentedAtNs",
+                                "type": "qint64"
+                            }
+                        ],
                         "index": 8,
-                        "lineNumber": 177,
-                        "name": "renderingErrorChanged",
+                        "lineNumber": 181,
+                        "name": "synchronizedFramePresented",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 9,
-                        "lineNumber": 178,
+                        "lineNumber": 183,
+                        "name": "renderingErrorChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 10,
+                        "lineNumber": 184,
                         "name": "viewIdChanged",
                         "returnType": "void"
                     }
@@ -389,22 +418,22 @@
                 "slots": [
                     {
                         "access": "private",
-                        "index": 10,
-                        "lineNumber": 152,
+                        "index": 11,
+                        "lineNumber": 156,
                         "name": "onFrameReady",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 11,
-                        "lineNumber": 155,
+                        "index": 12,
+                        "lineNumber": 159,
                         "name": "onFramePreparationStarted",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 12,
-                        "lineNumber": 156,
+                        "index": 13,
+                        "lineNumber": 160,
                         "name": "onFramePreparationFinished",
                         "returnType": "void"
                     },
@@ -416,8 +445,8 @@
                                 "type": "QScreen*"
                             }
                         ],
-                        "index": 13,
-                        "lineNumber": 159,
+                        "index": 14,
+                        "lineNumber": 163,
                         "name": "onScreenChanged",
                         "returnType": "void"
                     }
@@ -899,7 +928,7 @@
                     {
                         "isClass": false,
                         "isFlag": false,
-                        "lineNumber": 28,
+                        "lineNumber": 30,
                         "name": "AntialiasingType",
                         "values": [
                             "FXAA",
@@ -909,7 +938,7 @@
                     {
                         "isClass": false,
                         "isFlag": false,
-                        "lineNumber": 31,
+                        "lineNumber": 33,
                         "name": "RefreshMode",
                         "values": [
                             "Auto",
@@ -922,9 +951,9 @@
                 "methods": [
                     {
                         "access": "public",
-                        "index": 6,
+                        "index": 7,
                         "isConst": true,
-                        "lineNumber": 151,
+                        "lineNumber": 155,
                         "name": "getAvailableRefreshRates",
                         "returnType": "QList<int>"
                     }
@@ -1007,6 +1036,40 @@
                         "final": false,
                         "index": 4,
                         "lineNumber": 21,
+                        "name": "backgroundRendering",
+                        "notify": "backgroundRenderingChanged",
+                        "override": false,
+                        "read": "backgroundRendering",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false,
+                        "write": "setBackgroundRendering"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "lineNumber": 22,
+                        "name": "backgroundRenderingOverridden",
+                        "override": false,
+                        "read": "backgroundRenderingOverridden",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "lineNumber": 23,
                         "name": "antialiasing",
                         "notify": "antialiasingChanged",
                         "override": false,
@@ -1023,8 +1086,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 5,
-                        "lineNumber": 22,
+                        "index": 7,
+                        "lineNumber": 24,
                         "name": "antialiasingType",
                         "notify": "antialiasingChanged",
                         "override": false,
@@ -1041,8 +1104,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 6,
-                        "lineNumber": 23,
+                        "index": 8,
+                        "lineNumber": 25,
                         "name": "antialiasingSamples",
                         "notify": "antialiasingChanged",
                         "override": false,
@@ -1059,8 +1122,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 7,
-                        "lineNumber": 24,
+                        "index": 9,
+                        "lineNumber": 26,
                         "name": "prepareAntialiasing",
                         "notify": "antialiasingResultChanged",
                         "override": false,
@@ -1076,8 +1139,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 8,
-                        "lineNumber": 25,
+                        "index": 10,
+                        "lineNumber": 27,
                         "name": "previewAntialiasing",
                         "notify": "antialiasingResultChanged",
                         "override": false,
@@ -1095,42 +1158,49 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 188,
+                        "lineNumber": 204,
                         "name": "refreshRateChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 189,
+                        "lineNumber": 205,
                         "name": "screenRefreshRateChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 2,
-                        "lineNumber": 190,
+                        "lineNumber": 206,
                         "name": "modeChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 191,
+                        "lineNumber": 207,
                         "name": "fixedRateChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 4,
-                        "lineNumber": 192,
-                        "name": "antialiasingChanged",
+                        "lineNumber": 208,
+                        "name": "backgroundRenderingChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 5,
-                        "lineNumber": 193,
+                        "lineNumber": 209,
+                        "name": "antialiasingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 6,
+                        "lineNumber": 210,
                         "name": "antialiasingResultChanged",
                         "returnType": "void"
                     }
