@@ -6,6 +6,7 @@ _TN("%1 results found");
 _TN("All Files (*)");
 _TN("Ascending");
 _TN("Cancel");
+_TN("Cannot open the folder shortcut.");
 _TN("Date Modified");
 _TN("Descending");
 _TN("Desktop");

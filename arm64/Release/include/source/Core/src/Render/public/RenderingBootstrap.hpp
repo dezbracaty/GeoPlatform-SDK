@@ -1,17 +1,19 @@
 #pragma once
 
-#include <memory>
+#include <RenderPickTypes.hpp>
+
+#include <functional>
 
 namespace GPlatform::Rendering {
 
-class IRenderViewLifecycleSink;
+void configureRenderDbRefreshReporter(std::function<void()> reporter);
+void reportRenderDbRefreshed();
 
 void configureGraphicsBeforeApplication();
 void configureGraphicsAfterApplication();
-void configureRenderViewLifecycleSink(
-    std::shared_ptr<IRenderViewLifecycleSink> sink);
+// Install before creating a viewport. Existing sessions keep their policy.
+void configureRenderPickEligibility(PickEligibility eligibility);
 
-// Render-host internal access to the application-composed lifecycle port.
-std::shared_ptr<IRenderViewLifecycleSink> renderViewLifecycleSink();
+PickEligibility renderPickEligibility();
 
 } // namespace GPlatform::Rendering

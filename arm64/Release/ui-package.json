@@ -3,86 +3,81 @@
   "modules": {
     "SmoothUI": {
       "path": "SmoothUI",
-      "protected_qml": true,
       "qml_count": 46,
-      "qrc_sha256": "28372f6a1ddec20cbcf4557e0e5f99895dfe641581400e3511be164560c5ae8d",
+      "qrc_sha256": "5fc19517e500e1a671d4dbd9da4a9ee47cf4c833af78f4adb2e1304fc026eb2f",
       "target": "SmoothUI"
     },
     "SmoothUI.Controls": {
       "path": "SmoothUI/Controls",
-      "protected_qml": true,
-      "qml_count": 118,
-      "qrc_sha256": "8dd1d164305e6a5328e69102ca9b823eb214bfdf01386221c8b52b8455f83f48",
+      "qml_count": 127,
+      "qrc_sha256": "018a5a5fe0242461d8cbfa89bca6b2756ea5d332eacc5b025c6c7e1feb1245d4",
       "target": "SmoothUIControls"
     },
     "SmoothUI.impl": {
       "path": "SmoothUI/impl",
-      "protected_qml": true,
-      "qml_count": 2,
-      "qrc_sha256": "99d9b2268fbac02f7cef073dff3b28bf825a77986cbf6a26fad9cee9b4ac78ae",
+      "qml_count": 4,
+      "qrc_sha256": "f2e81461cdd641fb22766714a189125ddef7d65f40398c2a74f75b80c1b0df9f",
       "target": "SmoothUIImpl"
     },
     "SmoothUIDock": {
       "path": "SmoothUIDock",
-      "protected_qml": true,
       "qml_count": 11,
-      "qrc_sha256": "23e5e987ea5b036549e405e3421034863bd746f21f2e61233b1fce9be5fa8771",
+      "qrc_sha256": "9b9323073c9ef68e3a87428a41cc0d1b2aaac4c8af98d4e3f5de1e5d8ad65bbd",
       "target": "SmoothUIDock"
     }
   },
-  "qml_is_encrypted": false,
   "resources": {
     ":/qt/qml/SmoothUI/Button.qml": {
       "path": "qml/SmoothUI/Button.qml",
-      "sha256": "f60366150f2761113596521318cb39de1700bedc10397a9d54f59723633cec7a"
+      "sha256": "85c2181a1f172f08c832d06b51115d7f934175bf8afa1abbc546bc437cf0b182"
     },
     ":/qt/qml/SmoothUI/CheckBox.qml": {
       "path": "qml/SmoothUI/CheckBox.qml",
-      "sha256": "61a52634613b8aa9d9dd4973cac998311f6fd1c86edb6ac5f06a1e8ef010f339"
+      "sha256": "f3fd465d5c606c00d1f2e1ae9a5c88e1f8b019e269aa6833f2d98131b54340f8"
     },
     ":/qt/qml/SmoothUI/ComboBox.qml": {
       "path": "qml/SmoothUI/ComboBox.qml",
-      "sha256": "224368e5ff418acc4d87ebf44d1d89de838b341077ba60ca45537c72bae53311"
+      "sha256": "69d12e1087324483a68cf64d2fd2252e35d66928cceb2e3a4945dd238b022f50"
     },
     ":/qt/qml/SmoothUI/Controls/AccentColor.qml": {
       "path": "qml/SmoothUI/Controls/AccentColor.qml",
-      "sha256": "58c564e4a1c49d2af8a888406aaffa8c0f27d13063778a0581a89a3813e53210"
+      "sha256": "47d1a24479a7cc34116574c31bc67e4bfe234288e54ae835e91888342b0b2cb9"
     },
     ":/qt/qml/SmoothUI/Controls/Acrylic.qml": {
       "path": "qml/SmoothUI/Controls/Acrylic.qml",
-      "sha256": "8e2a774e82ce4012d004f37d43b697b9f9f1269337b90ac8869f6506316a7446"
+      "sha256": "6c1d9f50d29da2cbd1b407d717bb5d2279d68b5a5981fe084753dc61682091ef"
     },
     ":/qt/qml/SmoothUI/Controls/AppBar.qml": {
       "path": "qml/SmoothUI/Controls/AppBar.qml",
-      "sha256": "f11580b5ae29552f2bae5619da37c1595803bcffcb67a98b5ca18f2a3289631e"
+      "sha256": "903b579332741eccb30e61fa84483f0d354af02e8efd31b8f5d18ce0cf8844a3"
     },
     ":/qt/qml/SmoothUI/Controls/AppBarBackground.qml": {
       "path": "qml/SmoothUI/Controls/AppBarBackground.qml",
-      "sha256": "91dee04b0b5e5a4e9f91764d1d799484847832c57401c742672b3bfff6a669ea"
+      "sha256": "319274bb50f76dc0ee928c0155597d5b4d1a0629f5589af7afb3a17ceda7a515"
     },
     ":/qt/qml/SmoothUI/Controls/AutoLoader.qml": {
       "path": "qml/SmoothUI/Controls/AutoLoader.qml",
-      "sha256": "df9d6f236b0a6fd1a44f911bfa6e0a35579075e440fb1c24dde3078a0adf5c42"
+      "sha256": "1b215cc9fb918823f7fc8e263858f0c4228cbd65fdf980cd64a7132349ec8778"
     },
     ":/qt/qml/SmoothUI/Controls/AutoSuggestBox.qml": {
       "path": "qml/SmoothUI/Controls/AutoSuggestBox.qml",
-      "sha256": "211c7fec7ce5972a9fbc0a9dc2d25e1dcddb2129ab0f1697495feb6cea65ccc6"
+      "sha256": "532626294205e28eb3064b661efee3ccc7333ee1694a50f9395357eccf4383cf"
     },
     ":/qt/qml/SmoothUI/Controls/BannerLayout.qml": {
       "path": "qml/SmoothUI/Controls/BannerLayout.qml",
-      "sha256": "0ae8cca2e8ee8b146bd93c24a2344994840070b9a537ca457cb36d936c226bf6"
+      "sha256": "1efb4542fb63b58580ec37c9582b3e50c267d6587a905c1a65e501b0bd840cf8"
     },
     ":/qt/qml/SmoothUI/Controls/Breadcrumb.qml": {
       "path": "qml/SmoothUI/Controls/Breadcrumb.qml",
-      "sha256": "d0ba8fa7b36304962791f841f051157a8f789894a9be7aacc5bcbec2c61e8dea"
+      "sha256": "79f6d314b7916f492e125889c47134d2656054532ccd75984df8d716978d4ef1"
     },
     ":/qt/qml/SmoothUI/Controls/CalendarPicker.qml": {
       "path": "qml/SmoothUI/Controls/CalendarPicker.qml",
-      "sha256": "f97ad05ea6c9c0b63a6f412e0b7f3b2a3e90b2d70aa1311125e31348ccc5bafc"
+      "sha256": "426a2cd1a355b2ba55e68765bcf126809965ad1e88c2e812d6743534693b4f05"
     },
     ":/qt/qml/SmoothUI/Controls/Carousel.qml": {
       "path": "qml/SmoothUI/Controls/Carousel.qml",
-      "sha256": "d3e8e7cc5f8dfb54c5994aecca8f921d057c91ea7adc8fd3d3caf55f6ed14ad6"
+      "sha256": "68e55dccab7a143b1430d0629ab20b629cb88349dd8b30e640f8e1bc059a67c0"
     },
     ":/qt/qml/SmoothUI/Controls/Chart.js": {
       "path": "qml/SmoothUI/Controls/Chart.js",
@@ -90,435 +85,471 @@
     },
     ":/qt/qml/SmoothUI/Controls/Chart.qml": {
       "path": "qml/SmoothUI/Controls/Chart.qml",
-      "sha256": "ee77eb03f59b817e21184e95aa053f2f5d51370865921fb6e810b63927edaa2d"
+      "sha256": "ee6a94856d1f31a392d640f40ca10e4badfea09018d894daf1ae6f94cf147a8d"
     },
     ":/qt/qml/SmoothUI/Controls/Chip.qml": {
       "path": "qml/SmoothUI/Controls/Chip.qml",
-      "sha256": "bb2d00c7e68e066753ee01b35e6bcedd82254eddf4290c5b3e95c62cce99fd83"
+      "sha256": "235ffabb98a93342c7f1b671f45f8217106c59d6dc3ff9d747fcbe45b0118289"
+    },
+    ":/qt/qml/SmoothUI/Controls/ColorAnimation.qml": {
+      "path": "qml/SmoothUI/Controls/ColorAnimation.qml",
+      "sha256": "a2550a12aee8325944ae9ef481d061d975a426a63f3eb36ff1c5578e6e338a9a"
     },
     ":/qt/qml/SmoothUI/Controls/ColorOverlay.qml": {
       "path": "qml/SmoothUI/Controls/ColorOverlay.qml",
-      "sha256": "f359e39418bb0c18c8515fe510c9665ebd381f83bacc8935d478c45b39351547"
+      "sha256": "82712cabe57cbb3192175a68825a40d6c64fec224eac5655b40c3f2b4e5beed0"
     },
     ":/qt/qml/SmoothUI/Controls/ColorPicker.qml": {
       "path": "qml/SmoothUI/Controls/ColorPicker.qml",
-      "sha256": "a6153eb6909f3605d69e4ed4760c97d1d74e1db3ee33face3f0e5c3292e90d41"
+      "sha256": "2f77c9f6f93538617f1b3d56945ee9442a01446b1fbff7656e0bdf9bd0061274"
     },
     ":/qt/qml/SmoothUI/Controls/ColorResource.qml": {
       "path": "qml/SmoothUI/Controls/ColorResource.qml",
-      "sha256": "7554da6ad5d23b0be6ce852b4b630f01dda1d4563d79a4798406717d84f85518"
+      "sha256": "ae21c0d4fd9ea4b53b0d5a56024e929bb8a774698563612ecb44c56c9fed9513"
     },
     ":/qt/qml/SmoothUI/Controls/Colors.qml": {
       "path": "qml/SmoothUI/Controls/Colors.qml",
-      "sha256": "786da57f1ccba786ae391d195c2926a581d839ca50cd3d86357fd2830dbed788"
+      "sha256": "e911d73aa1c7e1282c3e0d8454385e015eba0fa674f862e98def6cfb5f180fcc"
     },
     ":/qt/qml/SmoothUI/Controls/ContentDialog.qml": {
       "path": "qml/SmoothUI/Controls/ContentDialog.qml",
-      "sha256": "0590e3c58de9d03f2d3fa1781d5a0d4dd57ae02799b5383d79947f99fb6d90d4"
+      "sha256": "ef894e076043ac193fa9327cacf2bd8165219ebbdcb3c4e80f5c2b5c09ddf898"
     },
     ":/qt/qml/SmoothUI/Controls/ContentPage.qml": {
       "path": "qml/SmoothUI/Controls/ContentPage.qml",
-      "sha256": "c94543eb880ab4f1df08e0618000fe25e09f9c1c5caf9a9d9a0529f22f60ce09"
+      "sha256": "d2edf2f775d6dd10cebc09caf32f75fad9ec0da8d87bfaf7df545a12e4673e80"
     },
     ":/qt/qml/SmoothUI/Controls/ControlBackground.qml": {
       "path": "qml/SmoothUI/Controls/ControlBackground.qml",
-      "sha256": "da1b77fa63e3f49f94545f5911b49aca20e28d79245c0188cc0160e4494cac8c"
+      "sha256": "1feae1f28710fa58923ddb34f065446def47c4150b2136cb07ed9cf917fd78d1"
     },
     ":/qt/qml/SmoothUI/Controls/CopyableText.qml": {
       "path": "qml/SmoothUI/Controls/CopyableText.qml",
-      "sha256": "62e3615a43393ad17559b877df547161c9d796686deeeaca89e66d633e4ddcb7"
+      "sha256": "eab49474dbbac2fadb17b844c64f0886ddf4a46c266bd0d13a834ddd55651363"
     },
     ":/qt/qml/SmoothUI/Controls/DataGrid.qml": {
       "path": "qml/SmoothUI/Controls/DataGrid.qml",
-      "sha256": "1fd81c2d488e8fc3cd8c7a3b03dbaf8953a2fe75cb06f91e2d51217be6e2ef30"
+      "sha256": "70b843d3024594b349d319ba8aa46b102d31ecc3de8f53f8d9a5eac88756494c"
     },
     ":/qt/qml/SmoothUI/Controls/DatePicker.qml": {
       "path": "qml/SmoothUI/Controls/DatePicker.qml",
-      "sha256": "b61080d8a4a96d2158006e1aa48f68aeafa590ea16c53003ede642b93466c8b3"
+      "sha256": "09b5d827d3b93dc390eb474e7a7e1e04ad563ee97cf6d58e6bc3b049874b95ef"
     },
     ":/qt/qml/SmoothUI/Controls/DialogWindow.qml": {
       "path": "qml/SmoothUI/Controls/DialogWindow.qml",
-      "sha256": "2d7abb5cfcfa1dd0a3394ab3774aa552cd82eaca605160f4bd243da996ee27c8"
+      "sha256": "4797b3067ea22f5a0f8955007f136ece2afe4246f5f807cecd69ba2db71b0022"
     },
     ":/qt/qml/SmoothUI/Controls/DropDownButton.qml": {
       "path": "qml/SmoothUI/Controls/DropDownButton.qml",
-      "sha256": "35d64cdc4aac2f5ff0164631590ca9113add18ae3634fef5f7efe4483fb2d2af"
+      "sha256": "bc1fb0a9271aaac284e61dcb1c7ac2f3dd6cd0878cf571acdabdc4c334f3dfb9"
     },
     ":/qt/qml/SmoothUI/Controls/DropDownPopup.qml": {
       "path": "qml/SmoothUI/Controls/DropDownPopup.qml",
-      "sha256": "269afb3998716f315af1245e4fd37bedf22bd44913dfb298d35f883d1ecef7ef"
+      "sha256": "ff49ce40537daa165ee1b2df205e6f99841ccd35bf05ce9c9173de930a6401d6"
     },
     ":/qt/qml/SmoothUI/Controls/Expander.qml": {
       "path": "qml/SmoothUI/Controls/Expander.qml",
-      "sha256": "a095ddf164922efac386c12040bc50d888eab8c3d10c9d71e83b1a2ef04763fc"
+      "sha256": "879130d6602a0ee407ea1360202e9b5901b6b380e2d26d2e1bc22e93c3f0ac3a"
     },
     ":/qt/qml/SmoothUI/Controls/FastBlur.qml": {
       "path": "qml/SmoothUI/Controls/FastBlur.qml",
-      "sha256": "0809b597880b0279dc44fb295ec8e8b7f968dd4b71a0782d51b7a221e170d80e"
+      "sha256": "e9fb9a7c3033265bdc901d1de8f6c5ee8c49dda1dae1b2071da9a5817a19ad73"
     },
     ":/qt/qml/SmoothUI/Controls/FileBrowserDialog.qml": {
       "path": "qml/SmoothUI/Controls/FileBrowserDialog.qml",
-      "sha256": "1dd7dc315ed2a9a057e8d790b97934c00194faf82258ab3bc64854a9e418f6bc"
+      "sha256": "5bb9e2a67f7c7b5c455bc3d7bdb1c5d5a8ae642013740ae846ecb963f5134baf"
     },
     ":/qt/qml/SmoothUI/Controls/FilePicker.qml": {
       "path": "qml/SmoothUI/Controls/FilePicker.qml",
-      "sha256": "b360df822891d4e69810ab0a01c822efe02dc121bc60e186c03a3f5eebf08510"
+      "sha256": "8d1a976a5bbd14c549912608d2684876b7c28937aafd01aeb59c5cddacd27f11"
     },
     ":/qt/qml/SmoothUI/Controls/FilledButton.qml": {
       "path": "qml/SmoothUI/Controls/FilledButton.qml",
-      "sha256": "ab5e04f8b66cfd03b47083949e763efa561b844f17710b86bf02d4f699142406"
+      "sha256": "91001aa92bc7f810d907483222a9d6a90ba45909c2c0faa594c248a2b6985198"
     },
     ":/qt/qml/SmoothUI/Controls/FlipLayout.qml": {
       "path": "qml/SmoothUI/Controls/FlipLayout.qml",
-      "sha256": "4b1a715a8bfc2d3d1e78a987ebf60d21d679772ede8c30f16f1d2b56a0712cea"
+      "sha256": "08d973882248d3c29d63f1674a9228734d90be5b0410eca5e999fdb9f27a8176"
     },
     ":/qt/qml/SmoothUI/Controls/FluentIcons.qml": {
       "path": "qml/SmoothUI/Controls/FluentIcons.qml",
-      "sha256": "8caf436b09b9b54872f58054af402d44b8813f9e5f335eba9e7c6c36f8523373"
+      "sha256": "4ca759c0ff2eef45dcad45eb0661d698287cf4a28368172e82d1ab30e70b69e5"
     },
     ":/qt/qml/SmoothUI/Controls/FocusItem.qml": {
       "path": "qml/SmoothUI/Controls/FocusItem.qml",
-      "sha256": "e991fa34be89fc4c32a27173a3f9847e94c2efe81c1ca3edbf6c61c9a97d8066"
+      "sha256": "3ffb6d3112bdf9611dd869daa6f22518c1d37d463012ffef849b4c82ced8db5b"
     },
     ":/qt/qml/SmoothUI/Controls/FramelessWindow.qml": {
       "path": "qml/SmoothUI/Controls/FramelessWindow.qml",
-      "sha256": "daf4f9242f0451adc01bf3896a78db8231969b05ed6eef05c2e20b3332413638"
+      "sha256": "1373ccf3f2ea6d40486968436ddc7d5f4ad1854fcd0b68fdef80fa70bcffce51"
     },
     ":/qt/qml/SmoothUI/Controls/HeaderScrollablePage.qml": {
       "path": "qml/SmoothUI/Controls/HeaderScrollablePage.qml",
-      "sha256": "7359531d4a5814b724208c24e512e21c739dea63ab715a83add1d67671aedc13"
+      "sha256": "91737b7472d0e44fd56be6d2618a6811b47936f4fcfe807704b4e5c201b4c3c7"
     },
     ":/qt/qml/SmoothUI/Controls/HighlightRectangle.qml": {
       "path": "qml/SmoothUI/Controls/HighlightRectangle.qml",
-      "sha256": "a68a4aa0f0f575313b1d8252beeb4af64c2cf1c536da5955023f8fa52cfaef80"
+      "sha256": "b148303ee40aedce9f73257f98a99f1f930532f31e00fa1f8a8e3600b4acd8eb"
     },
     ":/qt/qml/SmoothUI/Controls/HotLoader.qml": {
       "path": "qml/SmoothUI/Controls/HotLoader.qml",
-      "sha256": "ce34487a30d8fe5473956ed61bd375f0248a8b98438d962c61173283fba4c624"
+      "sha256": "3d235de80b9a3d21abc7130a9446b62f24b8e6034322dd1511ee70775f0cb9c7"
     },
     ":/qt/qml/SmoothUI/Controls/HyperlinkButton.qml": {
       "path": "qml/SmoothUI/Controls/HyperlinkButton.qml",
-      "sha256": "b7857f4964649cea1a1e0e56ac0ff36098bf0cbaadb4295f9cad092cdf920042"
+      "sha256": "5de4aebc59dee0f21e1feb0119ed49bb03f754f625a3cc919491358ac759301e"
     },
     ":/qt/qml/SmoothUI/Controls/Icon.qml": {
       "path": "qml/SmoothUI/Controls/Icon.qml",
-      "sha256": "e39a47279c802571321a8d67fbe9ee4c9a1b22a0497815342b7bdd9d0287eab3"
+      "sha256": "27ce63d24f2791746c7ea03c7de2e4a59a2800567f8374ca64976e878e0e98d2"
     },
     ":/qt/qml/SmoothUI/Controls/IconButton.qml": {
       "path": "qml/SmoothUI/Controls/IconButton.qml",
-      "sha256": "3ad2782ecbebb3deb23dffa560ff4211b77f3b66ea84081ff71b980a35492ca6"
+      "sha256": "74b5dcb372dd9da30695629444fbc0f109a0c4d67bb42b7bfa4f71889453d0ad"
     },
     ":/qt/qml/SmoothUI/Controls/IconLabel.qml": {
       "path": "qml/SmoothUI/Controls/IconLabel.qml",
-      "sha256": "2c2ff5cd338227c599d15af12f512062924176e86c2e0eda60d23ddb49e2f790"
+      "sha256": "9b36e94f1de5b56a1098ef1d3604ccc445d9714d3f25457cbebeb9c785d072d7"
     },
     ":/qt/qml/SmoothUI/Controls/InfoBadge.qml": {
       "path": "qml/SmoothUI/Controls/InfoBadge.qml",
-      "sha256": "c2fba56fa962987901b8a19a4dd4421aea53c838862f0093e645d71afd67988d"
+      "sha256": "1741c938d1b0619c4f1aed3241a17f5e225ea086c96c6dbc3fe21aa96aaf41d0"
     },
     ":/qt/qml/SmoothUI/Controls/InfoBar.qml": {
       "path": "qml/SmoothUI/Controls/InfoBar.qml",
-      "sha256": "7027d8ad60b3bebcd1a486849a225221c66f57ffddb08ff66c359a10d41bdea9"
+      "sha256": "3eb05ca86ac17a4ee4590de35a6c1a6df631dd94730349df398dbdaabb7b4409"
     },
     ":/qt/qml/SmoothUI/Controls/InfoBarManager.qml": {
       "path": "qml/SmoothUI/Controls/InfoBarManager.qml",
-      "sha256": "959cda3e3150e35a3934b62aceeb41fee9f95499f3252a4bbbe5da888cd9e09d"
+      "sha256": "52a75500895eba3797d9763c24f5029dec75d669c30f2e2d35df4b3b7ce133a2"
     },
     ":/qt/qml/SmoothUI/Controls/InputBackground.qml": {
       "path": "qml/SmoothUI/Controls/InputBackground.qml",
-      "sha256": "df95c0f9be645350a191092e7f0a60b4413ee8c58d7f6105ba155ae31c43e529"
+      "sha256": "effe6406edd5520b48a541c59bc99502befb070d8f4ccf74fef47e3e64fe18e9"
     },
     ":/qt/qml/SmoothUI/Controls/InputMenu.qml": {
       "path": "qml/SmoothUI/Controls/InputMenu.qml",
-      "sha256": "70b04246eb827dc682e39183373e884511298f81e9b3fbb1864e40dd2ba27d62"
+      "sha256": "3b697152644aca7ec491229827c2c24a10e26b3d26e2d8dcb8803902e7b72454"
+    },
+    ":/qt/qml/SmoothUI/Controls/LifecycleColorDialog.qml": {
+      "path": "qml/SmoothUI/Controls/LifecycleColorDialog.qml",
+      "sha256": "4f1e87cf2e5da076ed3fc6627587fc22b3de6a98fcf78b10f92941682c24d0f7"
+    },
+    ":/qt/qml/SmoothUI/Controls/LifecycleWindow.qml": {
+      "path": "qml/SmoothUI/Controls/LifecycleWindow.qml",
+      "sha256": "b9cbd0e7be793d96eb803551f052e4ad9a76b8a8f6a8e91cfc6ae77bc29d19af"
     },
     ":/qt/qml/SmoothUI/Controls/LinearGradient.qml": {
       "path": "qml/SmoothUI/Controls/LinearGradient.qml",
-      "sha256": "3fb808fecaf3a4e74b5f94011ed3a56a36c6988557ad4a1e1887cd33a23601c0"
+      "sha256": "d6f2f3235e76cd8af9c68c6155924e841d96a227eb83111b5ed38f184a62b7a0"
     },
     ":/qt/qml/SmoothUI/Controls/LiquidGlass.qml": {
       "path": "qml/SmoothUI/Controls/LiquidGlass.qml",
-      "sha256": "d512a795babeaa588d08eb59893d86169b692198fe406506f7db17ae7b5318fd"
+      "sha256": "7b774a1417c0491e691b36f80a8eb30b11923bb5133fba6be8479f0b786ce0da"
     },
     ":/qt/qml/SmoothUI/Controls/ListTile.qml": {
       "path": "qml/SmoothUI/Controls/ListTile.qml",
-      "sha256": "8ef03b08df5b1e707965de1473d062dfd6f64c3c5d9690df2f0844f55b112b18"
+      "sha256": "cde89558c721cdfdf0f75b773e27f6c2991de35d57cfdad11cc3186c4f83eca5"
     },
     ":/qt/qml/SmoothUI/Controls/Marquee.qml": {
       "path": "qml/SmoothUI/Controls/Marquee.qml",
-      "sha256": "17d165fe46982df340ba66f4358037a3d662bc5302748631f91088345c686ad4"
+      "sha256": "f65da86bc04ad7e85a8b180404f8f3c0dd936c68eab2b1f6a5b854ff4f501536"
     },
     ":/qt/qml/SmoothUI/Controls/MultiLineTextBox.qml": {
       "path": "qml/SmoothUI/Controls/MultiLineTextBox.qml",
-      "sha256": "c54c0df300a1115b90eb8e0af3e42117942c5e4dbbc84cc9b13b52e1f21319f8"
+      "sha256": "d66679f5ebff73cd8786c80a655ac364b2b3a1b74783ae86f83e0ab766792e73"
     },
     ":/qt/qml/SmoothUI/Controls/MultiSelectComboBox.qml": {
       "path": "qml/SmoothUI/Controls/MultiSelectComboBox.qml",
-      "sha256": "f08f448963b7200e7f316a2079ed0c5fd8476db834bd10c730c09a77f8132783"
+      "sha256": "f16de9b9ffa3523603d0ed27a372f2aac9b441a2bc6f8b8dc0b6d639321b416c"
     },
     ":/qt/qml/SmoothUI/Controls/MultiTreeSelectComboBox.qml": {
       "path": "qml/SmoothUI/Controls/MultiTreeSelectComboBox.qml",
-      "sha256": "49cf8d1a7f477675b4140a5f69a7220e29b90e944ea60e12f43625e8655aa0bb"
+      "sha256": "f65add6b4ef7902e11a73089311e9f00c86f1cd37f5887b312a877285409981a"
     },
     ":/qt/qml/SmoothUI/Controls/NavigationMenu.qml": {
       "path": "qml/SmoothUI/Controls/NavigationMenu.qml",
-      "sha256": "24fb811e3263d96b610fb2fffdef321b3515e298591fb48a19ac8785bde0900d"
+      "sha256": "493bf5d7fd024c45d079a0e445dee4851134425843785db4314e4ea941eb7217"
     },
     ":/qt/qml/SmoothUI/Controls/NavigationMenuItem.qml": {
       "path": "qml/SmoothUI/Controls/NavigationMenuItem.qml",
-      "sha256": "528730828ce4ccfd2a4010e63ee8eab57f732ee49e332506568c597380abcedb"
+      "sha256": "8396e43d108a469e2251d9c11144b6a9915af742869a7bf9fe0c409399dfb02f"
     },
     ":/qt/qml/SmoothUI/Controls/NavigationView.qml": {
       "path": "qml/SmoothUI/Controls/NavigationView.qml",
-      "sha256": "88c4abc3877c04cd7109cf4e55d8b68528d53ea0ca82a7eb79dce3a1d096bfba"
+      "sha256": "498fc4fcf8b639383703d78a78f43d749c609f46f2aa1ada59614a0fb78fea22"
+    },
+    ":/qt/qml/SmoothUI/Controls/NumberAnimation.qml": {
+      "path": "qml/SmoothUI/Controls/NumberAnimation.qml",
+      "sha256": "139f79ea94f3393f07de4caf5e478a062cca162991fc19fad0cc191bac0655d5"
     },
     ":/qt/qml/SmoothUI/Controls/NumberBox.qml": {
       "path": "qml/SmoothUI/Controls/NumberBox.qml",
-      "sha256": "024b37091d2d919266059002d2d80e4c44b48a72d23d3ab70a34a519b1a7b6a0"
+      "sha256": "00e072b0c5373fdb70cc4625a37c2b46e35081fc6780a325c71f170bf31ac549"
     },
     ":/qt/qml/SmoothUI/Controls/OpacityMask.qml": {
       "path": "qml/SmoothUI/Controls/OpacityMask.qml",
-      "sha256": "841b06736c060935e3b5964883eecc1431de52696f1bc9ff02544007c888369e"
+      "sha256": "808de49c111b41c83c7961b68de3ea235ac21ec1caae1b634cb8bb9014a519a6"
     },
     ":/qt/qml/SmoothUI/Controls/PageContext.qml": {
       "path": "qml/SmoothUI/Controls/PageContext.qml",
-      "sha256": "99eaf7be2a38c41a19b1662a874fd27c4f790de61a494934b533ddeebd66cc64"
+      "sha256": "a1f538a38b92abb332299dffc477ef236a771fa169bad32dd51c7c6b9fbfa8ea"
     },
     ":/qt/qml/SmoothUI/Controls/PageRouter.qml": {
       "path": "qml/SmoothUI/Controls/PageRouter.qml",
-      "sha256": "059d8f7e435c4794fe061bf274b36fb52a213632b37e401d0dca1b937e4f92b1"
+      "sha256": "086479248812080b7624c96b04e50f16943f8f19eb48a46e71b16abfa5fa814f"
     },
     ":/qt/qml/SmoothUI/Controls/PageRouterView.qml": {
       "path": "qml/SmoothUI/Controls/PageRouterView.qml",
-      "sha256": "69f1ad8025c49fa80ba6704ad5a2ae111a4163800b8010da25ae46f5224b52c2"
+      "sha256": "8f3b4b04d61fadb9d349757f1186bc8d75f9c05fe7b5cc8600ab45b9e4a7d9b0"
     },
     ":/qt/qml/SmoothUI/Controls/Pagination.qml": {
       "path": "qml/SmoothUI/Controls/Pagination.qml",
-      "sha256": "a6cd76d231b59cd551ee3df2edb798a74b910d7c811e623f76cf95bc323f42a9"
+      "sha256": "4ab3075d9fcb08d2258d8212e26a203ed9aae63856973cf99529c9a01c67e1dd"
     },
     ":/qt/qml/SmoothUI/Controls/PaneItem.qml": {
       "path": "qml/SmoothUI/Controls/PaneItem.qml",
-      "sha256": "f4a00aec5c9b3feda358cb7f5a94ea9c6c1b2fc9be828df3484d9299330faeaa"
+      "sha256": "5120c81fe642ba58872db00bf2a54493595d70098e97524a61fb06ac67e50a65"
     },
     ":/qt/qml/SmoothUI/Controls/PaneItemExpander.qml": {
       "path": "qml/SmoothUI/Controls/PaneItemExpander.qml",
-      "sha256": "012bc63957b51abb5580c56c1715288a6ab75f43cb7691d2d26a3d8929aebe33"
+      "sha256": "de12de6b7804cd16c475480138c9edf64cb15af531a5a1e36d6183677e1ec49c"
     },
     ":/qt/qml/SmoothUI/Controls/PaneItemHeader.qml": {
       "path": "qml/SmoothUI/Controls/PaneItemHeader.qml",
-      "sha256": "a060d7e0bb24e5b1befc8471264bbef253df0420dab7cbbd924cac0423909238"
+      "sha256": "58903f4fc18d6ff46acba8149dc2e838457061f48db669d40d4d7bf23f521b3c"
     },
     ":/qt/qml/SmoothUI/Controls/PaneItemSeparator.qml": {
       "path": "qml/SmoothUI/Controls/PaneItemSeparator.qml",
-      "sha256": "fe899cab6699ff4e1e2239ea8337a43b9e12b4d76e267be7d9a30bbb3bf0fc8f"
+      "sha256": "f3cd8316b7387ff99012e31b711c6f86fb613a64cd82a524b89dfe745aa9427d"
     },
     ":/qt/qml/SmoothUI/Controls/ParallaxView.qml": {
       "path": "qml/SmoothUI/Controls/ParallaxView.qml",
-      "sha256": "354208f7beeb506b3fc9757ae9546854601fa066561675d53ea45725bfaf44fa"
+      "sha256": "cfece6330384d9a9d3efc9bdfd8bed48329743fe67f419ee86639824cdf94b2d"
+    },
+    ":/qt/qml/SmoothUI/Controls/ParallelAnimation.qml": {
+      "path": "qml/SmoothUI/Controls/ParallelAnimation.qml",
+      "sha256": "07c9720de8cbde5cc45e26e720fb4db7645c37ffe04a962da7d089513c231b32"
     },
     ":/qt/qml/SmoothUI/Controls/PasswordBox.qml": {
       "path": "qml/SmoothUI/Controls/PasswordBox.qml",
-      "sha256": "1d44345c9efffed02b67ec3b41f934e951368f6d1671cb99ba3d30b7f58e1e0d"
+      "sha256": "8a489308c47fa733ed774828bb46cdb842d7ea91db869a5a6b0a1fbd2aa42d14"
     },
     ":/qt/qml/SmoothUI/Controls/PillButton.qml": {
       "path": "qml/SmoothUI/Controls/PillButton.qml",
-      "sha256": "8c7c9c05e4f8d1d92987e3c7c8345af4a1313aeb101231f469e8e00d91d25b91"
+      "sha256": "656a53e0a7f74b082f38d253b9336aad2d8ae7830ab3e4194f13e6e4f7a3f82a"
     },
     ":/qt/qml/SmoothUI/Controls/ProgressButton.qml": {
       "path": "qml/SmoothUI/Controls/ProgressButton.qml",
-      "sha256": "0a609d23b74535ea7ebde7be41dd6a85bb37f0d5dfd355e979f21fb0fd4d5168"
+      "sha256": "90dddf5c0b00636e4f00646ba9627671e2c0e298aba0ea91231b3c5597b78ee6"
     },
     ":/qt/qml/SmoothUI/Controls/ProgressRing.qml": {
       "path": "qml/SmoothUI/Controls/ProgressRing.qml",
-      "sha256": "c6eacb2357139ad9d12b25fa3b9e2e9ff156e4f77aa01a6bba17afbf9a3235ba"
+      "sha256": "e0048f46330776fc08c94d315eae5f03636bb64317db0d152b9d5efc592ac7a1"
+    },
+    ":/qt/qml/SmoothUI/Controls/PropertyAnimation.qml": {
+      "path": "qml/SmoothUI/Controls/PropertyAnimation.qml",
+      "sha256": "9e0666ac4dce7f46ac246f929415c8aa17ca2648142b7e322bb00e5a291941a1"
     },
     ":/qt/qml/SmoothUI/Controls/QMLHighlighter.qml": {
       "path": "qml/SmoothUI/Controls/QMLHighlighter.qml",
-      "sha256": "7872e1abc0236af418a3d9fba49115b0defd6d6b6d5276b774b8fbd3a2cd2fbd"
+      "sha256": "d944b67c0425c929ed3be1f513e2c87e91704a1d0a8a7bdff95c0f0dfa60e67e"
     },
     ":/qt/qml/SmoothUI/Controls/RadialGradient.qml": {
       "path": "qml/SmoothUI/Controls/RadialGradient.qml",
-      "sha256": "35b1f797d877fce5b295f09686195386ae00691c205725336ce7a503d3eb5d0c"
+      "sha256": "d87c745f28dbd35f0e27d4bd752ea409781ef935a79c815e96d11312d549cfd3"
     },
     ":/qt/qml/SmoothUI/Controls/RatingControl.qml": {
       "path": "qml/SmoothUI/Controls/RatingControl.qml",
-      "sha256": "5e16242a4e9fbc9f16e1861074c529e13b4579dd4f11204164d146fb875119be"
+      "sha256": "08fc9e8b05afd55817442cda74b1f0127db4088c42cb10e4b6f552b09b0e10c3"
     },
     ":/qt/qml/SmoothUI/Controls/RefreshGridView.qml": {
       "path": "qml/SmoothUI/Controls/RefreshGridView.qml",
-      "sha256": "44f1759893d4aa71fedab92a3ec5add6e523e70a50071eb3195f17ac28b05ff6"
+      "sha256": "e1cc4e84292bb3f12a70ebe856d4f9ee49f3c895402b73315ec55ecedcf9fca7"
     },
     ":/qt/qml/SmoothUI/Controls/RefreshListView.qml": {
       "path": "qml/SmoothUI/Controls/RefreshListView.qml",
-      "sha256": "c039e77764f3db7508a37cf02d564134d980495fb95f2685bfaa0b5194628e43"
+      "sha256": "f0e9b4e5ef55d6a32a1f33ff96bb0805f0430bf9e51acc09d465b2e2bd0c346e"
     },
     ":/qt/qml/SmoothUI/Controls/Result.qml": {
       "path": "qml/SmoothUI/Controls/Result.qml",
-      "sha256": "6cdb203fa6a1f7346965d16172e67a97d937a941571aad749aefef3627b61f81"
+      "sha256": "e02cf90abb5fddf3b93eabf89be02d9a323c605cef7e6fdde65706baadaab9e3"
     },
     ":/qt/qml/SmoothUI/Controls/RibbonBar.qml": {
       "path": "qml/SmoothUI/Controls/RibbonBar.qml",
-      "sha256": "10cbfe4c620134a17ab975a880a76b321869b32c944a7a4071c54c3f6703681f"
+      "sha256": "7018f7c2087739aaf50da0f3398cf654bced0a1975dc20a9aff71d8f28300139"
     },
     ":/qt/qml/SmoothUI/Controls/RibbonButton.qml": {
       "path": "qml/SmoothUI/Controls/RibbonButton.qml",
-      "sha256": "b86a88186894e00d36db383668a788e2547b967869a4fd9e00fec64c0ae1ec28"
+      "sha256": "9eedffc9b32b4421f5da2c531448a70c13baa2d999fe20cf464023569b325cb1"
     },
     ":/qt/qml/SmoothUI/Controls/RibbonPanel.qml": {
       "path": "qml/SmoothUI/Controls/RibbonPanel.qml",
-      "sha256": "bcb8a88fdcd9d0560fbe50cea34dc0f5224432f8ff127cb25359f09fa33e8c3e"
+      "sha256": "4fefcf7bd517894214805795b675535974bf791ac82aaadc7cca5860c09a2a55"
+    },
+    ":/qt/qml/SmoothUI/Controls/RotationAnimator.qml": {
+      "path": "qml/SmoothUI/Controls/RotationAnimator.qml",
+      "sha256": "ec07b27f9f730373aad7d962c19e5202046bab31b0afc93e1dc0bba307af6b42"
     },
     ":/qt/qml/SmoothUI/Controls/RoundClip.qml": {
       "path": "qml/SmoothUI/Controls/RoundClip.qml",
-      "sha256": "6d8e676a3cd064aa4f523afaa8af9c2c6636d500b62e41e887477815a1f09581"
+      "sha256": "a9c595718c8d09cebce7b62d1fca72754b4f35ead3994145bdabcb8949943bf7"
     },
     ":/qt/qml/SmoothUI/Controls/RoundImageView.qml": {
       "path": "qml/SmoothUI/Controls/RoundImageView.qml",
-      "sha256": "04bbda91253eb0d6ee06a3b841065294ad76bc5063c2176be407377748ebcf0b"
+      "sha256": "03ca7cef87d4b2b9b627dd586ec9dc3dc806aecf3d64c6bda188e4345ae6509a"
     },
     ":/qt/qml/SmoothUI/Controls/ScrollablePage.qml": {
       "path": "qml/SmoothUI/Controls/ScrollablePage.qml",
-      "sha256": "d09125318368c5f1f036503ecd015eb67b3464019cfb2515679df232afff4635"
+      "sha256": "b6a1cd69a82274e8ae3fca232b36067de6faee714b7d91bc8dfbcd0e2256dcfa"
     },
     ":/qt/qml/SmoothUI/Controls/ScrollableTextBox.qml": {
       "path": "qml/SmoothUI/Controls/ScrollableTextBox.qml",
-      "sha256": "f332d7ccd33ca5ce90adff08dd1fe8d9dd4c0e836c04f585e805409f24d5d3cc"
+      "sha256": "9918b96528d5a4ac92c87d9e67e31950238a2226dd6a0291d67979cd987dce88"
     },
     ":/qt/qml/SmoothUI/Controls/SegmentedButton.qml": {
       "path": "qml/SmoothUI/Controls/SegmentedButton.qml",
-      "sha256": "2cfde6d54abaa408a3e25b314b2cf1f017a3cb42594f3ec53b5ec21d3e0d43f6"
+      "sha256": "7ef6abfcdb790f5b4b43c6452826534386b83610da7ba026fc1272af91eb19e4"
     },
     ":/qt/qml/SmoothUI/Controls/SegmentedControl.qml": {
       "path": "qml/SmoothUI/Controls/SegmentedControl.qml",
-      "sha256": "eb8661fffddb75aafd543a1dbf2f5ba20d22f5f6b883fb065ce485a9da6e3d7a"
+      "sha256": "aa4fe5d99694b1dc7a3d5c9b081aac9f9ce5063b2c01940981f9210bdad3b28e"
     },
     ":/qt/qml/SmoothUI/Controls/SelectionArea.qml": {
       "path": "qml/SmoothUI/Controls/SelectionArea.qml",
-      "sha256": "faab03b11662ad0e3a328e19a69fe5c5064729c4a4cd6c17636af4c19bc94eb4"
+      "sha256": "adeb6ee55587ad8f03ce5601e3d269ce0dbf4a66f0594d4d193cb76514867aec"
+    },
+    ":/qt/qml/SmoothUI/Controls/SequentialAnimation.qml": {
+      "path": "qml/SmoothUI/Controls/SequentialAnimation.qml",
+      "sha256": "8f6d43f5549854a0af7da046507830df145f2a84c39a1018cfb99f58b79d3a2a"
     },
     ":/qt/qml/SmoothUI/Controls/Shadow.qml": {
       "path": "qml/SmoothUI/Controls/Shadow.qml",
-      "sha256": "7f9b7822eb7d51376fb49ea76f6fdc7185aec69e17aefe1a82736dd07c8a7289"
+      "sha256": "6c55e7443e22ed1ad6ae4d32ac190c61367aeb0b74f4ab269457a2ab4614e31a"
     },
     ":/qt/qml/SmoothUI/Controls/Shimmer.qml": {
       "path": "qml/SmoothUI/Controls/Shimmer.qml",
-      "sha256": "d394c58a5a3808963d776c37d02acf743a1a658f7de389deee9567d0bfab3392"
+      "sha256": "4a8873d75d2d9c605f2aaf982c782ccf802e3acc1c38ce5680c5bc8f07bf781b"
     },
     ":/qt/qml/SmoothUI/Controls/ShortcutPicker.qml": {
       "path": "qml/SmoothUI/Controls/ShortcutPicker.qml",
-      "sha256": "a19d98e405785aa8254b44faaf06e092a3faba146ec748dd61a73080f82cb644"
+      "sha256": "db908ca62af4caa54e1b08d77e54c310582ab755adf77bfe2541f34a4a4a33b3"
     },
     ":/qt/qml/SmoothUI/Controls/SideBarBackground.qml": {
       "path": "qml/SmoothUI/Controls/SideBarBackground.qml",
-      "sha256": "37e9fe510ea4ce3aa6a503957466656c9d8b6ad53ed3f2ca837014cb41965055"
+      "sha256": "43b9b6700add422379f4e3a1c73e17ce4a00a8b1441331b3e407c6032affbcad"
     },
     ":/qt/qml/SmoothUI/Controls/SideBarTextStyle.qml": {
       "path": "qml/SmoothUI/Controls/SideBarTextStyle.qml",
-      "sha256": "e2b85c596b8220c4d53f3b3a5c9112ccd6e3c27db3c6b14cf2a82e14ea1a6866"
+      "sha256": "f04dd0effdcf021a9a1fb4121804b4c2acc8921f5a8a2d0080c7cd5d560553a4"
     },
     ":/qt/qml/SmoothUI/Controls/SkeletonItem.qml": {
       "path": "qml/SmoothUI/Controls/SkeletonItem.qml",
-      "sha256": "38e14a60ed8cff27a4f82e935e2787a1c7c5aafc077494ab183ec623c3c517ea"
+      "sha256": "e4f0b8207c137d4bcd07b4d9b47880ae2f5d5ea970675a73570100bdd8b51432"
     },
     ":/qt/qml/SmoothUI/Controls/SkeletonView.qml": {
       "path": "qml/SmoothUI/Controls/SkeletonView.qml",
-      "sha256": "deaab3be29392a82b26f5506fe0f268714f4718e712087d26259fb1358aaa925"
+      "sha256": "758062b0405dd862ec188b28737e121728ef62e772bd75eeb620aceb63589d27"
     },
     ":/qt/qml/SmoothUI/Controls/SplitLayout.qml": {
       "path": "qml/SmoothUI/Controls/SplitLayout.qml",
-      "sha256": "ac4e3b1faee5a8881031c7b73201c090aa61cd5479f6704dfa4c7ce60b7fcd7c"
+      "sha256": "3bf78fcef72a077c63b7b27419d82e19da6bab5c909930fdc45c0ffb40a1160d"
     },
     ":/qt/qml/SmoothUI/Controls/StackPage.qml": {
       "path": "qml/SmoothUI/Controls/StackPage.qml",
-      "sha256": "62578f0a0255c612ea59bc504c4ea6a543184de2117ac8a29473ee1cb340aeec"
+      "sha256": "5d560d8ec72b7343fe3893af27db237f1d3e0bfdabb3b6b5e7b78d71e7226b82"
     },
     ":/qt/qml/SmoothUI/Controls/StaggeredGridView.qml": {
       "path": "qml/SmoothUI/Controls/StaggeredGridView.qml",
-      "sha256": "f20945cc620870ac5c1b90edccfd86aeb819a140de6f49dcaf56109583ddce79"
+      "sha256": "43e487da241bc6d87b7ebfca3cc6c421974a028bbce95342431750be39b435eb"
     },
     ":/qt/qml/SmoothUI/Controls/StaggeredLayout.qml": {
       "path": "qml/SmoothUI/Controls/StaggeredLayout.qml",
-      "sha256": "b7ae137b7ffec5d4c89b74a6fe69ea73bd391a4d90f64ce6268a077ade66a0c3"
+      "sha256": "4d93109823de22c10e409016f225264790797901b8c6e9fb6acafb6ed002cf66"
     },
     ":/qt/qml/SmoothUI/Controls/StandardButton.qml": {
       "path": "qml/SmoothUI/Controls/StandardButton.qml",
-      "sha256": "977c7c67f015e69f3461c08d271f93fdedb01700e067fb00030a3a56a68424c9"
+      "sha256": "765a085291c601f7df97843228e78135bdc29ffe29d73f6ace992e2bdf1158ac"
     },
     ":/qt/qml/SmoothUI/Controls/Starter.qml": {
       "path": "qml/SmoothUI/Controls/Starter.qml",
-      "sha256": "deed0775b6a69a9151cf926f257632fc764c3fa168c031e399ffd92950184ba6"
+      "sha256": "dbce5d919287ea709ce72f4b75da266913c4d50d58423d965e7a35543d1aae39"
     },
     ":/qt/qml/SmoothUI/Controls/Statistic.qml": {
       "path": "qml/SmoothUI/Controls/Statistic.qml",
-      "sha256": "c57b8e0057df6fdcbb81e3a49ef1282a288850dea46f7dc7912bc5536536626c"
+      "sha256": "6a39735216b87840b9d2753617689810402b734fa5fc33a90c0df8a9be3ee2e2"
     },
     ":/qt/qml/SmoothUI/Controls/StatisticTimer.qml": {
       "path": "qml/SmoothUI/Controls/StatisticTimer.qml",
-      "sha256": "f433dce9ad2dc651830078123a5455cdcd0365b5b21443bd07be40269afc88b9"
+      "sha256": "593f42a90fed4821b6383e036539306a56131e7d2aed16241178e19be9e39703"
     },
     ":/qt/qml/SmoothUI/Controls/SyntaxView.qml": {
       "path": "qml/SmoothUI/Controls/SyntaxView.qml",
-      "sha256": "5993ac663125c6c123a25baf5b5cbcc2459bf260e077f7986b3e5ec37091b6c1"
+      "sha256": "4c6378a27e655fa96387def788cbe37d2ab825b272921485cce3a0d82dca4569"
     },
     ":/qt/qml/SmoothUI/Controls/TabView.qml": {
       "path": "qml/SmoothUI/Controls/TabView.qml",
-      "sha256": "83baae5e91b4372af7d3c803e3f44d451092bcc23733a6ee03555459dd392960"
+      "sha256": "76c7db52c05dcf41a6625630cf7dc8c48127fcf6ddc256e9ff1a668ee1bfbdc1"
     },
     ":/qt/qml/SmoothUI/Controls/TagInputBox.qml": {
       "path": "qml/SmoothUI/Controls/TagInputBox.qml",
-      "sha256": "16c87fc2975e22a581a92607c36191460eea7826489e40f7546d481905921fbd"
+      "sha256": "c94da5197b99838c62c3120ece9c177f8409daefd30f47aa797aaa6a60ba78db"
     },
     ":/qt/qml/SmoothUI/Controls/TextBox.qml": {
       "path": "qml/SmoothUI/Controls/TextBox.qml",
-      "sha256": "01a1dd9f19efe947bf36f2255ab987349ebbc9d48c4dcf5dbb2a2e81707352a9"
+      "sha256": "0986ee7951bedb1daaa383ba967d77711f548fdf651517f24448a1847a73de1e"
     },
     ":/qt/qml/SmoothUI/Controls/TextEditingContextMenu.qml": {
       "path": "qml/SmoothUI/Controls/TextEditingContextMenu.qml",
-      "sha256": "be1512a2a94fcc3383fe0eb025b786b88d8dbe2a79f27f11b771c1788ec94aa8"
+      "sha256": "8dcc59a7b828685e0c185aaa03d76146ac002a8347049efaf1c739538fb0c632"
     },
     ":/qt/qml/SmoothUI/Controls/Theme.qml": {
       "path": "qml/SmoothUI/Controls/Theme.qml",
-      "sha256": "ee9b333f09004e85f1d709170a057441a6058b5ba12ad8fdef9a86bea26a172a"
+      "sha256": "5149379ee6df64314670e1973642f689ada270f8d7fd0b81eb09124b78442e34"
     },
     ":/qt/qml/SmoothUI/Controls/TimePicker.qml": {
       "path": "qml/SmoothUI/Controls/TimePicker.qml",
-      "sha256": "896d3ff209dc57513dd5d0788db91e3f20cf0f55460c4c3f15a08ac4f0b6e57b"
+      "sha256": "1cb33df6cf9c092344fada792fb4c90cf2513257181f1e34d42368fe7858d335"
     },
     ":/qt/qml/SmoothUI/Controls/Timeline.qml": {
       "path": "qml/SmoothUI/Controls/Timeline.qml",
-      "sha256": "3ea588a5a02734e02627798513a6118cca38f2f3c2f97c02ea4a4c6a8eeda360"
+      "sha256": "79002924fccf01035310c34643be7987ac4a71a1075cb02e26cd4ed51c8fb8c0"
     },
     ":/qt/qml/SmoothUI/Controls/ToggleButton.qml": {
       "path": "qml/SmoothUI/Controls/ToggleButton.qml",
-      "sha256": "16c83189126b7722faeb0827c4e917e920e4dd1f065a601c8f4f95bb1ae91449"
+      "sha256": "d4c600cecf1993e89100e0a2688fa3f8b62751269cf1808749ed2a0bb04ce7eb"
     },
     ":/qt/qml/SmoothUI/Controls/Tour.qml": {
       "path": "qml/SmoothUI/Controls/Tour.qml",
-      "sha256": "f84f092ed2fe70590e53607cc8bc65b751654860ea77b80216612220a135c775"
+      "sha256": "d56e754f61102410eadca04502ed013b4e7e572a1fc450cfd0c15255325bf68e"
+    },
+    ":/qt/qml/SmoothUI/Controls/Transition.qml": {
+      "path": "qml/SmoothUI/Controls/Transition.qml",
+      "sha256": "7fdd556c2bff3600e4a583b8d28768094f7a7a355483415081f6f7f50adc1848"
     },
     ":/qt/qml/SmoothUI/Controls/TreeDataGrid.qml": {
       "path": "qml/SmoothUI/Controls/TreeDataGrid.qml",
-      "sha256": "9fe0ff41ec3e779a328b81c733a353550a87118633c2ffbd68165dbe2fd75234"
+      "sha256": "4f5e82746d841560d809b5bfdbd50b4486e7d11eab8818f3840bad9d8f2bc8fd"
     },
     ":/qt/qml/SmoothUI/Controls/TreeView.qml": {
       "path": "qml/SmoothUI/Controls/TreeView.qml",
-      "sha256": "1c331b67223ba25c2f130b1cfae06b082fefcc70371a76e517dbc3faa2cff34d"
+      "sha256": "4717e2f959849b80f7519c3b1148cfd0df3cbe176a3a36cb244ac4a59fde66f9"
     },
     ":/qt/qml/SmoothUI/Controls/Typography.qml": {
       "path": "qml/SmoothUI/Controls/Typography.qml",
-      "sha256": "56497eefbe9383920efe280b544ab4d37a01a3c8005ce8e32d5f811b3d32f57d"
+      "sha256": "6f79f929850e24692a3ace9cebabcd9b40b07f5660253a37f172fd2675c9915b"
     },
     ":/qt/qml/SmoothUI/Controls/Watermark.qml": {
       "path": "qml/SmoothUI/Controls/Watermark.qml",
-      "sha256": "52e0203a559f7c76bccd9e03ea58c9ee454cb836d93299dcd560e2982936789c"
+      "sha256": "78f45895dab67813c9d93fd7bcc38cc6d0ec9e5273f262371f629680838485a4"
     },
     ":/qt/qml/SmoothUI/Controls/WindowResultLauncher.qml": {
       "path": "qml/SmoothUI/Controls/WindowResultLauncher.qml",
-      "sha256": "0a18ac88a7b27f412cb8af54689f0d3eb06ad523301c98ddae6090c6c2e3ac0a"
+      "sha256": "4753af1a331f85d15e5311c36a29ae9135f2b4e493331d1f99dbde76b51fb2ea"
     },
     ":/qt/qml/SmoothUI/Controls/WindowRouter.qml": {
       "path": "qml/SmoothUI/Controls/WindowRouter.qml",
-      "sha256": "39495d3714f0a564c12acd7444e32cfabb65f2834946bba9143934a01743ad3e"
+      "sha256": "2770313ad21e5b40a5ca8d75bdf1b80023dbdd71236dcbf5ec9b62c1fb7a9ef5"
     },
     ":/qt/qml/SmoothUI/Controls/font/FluentIcons.ttf": {
       "path": "qml/SmoothUI/Controls/font/FluentIcons.ttf",
@@ -530,183 +561,191 @@
     },
     ":/qt/qml/SmoothUI/DelayButton.qml": {
       "path": "qml/SmoothUI/DelayButton.qml",
-      "sha256": "6c2f6766871a818c2f1e60ca5c3b9c623e486edc8e139e859f947567765beff4"
+      "sha256": "595d2841cb03e9b4bc9bfd5bd42d5f44abf5fdabc5272122649ac64d2937fc35"
     },
     ":/qt/qml/SmoothUI/Dial.qml": {
       "path": "qml/SmoothUI/Dial.qml",
-      "sha256": "2f312121e8ceb1fe87e921abab5ed5ec95419ba9fb88234025aab16fbc4b7554"
+      "sha256": "521d1ebca784380c4c5cd161842c1933f3733b13aa3702c4e45afe7f4aad2421"
     },
     ":/qt/qml/SmoothUI/Dialog.qml": {
       "path": "qml/SmoothUI/Dialog.qml",
-      "sha256": "409dd4b0aa14c1c97d1d167814e55f9fb530d0606db97182b56100c434436e6f"
+      "sha256": "0e0cc4a9fdcadeb2ec840b7498c900599ff65026d5cd6c70942e68f874b9a058"
     },
     ":/qt/qml/SmoothUI/DialogButtonBox.qml": {
       "path": "qml/SmoothUI/DialogButtonBox.qml",
-      "sha256": "a5db62ba699c2e2eece0961105e402a95d20ecd758ab2ebf0fd708fcb828e13d"
+      "sha256": "e37d3503dd10ce0f79c11e386419bae7d703dcf617f50a11081a660c569e1359"
     },
     ":/qt/qml/SmoothUI/Drawer.qml": {
       "path": "qml/SmoothUI/Drawer.qml",
-      "sha256": "28c4a2b8754bd7b53c34ae18fbf98172a02ec395953d4e4dcf8afdc4801465af"
+      "sha256": "b8ddc1cf38d8c2f680cc8a1c41ed492937d451f7858c3eefecd92dae3df21ce1"
     },
     ":/qt/qml/SmoothUI/Frame.qml": {
       "path": "qml/SmoothUI/Frame.qml",
-      "sha256": "f9f60d3435142637ca2a86ac3b176ef10ee06eaa9e3d15de250c988e5e0bfc55"
+      "sha256": "ba58a14907f14fa787d0bae471852ecb42b9324420a81213dde89f02e9c6ddf7"
     },
     ":/qt/qml/SmoothUI/GroupBox.qml": {
       "path": "qml/SmoothUI/GroupBox.qml",
-      "sha256": "e6bd74413389813bed2c082583d976d9d8fb884821cabf4944cdb94ab7c7e4ad"
+      "sha256": "a59d6f63e453233756067a41d1c6e9ca0706618834d642c9742cb2b3f167491f"
     },
     ":/qt/qml/SmoothUI/HorizontalHeaderView.qml": {
       "path": "qml/SmoothUI/HorizontalHeaderView.qml",
-      "sha256": "6d00af1e8a15f1852ac77b8468569956f5afe1c8300078d7286f69786dc4a1fc"
+      "sha256": "e42165a26a34cc1a3c9aa7fd0ecde2f83a0bcf2e3d6fa3fcb5862db2f424b25e"
     },
     ":/qt/qml/SmoothUI/ItemDelegate.qml": {
       "path": "qml/SmoothUI/ItemDelegate.qml",
-      "sha256": "d47bfe15e4bc556187a02a2f7d5dff3d4ecfdc781b28396cfc1e8cceba6186c4"
+      "sha256": "dfeefc17c16985e8ae5450a19b6632ba6d63ef04866d689bfe0c0983a5d9f878"
     },
     ":/qt/qml/SmoothUI/Label.qml": {
       "path": "qml/SmoothUI/Label.qml",
-      "sha256": "517541f5b7a8dbcf16a68a97fa7064be108ecfe78ed9fed6426178bbea892f46"
+      "sha256": "4ae0580277b229f0c12f2bee73437b7835b6cde57c97690f86c18048d862f4d0"
     },
     ":/qt/qml/SmoothUI/Menu.qml": {
       "path": "qml/SmoothUI/Menu.qml",
-      "sha256": "05238fa25c7d96a51411e2a328d7a97791826cec528b04f01a874e366a2fb121"
+      "sha256": "74184ac2ebd4eef3561a01c60fb9f52eca6310f1252525a0d33086b5c238ce6f"
     },
     ":/qt/qml/SmoothUI/MenuBar.qml": {
       "path": "qml/SmoothUI/MenuBar.qml",
-      "sha256": "1904f344270f323c0f3c0599a1654abde6558e1e1e47f93b520505d28a1b322a"
+      "sha256": "afa3540980cafe153d1f6b1c1f3bcd7cd67a9741e646574cbc702ef47b4cead9"
     },
     ":/qt/qml/SmoothUI/MenuBarItem.qml": {
       "path": "qml/SmoothUI/MenuBarItem.qml",
-      "sha256": "230c29929b1cd019ffbcc5325bd6c1bdb4954bcca71c0d165a2f98b7151754fc"
+      "sha256": "14c9375ee9668c8181e268b7e5bd1d296fe0d957f78a94520fd1d7c496994025"
     },
     ":/qt/qml/SmoothUI/MenuItem.qml": {
       "path": "qml/SmoothUI/MenuItem.qml",
-      "sha256": "4a8d84b4d96fac0e0ead37663b2eed176d49ed9cd32c1e0e019dc6a883e9c51a"
+      "sha256": "78b6af45c5ac88c0914544a2cc3d65e1ee1e34257402141eaec1ce27717d8791"
     },
     ":/qt/qml/SmoothUI/MenuSeparator.qml": {
       "path": "qml/SmoothUI/MenuSeparator.qml",
-      "sha256": "e9d0b269e5b8d7e418441d293be06107ecfa11005fb588d8817000fa744db4b2"
+      "sha256": "79f423cb58b03454166914a5082dc03ed43ad6c8189e73f59422465b74111326"
     },
     ":/qt/qml/SmoothUI/Page.qml": {
       "path": "qml/SmoothUI/Page.qml",
-      "sha256": "fffe8a557548f861ff8e93c47666f48727efddebc9a0fa6c351f21ae5a86cbd6"
+      "sha256": "4646830081280d2d740ed5e9604bc01b851f324b918f16e4a09be5e2ed19020d"
     },
     ":/qt/qml/SmoothUI/PageIndicator.qml": {
       "path": "qml/SmoothUI/PageIndicator.qml",
-      "sha256": "fa6052e036b6fe3112703f6e7f0145fa12e72391c234c67886ffd9ac1f01108e"
+      "sha256": "66df7b40e7b6bf04a5015db86e503d01fab21618de029a421f89025bb0d0f6fb"
     },
     ":/qt/qml/SmoothUI/Pane.qml": {
       "path": "qml/SmoothUI/Pane.qml",
-      "sha256": "586d20c0a33151eb58aa43431aba48173d4fc5525258f0c66c5dbf926a78258a"
+      "sha256": "cdb8a610e93d087ed4de4c083609f2754264b80ff73e91fbf2fd7fa1e8042c12"
     },
     ":/qt/qml/SmoothUI/Popup.qml": {
       "path": "qml/SmoothUI/Popup.qml",
-      "sha256": "e990d52e8cc3b52da31c17de7a004f9cfa6902a57f31eda92db088270a3c7493"
+      "sha256": "5186771ce3473bb461f6c8f7573b1d6f7b26018334a9762e9e3952c961efe1fd"
     },
     ":/qt/qml/SmoothUI/ProgressBar.qml": {
       "path": "qml/SmoothUI/ProgressBar.qml",
-      "sha256": "9fa5f3f4ee8726b2ef85a49ecffd07e87292060404048592c0a45f0482a6e89d"
+      "sha256": "45ed0f8074079299f9168b161d692501ca2b0cd0914238f3b26be49c60875ffc"
     },
     ":/qt/qml/SmoothUI/QuickActionMenu.qml": {
       "path": "qml/SmoothUI/QuickActionMenu.qml",
-      "sha256": "d51c02a7518cca14517eef24b23f3d775649463b7c9cb71a96225f3f48a17777"
+      "sha256": "1b6313d5bb2bd2d78c9f52cd08b736d12712d38c10c39787ba00107539e34a2f"
     },
     ":/qt/qml/SmoothUI/QuickActionSubmenu.qml": {
       "path": "qml/SmoothUI/QuickActionSubmenu.qml",
-      "sha256": "28b467be8f3a7ed52665d359ce8f65c60a29e2b94eb30a7911b716d6ec75b0b8"
+      "sha256": "d08052fd4c35614f12a0a865b8426d23098a77ddc4685f1968f17582983bfcb7"
     },
     ":/qt/qml/SmoothUI/RadioButton.qml": {
       "path": "qml/SmoothUI/RadioButton.qml",
-      "sha256": "5e85abf342d74b5b1ed7b00f8f4aeca6fcb4220552992e461b40d5bd4fe79aa2"
+      "sha256": "67ad7efbf0ca1ea9dd7182b4b41fec27d4513e536a2ba83b066f1b9c732c8f1d"
     },
     ":/qt/qml/SmoothUI/RangeSlider.qml": {
       "path": "qml/SmoothUI/RangeSlider.qml",
-      "sha256": "8c3df7bf90804487d4228d3c335c5dd36d767a9ef83af5ae0cc7da0b35ae84e2"
+      "sha256": "eb95e50a9c5e80d61824afcbcdd0c512f3438ea6736a16ac88a492efd21f9492"
     },
     ":/qt/qml/SmoothUI/ScrollBar.qml": {
       "path": "qml/SmoothUI/ScrollBar.qml",
-      "sha256": "39a5474c0608026cae3c6d3793b2be7c12826ea8a9a32650601f2f435c407a51"
+      "sha256": "044743db731a6f6e8516edd5ce269bc626917c9983a159255dafc5e7da9e8590"
     },
     ":/qt/qml/SmoothUI/ScrollView.qml": {
       "path": "qml/SmoothUI/ScrollView.qml",
-      "sha256": "c71bddcc45be2890cdfb9ae3dd7edb30e7938ebb57ba341665783c584e7b25df"
+      "sha256": "1a04a43f41e083eba7694cef9ef3a57d9a73d97f1c70a9791a79abfd37c99662"
     },
     ":/qt/qml/SmoothUI/SelectionRectangle.qml": {
       "path": "qml/SmoothUI/SelectionRectangle.qml",
-      "sha256": "2d31e4395a52bcb6cd2b720a941888e16a6f1b3c5a695afd43bb87ecd5162346"
+      "sha256": "feab3bbbd67e66a1c17b5cd7f6f466359eaeae736d9b751a7d4457b397f2b2dc"
     },
     ":/qt/qml/SmoothUI/Slider.qml": {
       "path": "qml/SmoothUI/Slider.qml",
-      "sha256": "67be276f4a7b309a517304f848773bc52e5ff50e3db38369580d40715518e367"
+      "sha256": "e8edd83d032604da06d61d8fdb40287c75dd5adbd00d17c8f6daf6a74e73bdea"
     },
     ":/qt/qml/SmoothUI/SpinBox.qml": {
       "path": "qml/SmoothUI/SpinBox.qml",
-      "sha256": "617f0e11a1457115e702d7c4abdb989162f55df87ece7bf744a9194da03c33cc"
+      "sha256": "0962361c7e7debf4dc95af152abfc9b13ac9ab899509120891bbb8066dd8bc7d"
     },
     ":/qt/qml/SmoothUI/SplitView.qml": {
       "path": "qml/SmoothUI/SplitView.qml",
-      "sha256": "5d0de05c72a57e3954455d149766cff8bd283b19c63132064d8046314893e78a"
+      "sha256": "38905af689111a18e7dee8dcd52eeb0c4533429237e747f8eca23e3d5ae33bee"
     },
     ":/qt/qml/SmoothUI/StackView.qml": {
       "path": "qml/SmoothUI/StackView.qml",
-      "sha256": "8a5fd6f3a96486cb406d2f6de88f94500a60eaeba576143b24ea7c1f7a791c33"
+      "sha256": "9501d987cd3e1da7694c54aec3f504653a28cae8fda28dbb965d826d0d08ab0a"
     },
     ":/qt/qml/SmoothUI/Switch.qml": {
       "path": "qml/SmoothUI/Switch.qml",
-      "sha256": "66fc264cccaa84fcb9256f5118c1915616a33c6e9146cb6b1c97df4636687f08"
+      "sha256": "9202aba7efd36dfbdcafb8ad2c72ed213d04908dc33df2de15e0a608220b52b6"
     },
     ":/qt/qml/SmoothUI/TabBar.qml": {
       "path": "qml/SmoothUI/TabBar.qml",
-      "sha256": "fcb003abcf3bfc9b18c6ebe4ff7d918bb1db5c573a4a53b39bbe3778baffc14e"
+      "sha256": "d50c2a9c9982d70471d9665c188223cac25dc2f4824a26c5f20999db6a885f22"
     },
     ":/qt/qml/SmoothUI/TabButton.qml": {
       "path": "qml/SmoothUI/TabButton.qml",
-      "sha256": "b0ca64cb34183d574b5aa21c8d38c93d2e36cca73b18287c456bc21a78c6f2f1"
+      "sha256": "cc9f00d206596925a10efda7f399c843cda0d7945aa8adbc4053040fe3fa9940"
     },
     ":/qt/qml/SmoothUI/TextArea.qml": {
       "path": "qml/SmoothUI/TextArea.qml",
-      "sha256": "60878d3ca1a1f3442f5d5a9e5d3bcfa48d5472dca8fb09c095796f04d3141d56"
+      "sha256": "db9e7a929e236139a39df20af86dc24e53619066eaff804f83b94c510d986398"
     },
     ":/qt/qml/SmoothUI/TextField.qml": {
       "path": "qml/SmoothUI/TextField.qml",
-      "sha256": "23833333662c0053bfd54ca5d5af6e2ce36d23dab20be72c7fe188a13ff39c0d"
+      "sha256": "0422664d7f9d9ba6695418c601dd47814d7d9b7ff45e6cd9314fdbce43439109"
     },
     ":/qt/qml/SmoothUI/ToolBar.qml": {
       "path": "qml/SmoothUI/ToolBar.qml",
-      "sha256": "0768d38c201c8cae55e7b4041a5f3786535d4fe35438e87b13ca4ff2ac70787f"
+      "sha256": "e04cad38db0d2f58ac3306ece47df35ddc904f60425698b4c5b8f156c59c7776"
     },
     ":/qt/qml/SmoothUI/ToolBarButton.qml": {
       "path": "qml/SmoothUI/ToolBarButton.qml",
-      "sha256": "fb67abc87a441ab830389aea73627e77a48463fdc9705670006b48156893e9a9"
+      "sha256": "7421749cf1a8fd79eddc648819e49bba9a93678f452a31eaf11c328197f65f17"
     },
     ":/qt/qml/SmoothUI/ToolBarSeparator.qml": {
       "path": "qml/SmoothUI/ToolBarSeparator.qml",
-      "sha256": "48ce1e32926041350dd1d14b37286dbb6c08aa20f7a54912f4bb0bd865623649"
+      "sha256": "f81ff803a6726bea9ff80bff261484ad3b3fcd64b166fca14ae5daf702832120"
     },
     ":/qt/qml/SmoothUI/ToolTip.qml": {
       "path": "qml/SmoothUI/ToolTip.qml",
-      "sha256": "33a8e74e3ff8b7de345b8a7a5783c14e329719528a8312b9aff16522a4fa3880"
+      "sha256": "5e06c0421138f58832f511bdad8457fec7629eed5e6c34a067eed43a726f6ec6"
     },
     ":/qt/qml/SmoothUI/TreeViewDelegate.qml": {
       "path": "qml/SmoothUI/TreeViewDelegate.qml",
-      "sha256": "7c2020f4de561059c840e14b2dde001719c823634b999070289a518bf41ee70c"
+      "sha256": "98223153a9ee0b7a54eb725f017eda69dc4d06551f255cbf5e05023d20f7877e"
     },
     ":/qt/qml/SmoothUI/Tumbler.qml": {
       "path": "qml/SmoothUI/Tumbler.qml",
-      "sha256": "d307a3fc25abeb33564ab4c495d2c167f88eea38aca4087f088b2c703de84268"
+      "sha256": "df0f2269d1eb042ec657428ee670e1c2024c4890577f467ef22794ae7b175cd8"
     },
     ":/qt/qml/SmoothUI/VerticalHeaderView.qml": {
       "path": "qml/SmoothUI/VerticalHeaderView.qml",
-      "sha256": "632bab281cf4267ea1e6876e8a57b1a391813d91b6bd13df2f50c9813ca02ddb"
+      "sha256": "63d76ce1398d840475e833e46b136134170bc1c26575c20ba5afa4127f9af1c0"
+    },
+    ":/qt/qml/SmoothUI/impl/ItemLifecycle.qml": {
+      "path": "qml/SmoothUI/impl/ItemLifecycle.qml",
+      "sha256": "0b10100c365ae130c13e0afc8ccb4da6d294afb9230e438b005548c291a47c8e"
     },
     ":/qt/qml/SmoothUI/impl/Objects.qml": {
       "path": "qml/SmoothUI/impl/Objects.qml",
-      "sha256": "ba713fea7173ef7d022cc676a4f20fb9aa06394acca51e8d3f94c6cb11f44041"
+      "sha256": "bf206b2f49cc5fdbb79ceb0329b1d9bcbf9533915c8b3c530906317ba271f550"
     },
     ":/qt/qml/SmoothUI/impl/SyntaxHighlighter.qml": {
       "path": "qml/SmoothUI/impl/SyntaxHighlighter.qml",
-      "sha256": "68c70a50890536c5480bfba8bf0a2c0733a1cb087cf9dab05562945aed51f6f8"
+      "sha256": "ad474e76a9ab5e63655e0a72a362fa5cb3693fd5a90a6597f2670523db4fc580"
+    },
+    ":/qt/qml/SmoothUI/impl/WindowLifecycle.qml": {
+      "path": "qml/SmoothUI/impl/WindowLifecycle.qml",
+      "sha256": "e236542891a85a21edf102888be02b69df289d7c104f19065ad08a8a0b160ccc"
     },
     ":/qt/qml/SmoothUI/impl/config/menus.json": {
       "path": "qml/SmoothUI/impl/config/menus.json",
@@ -714,47 +753,47 @@
     },
     ":/qt/qml/SmoothUIDock/ClassicIndicator.qml": {
       "path": "qml/SmoothUIDock/ClassicIndicator.qml",
-      "sha256": "36acab6ed7d7c6c0f0927b4da14fbdd71e75c91fb972832498a34900dca0c932"
+      "sha256": "fbbeb29720e4f2ea0491d78d423072142d2906d17a74de6b9e2253f061f4b884"
     },
     ":/qt/qml/SmoothUIDock/ClassicIndicatorsOverlay.qml": {
       "path": "qml/SmoothUIDock/ClassicIndicatorsOverlay.qml",
-      "sha256": "212e91e1d82a05de2cf8145a8b235e1786e312554046e2036b152a36afe753d0"
+      "sha256": "9acaba61119f06151c220d0e9e96aafe139f48f019c3788342111c5eec4a02ac"
     },
     ":/qt/qml/SmoothUIDock/DockWidget.qml": {
       "path": "qml/SmoothUIDock/DockWidget.qml",
-      "sha256": "0537c960b1f712d236728b5dba5d6b5c6098ba510ca90ed00d4be4b8d20b372c"
+      "sha256": "be715236c640220e47f36da021b51766222270d57af5bcc4cd300a7a117b000c"
     },
     ":/qt/qml/SmoothUIDock/DockingArea.qml": {
       "path": "qml/SmoothUIDock/DockingArea.qml",
-      "sha256": "0ab5136e894a50f69332f4993663a7e3fcee8cb50a5d1887072039620d593974"
+      "sha256": "662ef7997ddb073271b441b246d0b4b548a47f3154b917d41f5989d8aca6b5c5"
     },
     ":/qt/qml/SmoothUIDock/SmoothUIDockWidget.qml": {
       "path": "qml/SmoothUIDock/SmoothUIDockWidget.qml",
-      "sha256": "dc9dfafaf706a7e670adf4d841a4a0e8e0a417923c430efa0cbbabd18f30e32c"
+      "sha256": "ea03d5bd5983ebb28087aacd9463522d461e4bae561bae95d7c812a41fe6116c"
     },
     ":/qt/qml/SmoothUIDock/SmoothUIFloatingWindow.qml": {
       "path": "qml/SmoothUIDock/SmoothUIFloatingWindow.qml",
-      "sha256": "c873051a22da9547be5b25b74727939ba72d2336c775a0b4c322d5fe031cea84"
+      "sha256": "811aa897cce904f7ae1ca350b24995a5b6f340270b917c58cfc38836a21740c7"
     },
     ":/qt/qml/SmoothUIDock/SmoothUIGroup.qml": {
       "path": "qml/SmoothUIDock/SmoothUIGroup.qml",
-      "sha256": "6e54411683bd8cc123a01e4bc9c66f86a2f40cc113d2b2cf77d04f9f09f39318"
+      "sha256": "91c2266243b3d47b59329a18611c160eb13154d234133f1dc3b797c2c21cca15"
     },
     ":/qt/qml/SmoothUIDock/SmoothUIRubberBand.qml": {
       "path": "qml/SmoothUIDock/SmoothUIRubberBand.qml",
-      "sha256": "3167d15c99deedbb0822029c70c07521941f83d9957a5fc78204bf3d79197de4"
+      "sha256": "a66507d2fbf7e6c40cde287987e12c66472ed4f8a657944740293f24f21d4d14"
     },
     ":/qt/qml/SmoothUIDock/SmoothUISeparator.qml": {
       "path": "qml/SmoothUIDock/SmoothUISeparator.qml",
-      "sha256": "30c3c8052eae5aa2747a7b57d3cdf61a2ac7382845ae5632674980ae635c86b8"
+      "sha256": "3c02bc56f7b7ecf119d32145191bdcbe055b59a4c0310bd75ce13fa4776ec128"
     },
     ":/qt/qml/SmoothUIDock/SmoothUITabBar.qml": {
       "path": "qml/SmoothUIDock/SmoothUITabBar.qml",
-      "sha256": "bf5ae306cbe71e76c3142996fa2213c37f3269fb1ce5d10aa0af0e7738d24e76"
+      "sha256": "b03044b275c401e8ebe8a697b8e6bd70e43a930d61edf83d4d059db32440fac0"
     },
     ":/qt/qml/SmoothUIDock/SmoothUITitleBar.qml": {
       "path": "qml/SmoothUIDock/SmoothUITitleBar.qml",
-      "sha256": "86260c95e89c6f6b2d74813b709e6b0716afd5c751f063c3f30f4246c40d511f"
+      "sha256": "fa15f718881dd80a2166fcdea34d785c5e11b65e3ab71b4d0cf2e837d3cb0ead"
     }
   },
   "schema": 1
