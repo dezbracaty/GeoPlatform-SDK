@@ -117,27 +117,34 @@
                         ]
                     }
                 ],
-                "lineNumber": 71,
+                "lineNumber": 74,
+                "methods": [
+                    {
+                        "access": "public",
+                        "index": 14,
+                        "name": "activateView",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "source",
+                                "type": "ThreadRendererQmlItem*"
+                            }
+                        ],
+                        "index": 15,
+                        "name": "copyCameraStateFrom",
+                        "returnType": "bool"
+                    }
+                ],
                 "object": true,
                 "properties": [
-                    {
-                        "constant": true,
-                        "designable": true,
-                        "final": true,
-                        "index": 0,
-                        "name": "renderView",
-                        "read": "renderView",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "GPlatform::Rendering::RenderView*",
-                        "user": false
-                    },
                     {
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 1,
+                        "index": 0,
                         "name": "viewId",
                         "notify": "viewIdChanged",
                         "read": "getViewId",
@@ -151,7 +158,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 2,
+                        "index": 1,
                         "name": "fpsMonitor",
                         "notify": "fpsMonitorChanged",
                         "read": "getFpsMonitor",
@@ -165,7 +172,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 3,
+                        "index": 2,
                         "name": "renderingMode",
                         "notify": "renderingModeChanged",
                         "read": "getRenderingMode",
@@ -180,7 +187,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 4,
+                        "index": 3,
                         "name": "rendererRole",
                         "notify": "rendererRoleChanged",
                         "read": "getRendererRole",
@@ -195,7 +202,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 5,
+                        "index": 4,
                         "name": "resolvedBackendId",
                         "notify": "resolvedBackendIdChanged",
                         "read": "getResolvedBackendId",
@@ -209,7 +216,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 6,
+                        "index": 5,
                         "name": "renderActive",
                         "notify": "renderActiveChanged",
                         "read": "isRenderActive",
@@ -224,7 +231,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 7,
+                        "index": 6,
                         "name": "isFrameReady",
                         "notify": "frameReadyChanged",
                         "read": "isFrameReady",
@@ -238,7 +245,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 8,
+                        "index": 7,
                         "name": "hasPresentedFrame",
                         "notify": "hasPresentedFrameChanged",
                         "read": "hasPresentedFrame",
@@ -252,7 +259,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 9,
+                        "index": 8,
                         "name": "renderingError",
                         "notify": "renderingErrorChanged",
                         "read": "renderingError",
@@ -350,6 +357,18 @@
                         "index": 12,
                         "name": "onFramePreparationFinished",
                         "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "screen",
+                                "type": "QScreen*"
+                            }
+                        ],
+                        "index": 13,
+                        "name": "onScreenChanged",
+                        "returnType": "void"
                     }
                 ],
                 "superClasses": [
@@ -361,291 +380,6 @@
             }
         ],
         "inputFile": "threadRenderQmlItem.hpp",
-        "outputRevision": 69
-    },
-    {
-        "classes": [
-            {
-                "classInfos": [
-                    {
-                        "name": "QML.Element",
-                        "value": "renderViewState"
-                    }
-                ],
-                "className": "RenderViewState",
-                "enums": [
-                    {
-                        "isClass": true,
-                        "isFlag": false,
-                        "name": "Phase",
-                        "values": [
-                            "Open",
-                            "Closing",
-                            "Closed"
-                        ]
-                    }
-                ],
-                "gadget": true,
-                "lineNumber": 19,
-                "properties": [
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 0,
-                        "member": "id",
-                        "name": "id",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "qulonglong",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 1,
-                        "name": "role",
-                        "read": "roleValue",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "int",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 2,
-                        "member": "backendId",
-                        "name": "backendId",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "QString",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 3,
-                        "member": "logicalGeometry",
-                        "name": "logicalGeometry",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "QRectF",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 4,
-                        "member": "physicalSize",
-                        "name": "physicalSize",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "QSize",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 5,
-                        "member": "devicePixelRatio",
-                        "name": "devicePixelRatio",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "qreal",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 6,
-                        "member": "visible",
-                        "name": "visible",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 7,
-                        "member": "focused",
-                        "name": "focused",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 8,
-                        "member": "renderActive",
-                        "name": "renderActive",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 9,
-                        "member": "hasPresentedFrame",
-                        "name": "hasPresentedFrame",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 10,
-                        "member": "phase",
-                        "name": "phase",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "Phase",
-                        "user": false
-                    }
-                ],
-                "qualifiedClassName": "GPlatform::Rendering::RenderViewState"
-            },
-            {
-                "classInfos": [
-                    {
-                        "name": "QML.Element",
-                        "value": "anonymous"
-                    }
-                ],
-                "className": "RenderView",
-                "lineNumber": 58,
-                "methods": [
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "active",
-                                "type": "bool"
-                            }
-                        ],
-                        "index": 4,
-                        "name": "setRenderActive",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "index": 5,
-                        "name": "close",
-                        "returnType": "void"
-                    }
-                ],
-                "object": true,
-                "properties": [
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": true,
-                        "index": 0,
-                        "name": "state",
-                        "notify": "stateChanged",
-                        "read": "state",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "RenderViewState",
-                        "user": false
-                    }
-                ],
-                "qualifiedClassName": "GPlatform::Rendering::RenderView",
-                "signals": [
-                    {
-                        "access": "public",
-                        "index": 0,
-                        "name": "stateChanged",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "index": 1,
-                        "name": "framePolicyChanged",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "private",
-                        "index": 2,
-                        "name": "sourceBound",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "private",
-                        "index": 3,
-                        "name": "closing",
-                        "returnType": "void"
-                    }
-                ],
-                "superClasses": [
-                    {
-                        "access": "public",
-                        "name": "QObject"
-                    },
-                    {
-                        "access": "public",
-                        "name": "std::enable_shared_from_this<RenderView>"
-                    }
-                ]
-            },
-            {
-                "className": "RenderViewEvents",
-                "lineNumber": 97,
-                "object": true,
-                "qualifiedClassName": "GPlatform::Rendering::RenderViewEvents",
-                "signals": [
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "view",
-                                "type": "RenderView*"
-                            }
-                        ],
-                        "index": 0,
-                        "name": "viewCreated",
-                        "returnType": "void"
-                    }
-                ],
-                "superClasses": [
-                    {
-                        "access": "public",
-                        "name": "QObject"
-                    }
-                ]
-            }
-        ],
-        "inputFile": "RenderView.hpp",
         "outputRevision": 69
     },
     {
@@ -1077,7 +811,7 @@
                 "methods": [
                     {
                         "access": "public",
-                        "index": 5,
+                        "index": 4,
                         "isConst": true,
                         "name": "getAvailableRefreshRates",
                         "returnType": "QList<int>"
@@ -1142,34 +876,6 @@
                         "type": "int",
                         "user": false,
                         "write": "setFixedRate"
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 4,
-                        "name": "backgroundRendering",
-                        "notify": "backgroundRenderingChanged",
-                        "read": "backgroundRendering",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false,
-                        "write": "setBackgroundRendering"
-                    },
-                    {
-                        "constant": true,
-                        "designable": true,
-                        "final": false,
-                        "index": 5,
-                        "name": "backgroundRenderingOverridden",
-                        "read": "backgroundRenderingOverridden",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
                     }
                 ],
                 "qualifiedClassName": "RefreshRateController",
@@ -1196,12 +902,6 @@
                         "access": "public",
                         "index": 3,
                         "name": "fixedRateChanged",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "index": 4,
-                        "name": "backgroundRenderingChanged",
                         "returnType": "void"
                     }
                 ],

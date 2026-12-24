@@ -210,10 +210,9 @@ function(gplatform_assert_renderer_library_boundaries host_target backend_target
         foreach(_library IN LISTS _sdk_links)
             if(_library MATCHES "(^|::)(vtk|VTK|filament|Filament)" OR
                _library STREQUAL "RendererBackendVtk" OR
-               _library STREQUAL "RendererBackendFilament" OR
-               _library STREQUAL "FacetPaintingCore")
+               _library STREQUAL "RendererBackendFilament")
                 message(FATAL_ERROR
-                    "RendererBackendSDK exposes implementation dependency ${_library}")
+                    "RendererBackendSDK exposes concrete backend dependency ${_library}")
             endif()
         endforeach()
     endif()
@@ -243,6 +242,18 @@ function(gplatform_assert_application_renderer_boundary application_target backe
     # types. This phase forbids backend implementation access from the app;
     # removing all domain-level VTK types is a separate migration.
     _gplatform_assert_target_sources_hide_renderer_internals(${application_target} FALSE)
+endfunction()
+
+function(gplatform_assert_registered_renderer_library_boundaries host_target)
+    get_property(_backend_targets GLOBAL PROPERTY
+        GPLATFORM_RENDERER_BACKEND_TARGETS)
+    if(NOT _backend_targets)
+        message(FATAL_ERROR "No registered renderer backends to validate")
+    endif()
+    foreach(_backend_target IN LISTS _backend_targets)
+        gplatform_assert_renderer_library_boundaries(
+            ${host_target} ${_backend_target})
+    endforeach()
 endfunction()
 
 function(gplatform_assert_registered_renderer_application_boundary application_target)

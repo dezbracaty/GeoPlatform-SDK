@@ -556,134 +556,6 @@
                 "classInfos": [
                     {
                         "name": "QML.Element",
-                        "value": "auto"
-                    }
-                ],
-                "className": "FolderAliasModel",
-                "lineNumber": 10,
-                "methods": [
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "row",
-                                "type": "int"
-                            },
-                            {
-                                "name": "roleName",
-                                "type": "QString"
-                            }
-                        ],
-                        "index": 2,
-                        "isConst": true,
-                        "name": "get",
-                        "returnType": "QVariant"
-                    },
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "row",
-                                "type": "int"
-                            }
-                        ],
-                        "index": 3,
-                        "isConst": true,
-                        "name": "isFolder",
-                        "returnType": "bool"
-                    }
-                ],
-                "object": true,
-                "properties": [
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 0,
-                        "name": "count",
-                        "notify": "countChanged",
-                        "read": "count",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "int",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 1,
-                        "member": "m_nameFilters",
-                        "name": "nameFilters",
-                        "notify": "filtersChanged",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "QStringList",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 2,
-                        "member": "m_showDirs",
-                        "name": "showDirs",
-                        "notify": "filtersChanged",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 3,
-                        "member": "m_showFiles",
-                        "name": "showFiles",
-                        "notify": "filtersChanged",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    }
-                ],
-                "qualifiedClassName": "FolderAliasModel",
-                "signals": [
-                    {
-                        "access": "public",
-                        "index": 0,
-                        "name": "countChanged",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "index": 1,
-                        "name": "filtersChanged",
-                        "returnType": "void"
-                    }
-                ],
-                "superClasses": [
-                    {
-                        "access": "public",
-                        "name": "QSortFilterProxyModel"
-                    }
-                ]
-            }
-        ],
-        "inputFile": "FolderAliasModel.h",
-        "outputRevision": 69
-    },
-    {
-        "classes": [
-            {
-                "classInfos": [
-                    {
-                        "name": "QML.Element",
                         "value": "Frameless"
                     }
                 ],
@@ -820,19 +692,6 @@
                         "designable": true,
                         "final": false,
                         "index": 5,
-                        "member": "m_addAppBarHeight",
-                        "name": "addAppBarHeight",
-                        "required": false,
-                        "scriptable": true,
-                        "stored": true,
-                        "type": "bool",
-                        "user": false
-                    },
-                    {
-                        "constant": false,
-                        "designable": true,
-                        "final": false,
-                        "index": 6,
                         "member": "m_dark",
                         "name": "dark",
                         "notify": "darkChanged",
@@ -846,7 +705,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 7,
+                        "index": 6,
                         "member": "m_windowEffect",
                         "name": "windowEffect",
                         "notify": "windowEffectChanged",
@@ -860,7 +719,7 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 8,
+                        "index": 7,
                         "member": "m_useQtFrameless",
                         "name": "useQtFrameless",
                         "notify": "useQtFramelessChanged",
@@ -1943,51 +1802,7 @@
                         ]
                     }
                 ],
-                "lineNumber": 51,
-                "methods": [
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "event",
-                                "type": "QString"
-                            }
-                        ],
-                        "index": 8,
-                        "name": "reportComponentEvent",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "event",
-                                "type": "QString"
-                            }
-                        ],
-                        "index": 9,
-                        "name": "reportComponentOpened",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "index": 10,
-                        "name": "reportComponentClosed",
-                        "returnType": "void"
-                    },
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "owner",
-                                "type": "QWindow*"
-                            }
-                        ],
-                        "index": 11,
-                        "name": "reportDialogOpened",
-                        "returnType": "void"
-                    }
-                ],
+                "lineNumber": 49,
                 "object": true,
                 "properties": [
                     {
@@ -2162,50 +1977,6 @@
                     {
                         "access": "public",
                         "name": "QQuickAttachedPropertyPropagator"
-                    }
-                ]
-            },
-            {
-                "classInfos": [
-                    {
-                        "name": "QML.Element",
-                        "value": "auto"
-                    }
-                ],
-                "className": "AnimationEventBinding",
-                "lineNumber": 123,
-                "methods": [
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
-                                "name": "animation",
-                                "type": "QObject*"
-                            },
-                            {
-                                "name": "running",
-                                "type": "bool"
-                            }
-                        ],
-                        "index": 1,
-                        "name": "report",
-                        "returnType": "void"
-                    }
-                ],
-                "object": true,
-                "qualifiedClassName": "AnimationEventBinding",
-                "slots": [
-                    {
-                        "access": "private",
-                        "index": 0,
-                        "name": "finish",
-                        "returnType": "void"
-                    }
-                ],
-                "superClasses": [
-                    {
-                        "access": "public",
-                        "name": "QObject"
                     }
                 ]
             }
@@ -2590,23 +2361,11 @@
                         "access": "public",
                         "arguments": [
                             {
-                                "name": "url",
-                                "type": "QUrl"
-                            }
-                        ],
-                        "index": 4,
-                        "name": "resolveFolderShortcut",
-                        "returnType": "QUrl"
-                    },
-                    {
-                        "access": "public",
-                        "arguments": [
-                            {
                                 "name": "text",
                                 "type": "QString"
                             }
                         ],
-                        "index": 5,
+                        "index": 4,
                         "name": "clipText",
                         "returnType": "void"
                     },
@@ -2618,7 +2377,7 @@
                                 "type": "QObject*"
                             }
                         ],
-                        "index": 6,
+                        "index": 5,
                         "name": "deleteLater",
                         "returnType": "void"
                     },
@@ -2630,7 +2389,7 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 7,
+                        "index": 6,
                         "name": "readFile",
                         "returnType": "QString"
                     },
@@ -2646,7 +2405,7 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 8,
+                        "index": 7,
                         "name": "writeFile",
                         "returnType": "bool"
                     },
@@ -2658,25 +2417,25 @@
                                 "type": "Qt::CursorShape"
                             }
                         ],
-                        "index": 9,
+                        "index": 8,
                         "name": "setOverrideCursor",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 10,
+                        "index": 9,
                         "name": "restoreOverrideCursor",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 11,
+                        "index": 10,
                         "name": "captureDesktop",
                         "returnType": "QImage"
                     },
                     {
                         "access": "public",
-                        "index": 12,
+                        "index": 11,
                         "name": "cursorScreenIndex",
                         "returnType": "int"
                     },
@@ -2700,7 +2459,7 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 13,
+                        "index": 12,
                         "name": "formatNumber",
                         "returnType": "QString"
                     },
@@ -2720,7 +2479,7 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 14,
+                        "index": 13,
                         "isCloned": true,
                         "name": "formatNumber",
                         "returnType": "QString"
@@ -2737,7 +2496,7 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 15,
+                        "index": 14,
                         "isCloned": true,
                         "name": "formatNumber",
                         "returnType": "QString"
@@ -2750,7 +2509,7 @@
                                 "type": "qreal"
                             }
                         ],
-                        "index": 16,
+                        "index": 15,
                         "isCloned": true,
                         "name": "formatNumber",
                         "returnType": "QString"
@@ -2767,7 +2526,7 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 17,
+                        "index": 16,
                         "name": "formatTimeStr",
                         "returnType": "QString"
                     },
@@ -2779,7 +2538,7 @@
                                 "type": "qint64"
                             }
                         ],
-                        "index": 18,
+                        "index": 17,
                         "isCloned": true,
                         "name": "formatTimeStr",
                         "returnType": "QString"
@@ -2800,7 +2559,7 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 19,
+                        "index": 18,
                         "name": "isQtVersionOrGreater",
                         "returnType": "bool"
                     },
@@ -2816,7 +2575,7 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 20,
+                        "index": 19,
                         "isCloned": true,
                         "name": "isQtVersionOrGreater",
                         "returnType": "bool"
@@ -2829,7 +2588,7 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 21,
+                        "index": 20,
                         "isCloned": true,
                         "name": "isQtVersionOrGreater",
                         "returnType": "bool"
