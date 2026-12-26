@@ -2,10 +2,10 @@
 
 #include <string_view>
 
-namespace GPlatform::Rendering {
+namespace GeoPlatform::Rendering {
 
 inline constexpr std::string_view kPrintStudioEnvironmentUri =
-    "builtin://gplatform/environment/print-studio";
+    "builtin://geoplatform/environment/print-studio";
 inline constexpr std::string_view kStudioLightBackgroundResource =
     ":/startup-tests/renderers/studio_light.png";
 inline constexpr std::string_view kStudioDarkBackgroundResource =
@@ -21,4 +21,4 @@ constexpr std::string_view resolveStudioBackgroundResource(
         : source;
 }
 
-} // namespace GPlatform::Rendering
+} // namespace GeoPlatform::Rendering

@@ -11,7 +11,7 @@
 
 class AutoRegisterDB;
 
-namespace GPlatform::Rendering {
+namespace GeoPlatform::Rendering {
 
 class FilamentSceneAdapter;
 
@@ -57,4 +57,4 @@ private:
     EnvironmentSynchronizer m_environmentSynchronizer;
 };
 
-} // namespace GPlatform::Rendering
+} // namespace GeoPlatform::Rendering

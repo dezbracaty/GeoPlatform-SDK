@@ -12,7 +12,7 @@
                         "arguments": [
                             {
                                 "name": "frameId",
-                                "type": "GPlatform::Rendering::FrameId"
+                                "type": "GeoPlatform::Rendering::FrameId"
                             }
                         ],
                         "index": 0,
@@ -24,10 +24,14 @@
                         "arguments": [
                             {
                                 "name": "frameId",
-                                "type": "GPlatform::Rendering::FrameId"
+                                "type": "GeoPlatform::Rendering::FrameId"
                             },
                             {
                                 "name": "presentedAtNs",
+                                "type": "qint64"
+                            },
+                            {
+                                "name": "sceneSyncStartedNs",
                                 "type": "qint64"
                             }
                         ],
@@ -60,7 +64,7 @@
                         "arguments": [
                             {
                                 "name": "renderSession",
-                                "type": "std::shared_ptr<GPlatform::Rendering::IRendererSession>"
+                                "type": "std::shared_ptr<GeoPlatform::Rendering::IRendererSession>"
                             }
                         ],
                         "index": 5,
@@ -117,11 +121,11 @@
                         ]
                     }
                 ],
-                "lineNumber": 74,
+                "lineNumber": 75,
                 "methods": [
                     {
                         "access": "public",
-                        "index": 14,
+                        "index": 15,
                         "name": "activateView",
                         "returnType": "void"
                     },
@@ -133,7 +137,7 @@
                                 "type": "ThreadRendererQmlItem*"
                             }
                         ],
-                        "index": 15,
+                        "index": 16,
                         "name": "copyCameraStateFrom",
                         "returnType": "bool"
                     }
@@ -328,13 +332,37 @@
                     },
                     {
                         "access": "public",
+                        "arguments": [
+                            {
+                                "name": "generation",
+                                "type": "quint64"
+                            },
+                            {
+                                "name": "frameId",
+                                "type": "quint64"
+                            },
+                            {
+                                "name": "sceneSyncStartedNs",
+                                "type": "qint64"
+                            },
+                            {
+                                "name": "presentedAtNs",
+                                "type": "qint64"
+                            }
+                        ],
                         "index": 8,
-                        "name": "renderingErrorChanged",
+                        "name": "synchronizedFramePresented",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 9,
+                        "name": "renderingErrorChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 10,
                         "name": "viewIdChanged",
                         "returnType": "void"
                     }
@@ -342,19 +370,19 @@
                 "slots": [
                     {
                         "access": "private",
-                        "index": 10,
+                        "index": 11,
                         "name": "onFrameReady",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 11,
+                        "index": 12,
                         "name": "onFramePreparationStarted",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 12,
+                        "index": 13,
                         "name": "onFramePreparationFinished",
                         "returnType": "void"
                     },
@@ -366,7 +394,7 @@
                                 "type": "QScreen*"
                             }
                         ],
-                        "index": 13,
+                        "index": 14,
                         "name": "onScreenChanged",
                         "returnType": "void"
                     }
@@ -713,7 +741,7 @@
                     }
                 ],
                 "className": "OrcaViewNavigator",
-                "lineNumber": 10,
+                "lineNumber": 13,
                 "object": true,
                 "properties": [
                     {
@@ -745,6 +773,20 @@
                         "type": "QVector3D",
                         "user": false,
                         "write": "setViewUp"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "name": "hoverText",
+                        "notify": "hoverTextChanged",
+                        "read": "hoverText",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
                     }
                 ],
                 "qualifiedClassName": "OrcaViewNavigator",
@@ -763,13 +805,19 @@
                     },
                     {
                         "access": "public",
+                        "index": 2,
+                        "name": "hoverTextChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
                         "arguments": [
                             {
                                 "name": "direction",
                                 "type": "QVector3D"
                             }
                         ],
-                        "index": 2,
+                        "index": 3,
                         "name": "directionActivated",
                         "returnType": "void"
                     }
@@ -799,6 +847,15 @@
                     {
                         "isClass": false,
                         "isFlag": false,
+                        "name": "AntialiasingType",
+                        "values": [
+                            "FXAA",
+                            "MSAA"
+                        ]
+                    },
+                    {
+                        "isClass": false,
+                        "isFlag": false,
                         "name": "RefreshMode",
                         "values": [
                             "Auto",
@@ -811,7 +868,7 @@
                 "methods": [
                     {
                         "access": "public",
-                        "index": 4,
+                        "index": 7,
                         "isConst": true,
                         "name": "getAvailableRefreshRates",
                         "returnType": "QList<int>"
@@ -876,6 +933,107 @@
                         "type": "int",
                         "user": false,
                         "write": "setFixedRate"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 4,
+                        "name": "backgroundRendering",
+                        "notify": "backgroundRenderingChanged",
+                        "read": "backgroundRendering",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setBackgroundRendering"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "index": 5,
+                        "name": "backgroundRenderingOverridden",
+                        "read": "backgroundRenderingOverridden",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 6,
+                        "name": "antialiasing",
+                        "notify": "antialiasingChanged",
+                        "read": "antialiasing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setAntialiasing"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 7,
+                        "name": "antialiasingType",
+                        "notify": "antialiasingChanged",
+                        "read": "antialiasingType",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "AntialiasingType",
+                        "user": false,
+                        "write": "setAntialiasingType"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 8,
+                        "name": "antialiasingSamples",
+                        "notify": "antialiasingChanged",
+                        "read": "antialiasingSamples",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "write": "setAntialiasingSamples"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 9,
+                        "name": "prepareAntialiasing",
+                        "notify": "antialiasingResultChanged",
+                        "read": "prepareAntialiasing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 10,
+                        "name": "previewAntialiasing",
+                        "notify": "antialiasingResultChanged",
+                        "read": "previewAntialiasing",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
                     }
                 ],
                 "qualifiedClassName": "RefreshRateController",
@@ -902,6 +1060,24 @@
                         "access": "public",
                         "index": 3,
                         "name": "fixedRateChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 4,
+                        "name": "backgroundRenderingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 5,
+                        "name": "antialiasingChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 6,
+                        "name": "antialiasingResultChanged",
                         "returnType": "void"
                     }
                 ],

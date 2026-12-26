@@ -7,6 +7,7 @@
 #include <vtkRenderer.h>
 #include <memory>
 #include <IDocumentReadView.hpp>
+#include <RendererRole.hpp>
 #include "RenderingContext.hpp"
 #include <functional>
 
@@ -190,6 +191,7 @@ protected:
     void markSceneChanged() const;
     bool isOnRenderThread() const;
     DBInstanceID windowId() const;
+    GeoPlatform::Rendering::RendererRole rendererRole() const;
     vtkSmartPointer<vtkRenderer> rendererForLayer(RenderLayer layer) const;
     std::shared_ptr<IDBSync> findDBSync(const DBInstanceID& id) const;
 

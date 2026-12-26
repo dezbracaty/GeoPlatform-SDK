@@ -1,6 +1,6 @@
 #pragma once
 
-// Tr — GPlatform's foundational, Qt-free translation library (gettext backend).
+// Tr — GeoPlatform's foundational, Qt-free translation library (gettext backend).
 //
 // The lowest layer: zero dependencies (std only), so ANY library can link it — including the Qt-free
 // ones (OrcaConfigCore, DataDB, Utils…). It is the single translation backend for the whole app. Qt's
@@ -11,7 +11,7 @@
 //   _T("Saved {} of {} files", a, b) -> translated, then positional-formatted ({} sequential, {N} indexed)
 //   _TN("Save")                      -> mark for extraction only; returns the source literal unchanged
 //
-// Usage in a Qt-free library: link GPlatform::Tr, include <Tr.hpp>, wrap user-facing strings in _T(...).
+// Usage in a Qt-free library: link GeoPlatform::Tr, include <Tr.hpp>, wrap user-facing strings in _T(...).
 // Loading the catalog and choosing the language happen once at app startup; call sites stay oblivious.
 
 #include <cstddef>

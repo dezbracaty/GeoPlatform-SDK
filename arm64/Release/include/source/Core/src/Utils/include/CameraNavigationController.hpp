@@ -60,6 +60,10 @@ public:
     static std::optional<CameraViewPose> calculatePresetPose(
         CameraPresetView preset,
         std::shared_ptr<CameraDB> camera = {});
+    static std::optional<CameraViewPose> calculateDirectionPose(
+        const Vector3& direction, const CameraDB& camera);
+    static void applyDirectionTransition(CameraDB& camera, const CameraViewPose& start,
+                                         const CameraViewPose& target, float progress);
 
     static bool fitScene(std::shared_ptr<CameraDB> camera = {});
     static bool resetDefault(std::shared_ptr<CameraDB> camera = {});
