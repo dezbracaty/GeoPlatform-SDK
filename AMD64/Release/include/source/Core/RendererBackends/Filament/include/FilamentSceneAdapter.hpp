@@ -18,7 +18,7 @@ class Engine;
 class Scene;
 }
 
-namespace GPlatform::Rendering {
+namespace GeoPlatform::Rendering {
 
 class FilamentMaterialLibrary;
 class FilamentEnvironmentController;
@@ -73,4 +73,4 @@ private:
     std::unique_ptr<Impl> m_impl;
 };
 
-} // namespace GPlatform::Rendering
+} // namespace GeoPlatform::Rendering

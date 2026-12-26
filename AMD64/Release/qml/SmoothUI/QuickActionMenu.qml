@@ -21,6 +21,69 @@ Popup {
 
     // 菜单数据源 - TMenuItem 列表
     property var menuItems: []
+    property bool compact: false
+    property point openingPoint
+
+    readonly property font commandFont: compact
+                                        ? Qt.font({pixelSize: 13, weight: Font.Normal})
+                                        : Typography.body
+    readonly property int compactHighlightInset: 3
+    readonly property int compactRowInset: 9
+    readonly property int compactIconSize: 16
+    readonly property int compactSpacing: Theme.contentSpacing
+    // The expanded vertical scrollbar is 10 px wide, with 2 px clearance to the content.
+    readonly property int compactRowEndInset: Math.max(compactRowInset, 12 - compactHighlightInset)
+    readonly property int edgeMargin: 4
+    readonly property real windowHeightLimit: parent ? Math.max(0, parent.height - 2 * edgeMargin) : 400
+
+    FontMetrics {
+        id: commandMetrics
+        font: control.commandFont
+    }
+
+    function compactWidth(items, minimum, horizontalPadding) {
+        // Qt.uiLanguage also invalidates measurements when the item model is unchanged.
+        const language = control.menuLanguage
+        const rowInsets = horizontalPadding + 2 * compactHighlightInset
+                        + compactRowInset + compactRowEndInset
+        const iconSlot = compactIconSize + compactSpacing
+        let preferred = minimum
+        for (const item of toArray(items)) {
+            if (!item || item.separator) continue
+            const label = item.otherData === "menu-translation"
+                          ? qsTranslate("MenuData", item.text) : item.text
+            const leading = item.iconSource && FluentIcons[item.iconSource] ? iconSlot : 0
+            const trailing = item.isMenu ? iconSlot : 0
+            const textWidth = Math.ceil(commandMetrics.advanceWidth(label)) + 2
+            preferred = Math.max(preferred, rowInsets + leading + textWidth + trailing)
+        }
+        return parent ? Math.min(preferred, Math.max(0, parent.width - 2 * edgeMargin)) : preferred
+    }
+
+    function clampPosition(position, extent, availableExtent) {
+        return Math.max(edgeMargin, Math.min(position, availableExtent - extent - edgeMargin))
+    }
+
+    function rootPosition(anchor, extent, availableExtent) {
+        const start = anchor + extent <= availableExtent - edgeMargin ? anchor : anchor - extent
+        // When neither side fits, maximize usable menu area inside the window.
+        return clampPosition(start < edgeMargin ? anchor : start, extent, availableExtent)
+    }
+
+    function positionSubmenu(child, item, owner) {
+        child.parent = control.parent
+        child.x = Qt.binding(() => {
+            const left = owner.x
+            const right = left + owner.width - 2
+            const opensRight = right + child.width <= control.parent.width - edgeMargin
+                               || right + left < control.parent.width
+            return clampPosition(opensRight ? right : left - child.width + 2,
+                                 child.width, control.parent.width)
+        })
+        const offsetY = item.mapToItem(control.parent, 0, 0).y - owner.y
+        child.y = Qt.binding(() => clampPosition(owner.y + offsetY,
+                                                 child.height, control.parent.height))
+    }
 
     // 搜索相关
     property bool searchEnabled: true
@@ -53,11 +116,13 @@ Popup {
     property int searchResultCount: isSearching ? displayModel.length : 0
 
     // 尺寸
-    width: 280
+    width: compact ? compactWidth(menuItems, 200, leftPadding + rightPadding) : 280
+    x: compact && parent ? rootPosition(openingPoint.x, width, parent.width) : 0
+    y: compact && parent ? rootPosition(openingPoint.y, height, parent.height) : 0
     implicitHeight: contentColumn.implicitHeight + topPadding + bottomPadding
     padding: 4
-    topPadding: 6
-    bottomPadding: 6
+    topPadding: compact ? 4 : 6
+    bottomPadding: compact ? 4 : 6
 
     // 弹出位置
     modal: false
@@ -66,13 +131,13 @@ Popup {
 
     // 背景
     background: Rectangle {
-        radius: control.SmoothUI.radius
+        radius: control.compact ? Theme.popupRadius : control.SmoothUI.radius
         color: control.SmoothUI.theme.res.popupBackgroundColor
         border.color: control.SmoothUI.theme.res.popupBorderColor
         border.width: 1
 
         Shadow {
-            radius: control.SmoothUI.radius
+            radius: parent.radius
         }
     }
 
@@ -307,10 +372,14 @@ Popup {
 
             if (currentSubmenu) {
                 // 计算位置 - 在右侧弹出
-                var globalPos = delegateItem.mapToGlobal(delegateItem.width - 3, 0)
-                var popupPos = control.parent.mapFromGlobal(globalPos.x, globalPos.y)
-                currentSubmenu.x = popupPos.x
-                currentSubmenu.y = popupPos.y
+                if (compact) {
+                    positionSubmenu(currentSubmenu, delegateItem, control)
+                } else {
+                    const globalPos = delegateItem.mapToGlobal(delegateItem.width - 3, 0)
+                    const popupPos = control.parent.mapFromGlobal(globalPos.x, globalPos.y)
+                    currentSubmenu.x = popupPos.x
+                    currentSubmenu.y = popupPos.y
+                }
                 currentSubmenu.open()
             }
         }
@@ -347,20 +416,20 @@ Popup {
         Item {
             id: searchContainer
             width: parent.width
-            height: control.showSearchBox ? 44 : 0
+            height: control.showSearchBox ? (control.compact ? 34 : 44) : 0
             visible: control.showSearchBox
             clip: true
 
             Column {
                 anchors.fill: parent
-                anchors.margins: 8
-                anchors.bottomMargin: 4
+                anchors.margins: control.compact ? 3 : 8
+                anchors.bottomMargin: control.compact ? 3 : 4
                 spacing: 4
 
                 Rectangle {
                     width: parent.width
-                    height: 32
-                    radius: Theme.controlRadius
+                    height: control.compact ? 28 : 32
+                    radius: control.compact ? 5 : Theme.controlRadius
                     color: searchInput.activeFocus ?
                            control.SmoothUI.theme.res.controlFillColorInputActive :
                            (searchBoxMouseArea.containsMouse ?
@@ -398,7 +467,7 @@ Popup {
                             id: searchInput
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignVCenter
-                            font: Typography.body
+                            font: control.commandFont
                             color: control.SmoothUI.theme.res.textFillColorPrimary
                             selectionColor: control.SmoothUI.theme.accentColor.defaultBrushFor(control.SmoothUI.dark)
                             selectedTextColor: Colors.basedOnLuminance(selectionColor)
@@ -410,7 +479,7 @@ Popup {
                                 text: control.searchPlaceholder
                                 font: parent.font
                                 color: control.SmoothUI.theme.res.textFillColorSecondary
-                                visible: !parent.text && !parent.activeFocus
+                                visible: !parent.text && (control.compact || !parent.activeFocus)
                                 verticalAlignment: Text.AlignVCenter
                             }
 
@@ -461,6 +530,7 @@ Popup {
         }
 
         Rectangle {
+            id: searchDivider
             width: parent.width - 16
             height: 1
             anchors.horizontalCenter: parent.horizontalCenter
@@ -470,6 +540,7 @@ Popup {
         }
 
         Item {
+            id: searchSummary
             width: parent.width
             height: (control.isSearching && control.searchResultCount > 0) ? searchResultText.implicitHeight + 8 : 0
             visible: height > 0
@@ -488,6 +559,7 @@ Popup {
         }
 
         Item {
+            id: emptyState
             width: parent.width
             height: control.isSearching && control.searchResultCount === 0 ? 80 : 0
             visible: height > 0
@@ -525,7 +597,11 @@ Popup {
         ListView {
             id: menuListView
             width: parent.width
-            height: Math.min(contentHeight, 400)
+            height: Math.min(contentHeight, control.compact
+                             ? Math.max(0, control.windowHeightLimit - control.topPadding
+                                        - control.bottomPadding - searchContainer.height
+                                        - searchDivider.height - searchSummary.height - emptyState.height)
+                             : 400)
             model: control.displayModel
             clip: true
             ScrollBar.vertical: ScrollBar {}
@@ -537,7 +613,8 @@ Popup {
                 id: delegateItem
                 width: menuListView.width
                 // 与 MenuItem.qml 对齐：background implicitHeight: 40
-                height: isSeparator ? 9 : 40
+                height: isSeparator ? (control.compact ? 7 : 9)
+                                   : (control.compact ? Math.max(Theme.compactControlHeight, commandLabel.implicitHeight + 8) : 40)
 
                 required property var modelData
                 required property int index
@@ -569,7 +646,7 @@ Popup {
                     id: itemBackground
                     visible: !isSeparator
                     anchors.fill: parent
-                    anchors.margins: 3
+                    anchors.margins: control.compact ? control.compactHighlightInset : 3
                     radius: Theme.controlRadius
                     color: delegateItem.isSelected ?
                            control.SmoothUI.theme.res.subtleFillColorSecondary :
@@ -582,43 +659,54 @@ Popup {
 
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 10
-                        anchors.rightMargin: 10
-                        spacing: 6
+                        anchors.leftMargin: control.compact ? control.compactRowInset : 10
+                        anchors.rightMargin: control.compact ? control.compactRowEndInset : 10
+                        spacing: control.compact ? control.compactSpacing : 6
 
                         // 使用 IconLabel 与 MenuItem.qml 完全一致
                         IconLabel {
+                            id: commandLabel
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             Layout.alignment: Qt.AlignVCenter
-                            spacing: 6
+                            spacing: control.compact ? control.compactSpacing : 6
+                            wrappedTextWidth: control.compact
+                                              ? Math.max(1, width - (itemIcon ? icon.width + spacing : 0))
+                                              : 0
                             display: Button.TextBesideIcon
                             alignment: Qt.AlignLeft | Qt.AlignVCenter
                             icon.source: itemIcon
-                            icon.width: 16
-                            icon.height: 16
+                            icon.width: control.compact ? control.compactIconSize : 16
+                            icon.height: control.compact ? control.compactIconSize : 16
                             icon.color: itemBackground.textColor
                             text: itemText
-                            font: Typography.body
+                            font: control.commandFont
                             color: itemBackground.textColor
                             iconFamily: FluentIcons.fontLoader.name
                         }
 
                         // 父菜单路径（搜索结果时显示）
                         Text {
+                            readonly property real availablePathWidth: parent.width - parent.spacing
+                                                                       - commandLabel.implicitWidth
                             visible: isSearchResult && parentPath !== ""
+                                     && (!control.compact || availablePathWidth >= Theme.space32)
                             text: parentPath
                             font: Typography.caption
                             color: control.SmoothUI.theme.res.textFillColorTertiary
                             elide: Text.ElideRight
                             Layout.alignment: Qt.AlignVCenter
+                            Layout.maximumWidth: control.compact
+                                                 ? Math.max(0, Math.min(68, availablePathWidth))
+                                                 : Number.POSITIVE_INFINITY
                         }
 
                         // 子菜单箭头 - 与 MenuItem.qml 完全一致
                         Icon {
                             visible: hasSubmenu && !control.isSearching
                             source: FluentIcons.graph_ChevronRight
-                            width: 16
-                            height: 16
+                            width: control.compact ? control.compactIconSize : 16
+                            height: width
                             color: itemBackground.textColor
                             family: FluentIcons.fontLoader.name
                             Layout.alignment: Qt.AlignVCenter

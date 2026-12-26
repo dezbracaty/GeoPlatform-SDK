@@ -43,6 +43,8 @@ Item {
     property real bottomPadding : 0
     //! \brief Width threshold for text elision; 0 disables elision.
     property real elideWidth: 0
+    // Width of the text next to the icon when it needs to wrap.
+    property real wrappedTextWidth: 0
     implicitWidth: Math.ceil(internal.fullContentWidth) + control.leftPadding + control.rightPadding
     implicitHeight: loader_content.height
     Action{
@@ -145,6 +147,9 @@ Item {
                 }
                 Label{
                     id: label_text
+                    width: control.wrappedTextWidth > 0 ? control.wrappedTextWidth : implicitWidth
+                    wrapMode: control.wrappedTextWidth > 0 ? Text.Wrap : Text.NoWrap
+                    textFormat: control.wrappedTextWidth > 0 ? Text.PlainText : Text.AutoText
                     text: control.elideWidth > 0 ? tm_text.elidedText : control.text
                     font: control.font
                     color: control.color

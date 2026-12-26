@@ -36,7 +36,8 @@ LifecycleWindow {
     readonly property bool showDirectoryRows: mode === "openFolder" || searchText.trim().length === 0
     readonly property bool folderMatches: folderAccepted && folderModel !== null
             && String(folderModel.folder) === String(currentFolder)
-    readonly property var visibleEntries: useFinderAliases || !folderMatches ? folderAliases : folderModel
+    readonly property var visibleEntries: !folderMatches ? emptyEntries
+                                         : useFinderAliases ? folderModel.aliases : folderModel
 
     readonly property bool canGoBack: navigationIndex > 0
     readonly property bool canGoForward: navigationIndex >= 0
@@ -474,6 +475,15 @@ LifecycleWindow {
 
         FolderListModel {
             id: directoryModel
+
+            // Keep the alias proxy with its directory model. Replacing the source
+            // of a live proxy can leave ListView with rows from its previous model.
+            readonly property FolderAliasModel aliases: FolderAliasModel {
+                sourceModel: control.useFinderAliases ? directoryModel : null
+                nameFilters: control.filteredGlobs()
+                showDirs: control.showDirectoryRows
+                showFiles: control.mode !== "openFolder"
+            }
             // Finder aliases are listed as files until their targets have been checked.
             nameFilters: control.useFinderAliases ? [] : control.filteredGlobs()
             showDirs: control.useFinderAliases || control.showDirectoryRows
@@ -496,11 +506,7 @@ LifecycleWindow {
     }
 
     FolderAliasModel {
-        id: folderAliases
-        sourceModel: control.useFinderAliases && control.folderMatches ? folderModel : null
-        nameFilters: control.filteredGlobs()
-        showDirs: control.showDirectoryRows
-        showFiles: control.mode !== "openFolder"
+        id: emptyEntries
     }
 
     Rectangle {

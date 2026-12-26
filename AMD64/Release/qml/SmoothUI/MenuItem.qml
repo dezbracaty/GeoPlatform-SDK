@@ -22,7 +22,8 @@ T.MenuItem {
     property var accentColor: SmoothUI.theme.accentColor
     property var localIconSource: ""
     property TMenuItem tmenu : null
-    text: !tmenu ? "" : tmenu.otherData === "menu-translation" ? qsTranslate("MenuData", tmenu.text) : tmenu.text
+    text: tmenu ? (tmenu.otherData === "menu-translation" ? qsTranslate("MenuData", tmenu.text) : tmenu.text)
+                : (subMenu ? subMenu.title : "")
     objectName: tmenu && tmenu.actionCode ? "menuAction_" + tmenu.actionCode : ""
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)

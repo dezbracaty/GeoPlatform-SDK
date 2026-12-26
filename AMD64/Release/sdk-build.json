@@ -2,7 +2,7 @@
   "APP_SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "3c48ec742be6e0238e08ddeabc991920774fc0d9"
+    "HEAD": "8abe685a98d48c3651b510b9992447e68969886b"
   },
   "CMAKE_BUILD_TYPE": "Release",
   "CMAKE_CXX_COMPILER_ID": "MSVC",
@@ -31,9 +31,9 @@
     "ENABLE_BREAKPAD": "ON",
     "FILAMENT_EXPECTED_SHA256": "36b3f90e3551e683fd1567cf36fc01eddd284a774f64ddfaeca624ccdc657e03",
     "FILAMENT_VERSION": "1.75.0",
-    "GPLATFORM_ENABLE_FILAMENT": "ON",
-    "GPLATFORM_ENABLE_LIBSLICER": "ON",
-    "GPLATFORM_OCCT_VERSION": "7.8.1",
+    "GEOPLATFORM_ENABLE_FILAMENT": "ON",
+    "GEOPLATFORM_ENABLE_LIBSLICER": "ON",
+    "GEOPLATFORM_OCCT_VERSION": "7.8.1",
     "LIBSLICER_BUILD_TYPE": "Release",
     "OCCT_ACTUAL_BUILD_TYPE": "Release",
     "OCCT_BUILD_TYPE": "Release",
@@ -52,21 +52,21 @@
     "VTK_EXPECTED_SHA256": "04ae86246b9557c6b61afbc534a6df099244fbc8f3937f82e6bc0570953af87d",
     "VTK_VERSION": "9.5.0"
   },
-  "GPLATFORM_SDK_ARCH": "AMD64",
+  "GEOPLATFORM_SDK_ARCH": "AMD64",
   "Qt6_VERSION": "6.11.2",
   "SDK_FORMAT": 3,
   "SOURCE_INPUTS": {
     "OrcaSlicer": {
-      "content_sha256": "6a3a159d8ea0b8d2d354f4abd34a75bafba9b558a7ea64713e8f9e83f9da8134",
+      "content_sha256": "ee71621c4ced15860c720b326d75b932c880cd3cbe153e2694ca47d596e157da",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "e1a183d271eca0b3f0170d039786740981dabe4b"
+      "revision": "2c5c01da1b130cdd08df35db1f82bc560110d9fc"
     },
     "SmoothUI": {
-      "content_sha256": "6c5a267bd7cf93b8dea7d09679cad66c83d2199851a42311bac3aed51a9d0120",
+      "content_sha256": "707bd8b228672bcbd004745562f380662436e6c74896775287f3808dc2102960",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
-      "revision": "6bcef0b8842362edcf2a5478b6998597d5198497"
+      "revision": "67a348ae61e3b4e053ac7a24272c442021f5fc54"
     },
     "SmoothUIDock": {
       "content_sha256": "b6c09923511cea760747ea2839aa0936c2ecbb0bbadf3f80d9ac711c8bc97687",
@@ -88,17 +88,17 @@
     "SmoothUIDock/KDDockWidgets": false
   },
   "SOURCE_REVISIONS": {
-    "OrcaSlicer": "e1a183d271eca0b3f0170d039786740981dabe4b",
-    "SmoothUI": "6bcef0b8842362edcf2a5478b6998597d5198497",
+    "OrcaSlicer": "2c5c01da1b130cdd08df35db1f82bc560110d9fc",
+    "SmoothUI": "67a348ae61e3b4e053ac7a24272c442021f5fc54",
     "SmoothUIDock": "f73bdd4f4f0d9013caddaf0abe64fd0a9aaceaa6",
     "SmoothUIDock/KDDockWidgets": "b2d189c677e15c391999f56ebb3683a08cc86f63"
   },
   "SOURCE_STATE": {
     "DIFF_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DIRTY": false,
-    "HEAD": "86b12198b7da94e7169a3939fc78d220d7ea875e",
+    "HEAD": "cc9b5fccd58642c50ebddc6963f1c0729511a09c",
     "MERGE_HEAD": ""
   },
   "UI_BINARY_PACKAGE_VERSION": 1,
-  "UI_PACKAGE_SHA256": "63ff4337e22ff983fc290ed1657acf72ad9dbe48342529b4fc463bdd1b5dc6cb"
+  "UI_PACKAGE_SHA256": "b95627eb03ee6332ea772d2c06f948b76f03aa46391690e4e79a1de413014e9a"
 }

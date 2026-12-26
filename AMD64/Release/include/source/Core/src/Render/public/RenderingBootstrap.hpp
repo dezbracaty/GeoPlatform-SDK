@@ -6,7 +6,7 @@
 class QObject;
 class QString;
 
-namespace GPlatform::Rendering {
+namespace GeoPlatform::Rendering {
 
 class IRenderViewLifecycleSink;
 
@@ -28,4 +28,4 @@ bool requestActiveViewFrame(QObject* lifetime,
                             std::function<void(const QString&)> completion,
                             QString& error);
 
-} // namespace GPlatform::Rendering
+} // namespace GeoPlatform::Rendering

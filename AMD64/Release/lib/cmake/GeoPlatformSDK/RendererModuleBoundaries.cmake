@@ -1,6 +1,6 @@
 include_guard(GLOBAL)
 
-function(_gplatform_resolve_renderer_target output_variable target_name)
+function(_geoplatform_resolve_renderer_target output_variable target_name)
     get_target_property(_aliased_target ${target_name} ALIASED_TARGET)
     if(_aliased_target)
         set(${output_variable} "${_aliased_target}" PARENT_SCOPE)
@@ -9,7 +9,7 @@ function(_gplatform_resolve_renderer_target output_variable target_name)
     endif()
 endfunction()
 
-function(_gplatform_assert_target_sources_hide_renderer_internals target_name forbid_vtk)
+function(_geoplatform_assert_target_sources_hide_renderer_internals target_name forbid_vtk)
     get_target_property(_source_dir ${target_name} SOURCE_DIR)
     get_target_property(_sources ${target_name} SOURCES)
     if(NOT _sources)
@@ -52,7 +52,7 @@ function(_gplatform_assert_target_sources_hide_renderer_internals target_name fo
     endforeach()
 endfunction()
 
-function(_gplatform_assert_backend_uses_document_read_view target_name)
+function(_geoplatform_assert_backend_uses_document_read_view target_name)
     get_target_property(_source_dir ${target_name} SOURCE_DIR)
     file(GLOB_RECURSE _sources CONFIGURE_DEPENDS LIST_DIRECTORIES FALSE
         "${_source_dir}/src/*.c"
@@ -78,7 +78,7 @@ function(_gplatform_assert_backend_uses_document_read_view target_name)
     endforeach()
 endfunction()
 
-function(_gplatform_assert_public_contract_has_no_vtk target_name)
+function(_geoplatform_assert_public_contract_has_no_vtk target_name)
     set(_pending_targets ${target_name})
     set(_visited_targets "")
     while(_pending_targets)
@@ -91,7 +91,7 @@ function(_gplatform_assert_public_contract_has_no_vtk target_name)
             continue()
         endif()
 
-        _gplatform_resolve_renderer_target(_resolved_candidate ${_candidate})
+        _geoplatform_resolve_renderer_target(_resolved_candidate ${_candidate})
         if(_resolved_candidate IN_LIST _visited_targets)
             continue()
         endif()
@@ -156,7 +156,7 @@ function(_gplatform_assert_public_contract_has_no_vtk target_name)
 
 endfunction()
 
-function(gplatform_assert_renderer_library_boundaries host_target backend_target)
+function(geoplatform_assert_renderer_library_boundaries host_target backend_target)
     if(NOT TARGET ${host_target} OR NOT TARGET ${backend_target})
         message(FATAL_ERROR "Renderer boundary check received an unknown target")
     endif()
@@ -169,8 +169,8 @@ function(gplatform_assert_renderer_library_boundaries host_target backend_target
         endif()
     endforeach()
 
-    _gplatform_resolve_renderer_target(_backend_implementation ${backend_target})
-    _gplatform_assert_backend_uses_document_read_view(${_backend_implementation})
+    _geoplatform_resolve_renderer_target(_backend_implementation ${backend_target})
+    _geoplatform_assert_backend_uses_document_read_view(${_backend_implementation})
 
     get_target_property(
         _backend_public_dirs ${_backend_implementation} INTERFACE_INCLUDE_DIRECTORIES)
@@ -204,9 +204,9 @@ function(gplatform_assert_renderer_library_boundaries host_target backend_target
         endif()
     endforeach()
 
-    if(TARGET GPlatformRendererBackendSDK)
+    if(TARGET GeoPlatformRendererBackendSDK)
         get_target_property(
-            _sdk_links GPlatformRendererBackendSDK INTERFACE_LINK_LIBRARIES)
+            _sdk_links GeoPlatformRendererBackendSDK INTERFACE_LINK_LIBRARIES)
         foreach(_library IN LISTS _sdk_links)
             if(_library MATCHES "(^|::)(vtk|VTK|filament|Filament)" OR
                _library STREQUAL "RendererBackendVtk" OR
@@ -217,22 +217,22 @@ function(gplatform_assert_renderer_library_boundaries host_target backend_target
         endforeach()
     endif()
 
-    _gplatform_assert_target_sources_hide_renderer_internals(BaseRender TRUE)
-    _gplatform_assert_target_sources_hide_renderer_internals(${host_target} TRUE)
-    _gplatform_assert_public_contract_has_no_vtk(BaseRender)
+    _geoplatform_assert_target_sources_hide_renderer_internals(BaseRender TRUE)
+    _geoplatform_assert_target_sources_hide_renderer_internals(${host_target} TRUE)
+    _geoplatform_assert_public_contract_has_no_vtk(BaseRender)
 endfunction()
 
-function(gplatform_assert_application_renderer_boundary application_target backend_target)
+function(geoplatform_assert_application_renderer_boundary application_target backend_target)
     if(NOT TARGET ${application_target} OR NOT TARGET ${backend_target})
         message(FATAL_ERROR "Application renderer boundary check received an unknown target")
     endif()
 
-    _gplatform_resolve_renderer_target(_backend_implementation ${backend_target})
+    _geoplatform_resolve_renderer_target(_backend_implementation ${backend_target})
     get_target_property(_application_links ${application_target} LINK_LIBRARIES)
     foreach(_library IN LISTS _application_links)
         if(_library STREQUAL "${backend_target}" OR
            _library STREQUAL "${_backend_implementation}" OR
-           _library STREQUAL "GPlatform::${_backend_implementation}")
+           _library STREQUAL "GeoPlatform::${_backend_implementation}")
             message(FATAL_ERROR
                 "${application_target} must consume the renderer through Render, not ${_library}")
         endif()
@@ -241,29 +241,29 @@ function(gplatform_assert_application_renderer_boundary application_target backe
     # Some non-renderer domain/interaction code still carries legacy VTK data
     # types. This phase forbids backend implementation access from the app;
     # removing all domain-level VTK types is a separate migration.
-    _gplatform_assert_target_sources_hide_renderer_internals(${application_target} FALSE)
+    _geoplatform_assert_target_sources_hide_renderer_internals(${application_target} FALSE)
 endfunction()
 
-function(gplatform_assert_registered_renderer_library_boundaries host_target)
+function(geoplatform_assert_registered_renderer_library_boundaries host_target)
     get_property(_backend_targets GLOBAL PROPERTY
-        GPLATFORM_RENDERER_BACKEND_TARGETS)
+        GEOPLATFORM_RENDERER_BACKEND_TARGETS)
     if(NOT _backend_targets)
         message(FATAL_ERROR "No registered renderer backends to validate")
     endif()
     foreach(_backend_target IN LISTS _backend_targets)
-        gplatform_assert_renderer_library_boundaries(
+        geoplatform_assert_renderer_library_boundaries(
             ${host_target} ${_backend_target})
     endforeach()
 endfunction()
 
-function(gplatform_assert_registered_renderer_application_boundary application_target)
+function(geoplatform_assert_registered_renderer_application_boundary application_target)
     get_property(_backend_targets GLOBAL PROPERTY
-        GPLATFORM_RENDERER_BACKEND_TARGETS)
+        GEOPLATFORM_RENDERER_BACKEND_TARGETS)
     if(NOT _backend_targets)
         message(FATAL_ERROR "No registered renderer backends to validate")
     endif()
     foreach(_backend_target IN LISTS _backend_targets)
-        gplatform_assert_application_renderer_boundary(
+        geoplatform_assert_application_renderer_boundary(
             ${application_target} ${_backend_target})
     endforeach()
 endfunction()

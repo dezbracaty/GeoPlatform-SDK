@@ -159,7 +159,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/FileBrowserDialog.qml": {
       "path": "qml/SmoothUI/Controls/FileBrowserDialog.qml",
-      "sha256": "b28f5aecb590242eac37d5af76fa5e822910ad94c8a3bfce5697d5986d9cf4c3"
+      "sha256": "a710a29d0d69cd98a679556a7ee6122488a7225f2cba4d9baf497447b94c6f67"
     },
     ":/qt/qml/SmoothUI/Controls/FilePicker.qml": {
       "path": "qml/SmoothUI/Controls/FilePicker.qml",
@@ -211,7 +211,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/IconLabel.qml": {
       "path": "qml/SmoothUI/Controls/IconLabel.qml",
-      "sha256": "12eeb4de64771b3c8d37ab132429b7a2e7f5094c07bca9694c28a3b98019a5af"
+      "sha256": "88c03161b8cca3960904ed2b976846f0864048c21a3f6e0488507c3d3677c924"
     },
     ":/qt/qml/SmoothUI/Controls/InfoBadge.qml": {
       "path": "qml/SmoothUI/Controls/InfoBadge.qml",
@@ -615,7 +615,7 @@
     },
     ":/qt/qml/SmoothUI/MenuItem.qml": {
       "path": "qml/SmoothUI/MenuItem.qml",
-      "sha256": "c5eb50ac42055b713cd8c59dbfe06592ab08f998ef0a64c66bfdcbafd62a89f8"
+      "sha256": "2cad02a56139e3f196eed2e312772d7a2e017882aefb56ff0b8d65d65e03eda5"
     },
     ":/qt/qml/SmoothUI/MenuSeparator.qml": {
       "path": "qml/SmoothUI/MenuSeparator.qml",
@@ -643,11 +643,11 @@
     },
     ":/qt/qml/SmoothUI/QuickActionMenu.qml": {
       "path": "qml/SmoothUI/QuickActionMenu.qml",
-      "sha256": "1b6313d5bb2bd2d78c9f52cd08b736d12712d38c10c39787ba00107539e34a2f"
+      "sha256": "5e5da5d7c737fe510c07c6b42f5280ad8329ecb8a3c5b2b3a2305d1124ea2039"
     },
     ":/qt/qml/SmoothUI/QuickActionSubmenu.qml": {
       "path": "qml/SmoothUI/QuickActionSubmenu.qml",
-      "sha256": "d08052fd4c35614f12a0a865b8426d23098a77ddc4685f1968f17582983bfcb7"
+      "sha256": "bfd977e8116998d345336620ecaed87f0129ae68c91b13b8ec86a3ab593cc6ca"
     },
     ":/qt/qml/SmoothUI/RadioButton.qml": {
       "path": "qml/SmoothUI/RadioButton.qml",

@@ -19,24 +19,27 @@ Popup {
     property var currentSubmenu: null
     property bool takeKeyboardFocus: false
 
-    width: 240
+    readonly property bool compact: parentMenu ? parentMenu.compact === true : false
+    readonly property font commandFont: compact ? parentMenu.commandFont : Typography.body
+
+    width: compact ? parentMenu.compactWidth(menuItems, 140, leftPadding + rightPadding) : 240
     implicitHeight: contentColumn.implicitHeight + topPadding + bottomPadding
     padding: 4
-    topPadding: 6
-    bottomPadding: 6
+    topPadding: compact ? 4 : 6
+    bottomPadding: compact ? 4 : 6
 
     modal: false
     focus: takeKeyboardFocus
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
     background: Rectangle {
-        radius: submenu.SmoothUI.radius
+        radius: submenu.compact ? Theme.popupRadius : submenu.SmoothUI.radius
         color: submenu.SmoothUI.theme.res.popupBackgroundColor
         border.color: submenu.SmoothUI.theme.res.popupBorderColor
         border.width: 1
 
         Shadow {
-            radius: submenu.SmoothUI.radius
+            radius: parent.radius
         }
     }
 
@@ -171,10 +174,14 @@ Popup {
             })
 
             if (currentSubmenu) {
-                var globalPos = delegateItem.mapToGlobal(delegateItem.width - 3, 0)
-                var popupPos = submenu.parent.mapFromGlobal(globalPos.x, globalPos.y)
-                currentSubmenu.x = popupPos.x
-                currentSubmenu.y = popupPos.y
+                if (compact) {
+                    parentMenu.positionSubmenu(currentSubmenu, delegateItem, submenu)
+                } else {
+                    const globalPos = delegateItem.mapToGlobal(delegateItem.width - 3, 0)
+                    const popupPos = submenu.parent.mapFromGlobal(globalPos.x, globalPos.y)
+                    currentSubmenu.x = popupPos.x
+                    currentSubmenu.y = popupPos.y
+                }
                 currentSubmenu.open()
             }
         } else if (component.status === Component.Error) {
@@ -208,7 +215,10 @@ Popup {
         ListView {
             id: submenuListView
             width: parent.width
-            height: Math.min(contentHeight, 400)
+            height: Math.min(contentHeight, submenu.compact
+                             ? Math.max(0, submenu.parentMenu.windowHeightLimit
+                                        - submenu.topPadding - submenu.bottomPadding)
+                             : 400)
             model: submenu.toArray(submenu.menuItems)
             clip: true
             ScrollBar.vertical: ScrollBar {}
@@ -220,7 +230,8 @@ Popup {
                 id: delegateItem
                 width: submenuListView.width
                 // 与 MenuItem.qml 对齐：background implicitHeight: 40
-                height: isSeparator ? 9 : 40
+                height: isSeparator ? (submenu.compact ? 7 : 9)
+                                   : (submenu.compact ? Math.max(Theme.compactControlHeight, commandLabel.implicitHeight + 8) : 40)
 
                 required property var modelData
                 required property int index
@@ -249,8 +260,8 @@ Popup {
                     id: itemBackground
                     visible: !isSeparator
                     anchors.fill: parent
-                    anchors.margins: 3
-                    radius: Theme.controlRadius
+                    anchors.margins: submenu.compact ? submenu.parentMenu.compactHighlightInset : 3
+                    radius: submenu.compact ? 5 : Theme.controlRadius
                     color: delegateItem.isSelected ?
                            submenu.SmoothUI.theme.res.subtleFillColorSecondary :
                            "transparent"
@@ -262,23 +273,28 @@ Popup {
 
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 10
-                        anchors.rightMargin: 10
-                        spacing: 6
+                        anchors.leftMargin: submenu.compact ? submenu.parentMenu.compactRowInset : 10
+                        anchors.rightMargin: submenu.compact ? submenu.parentMenu.compactRowEndInset : 10
+                        spacing: submenu.compact ? submenu.parentMenu.compactSpacing : 6
 
                         // 使用 IconLabel 与 MenuItem.qml 完全一致
                         IconLabel {
+                            id: commandLabel
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             Layout.alignment: Qt.AlignVCenter
-                            spacing: 6
+                            spacing: submenu.compact ? submenu.parentMenu.compactSpacing : 6
+                            wrappedTextWidth: submenu.compact
+                                              ? Math.max(1, width - (itemIcon ? icon.width + spacing : 0))
+                                              : 0
                             display: Button.TextBesideIcon
                             alignment: Qt.AlignLeft | Qt.AlignVCenter
                             icon.source: itemIcon
-                            icon.width: 16
-                            icon.height: 16
+                            icon.width: submenu.compact ? submenu.parentMenu.compactIconSize : 16
+                            icon.height: submenu.compact ? submenu.parentMenu.compactIconSize : 16
                             icon.color: itemBackground.textColor
                             text: itemText
-                            font: Typography.body
+                            font: submenu.commandFont
                             color: itemBackground.textColor
                             iconFamily: FluentIcons.fontLoader.name
                         }
@@ -287,8 +303,8 @@ Popup {
                         Icon {
                             visible: hasSubmenu
                             source: FluentIcons.graph_ChevronRight
-                            width: 16
-                            height: 16
+                            width: submenu.compact ? submenu.parentMenu.compactIconSize : 16
+                            height: width
                             color: itemBackground.textColor
                             family: FluentIcons.fontLoader.name
                             Layout.alignment: Qt.AlignVCenter

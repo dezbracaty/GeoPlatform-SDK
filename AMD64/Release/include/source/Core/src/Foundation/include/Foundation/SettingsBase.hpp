@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace GPlatform {
+namespace GeoPlatform {
 
 class SettingsBase {
 public:
@@ -25,4 +25,4 @@ private:
     QString m_relativePath;
 };
 
-} // namespace GPlatform
+} // namespace GeoPlatform

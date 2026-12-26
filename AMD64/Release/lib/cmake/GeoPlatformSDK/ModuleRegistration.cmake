@@ -2,7 +2,7 @@ include_guard(GLOBAL)
 
 # Repository-wide module registration protocol. A module publishes one public
 # entry point without knowing which executable will consume it.
-function(gplatform_register_module)
+function(geoplatform_register_module)
     cmake_parse_arguments(
         MODULE
         ""
@@ -13,36 +13,36 @@ function(gplatform_register_module)
 
     if(NOT MODULE_TARGET OR NOT TARGET ${MODULE_TARGET})
         message(FATAL_ERROR
-            "gplatform_register_module requires an existing TARGET")
+            "geoplatform_register_module requires an existing TARGET")
     endif()
     if(NOT MODULE_HEADER OR NOT MODULE_FUNCTION)
         message(FATAL_ERROR
-            "gplatform_register_module requires HEADER and FUNCTION")
+            "geoplatform_register_module requires HEADER and FUNCTION")
     endif()
 
     get_property(_registered_targets GLOBAL PROPERTY
-        GPLATFORM_REGISTERED_MODULE_TARGETS)
+        GEOPLATFORM_REGISTERED_MODULE_TARGETS)
     if(MODULE_TARGET IN_LIST _registered_targets)
         message(FATAL_ERROR
             "Module target is already registered: ${MODULE_TARGET}")
     endif()
 
     get_property(_registered_functions GLOBAL PROPERTY
-        GPLATFORM_REGISTERED_MODULE_FUNCTIONS)
+        GEOPLATFORM_REGISTERED_MODULE_FUNCTIONS)
     if(MODULE_FUNCTION IN_LIST _registered_functions)
         message(FATAL_ERROR
             "Module function is already registered: ${MODULE_FUNCTION}")
     endif()
 
     set_property(GLOBAL APPEND PROPERTY
-        GPLATFORM_REGISTERED_MODULE_TARGETS "${MODULE_TARGET}")
+        GEOPLATFORM_REGISTERED_MODULE_TARGETS "${MODULE_TARGET}")
     set_property(GLOBAL APPEND PROPERTY
-        GPLATFORM_REGISTERED_MODULE_HEADERS "${MODULE_HEADER}")
+        GEOPLATFORM_REGISTERED_MODULE_HEADERS "${MODULE_HEADER}")
     set_property(GLOBAL APPEND PROPERTY
-        GPLATFORM_REGISTERED_MODULE_FUNCTIONS "${MODULE_FUNCTION}")
+        GEOPLATFORM_REGISTERED_MODULE_FUNCTIONS "${MODULE_FUNCTION}")
 endfunction()
 
-function(gplatform_link_self_registering_modules consumer_target)
+function(geoplatform_link_self_registering_modules consumer_target)
     if(NOT TARGET ${consumer_target})
         message(FATAL_ERROR
             "Registration consumer target does not exist: ${consumer_target}")
@@ -76,15 +76,15 @@ function(gplatform_link_self_registering_modules consumer_target)
     endforeach()
 endfunction()
 
-function(gplatform_link_registered_modules consumer_target)
+function(geoplatform_link_registered_modules consumer_target)
     set(_module_targets ${ARGN})
     if(NOT _module_targets)
         get_property(_module_targets GLOBAL PROPERTY
-            GPLATFORM_REGISTERED_MODULE_TARGETS)
+            GEOPLATFORM_REGISTERED_MODULE_TARGETS)
     endif()
 
     # CMake maps WHOLE_ARCHIVE to the native Apple, GNU/Clang and MSVC linker
     # option, preserving translation units that contain static registrars.
-    gplatform_link_self_registering_modules(
+    geoplatform_link_self_registering_modules(
         ${consumer_target} ${_module_targets})
 endfunction()

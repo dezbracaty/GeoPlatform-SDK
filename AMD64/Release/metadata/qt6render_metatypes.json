@@ -12,7 +12,7 @@
                         "arguments": [
                             {
                                 "name": "frameId",
-                                "type": "GPlatform::Rendering::FrameId"
+                                "type": "GeoPlatform::Rendering::FrameId"
                             }
                         ],
                         "index": 0,
@@ -25,7 +25,7 @@
                         "arguments": [
                             {
                                 "name": "frameId",
-                                "type": "GPlatform::Rendering::FrameId"
+                                "type": "GeoPlatform::Rendering::FrameId"
                             },
                             {
                                 "name": "presentedAtNs",
@@ -69,7 +69,7 @@
                         "arguments": [
                             {
                                 "name": "renderSession",
-                                "type": "std::shared_ptr<GPlatform::Rendering::IRendererSession>"
+                                "type": "std::shared_ptr<GeoPlatform::Rendering::IRendererSession>"
                             }
                         ],
                         "index": 5,
@@ -833,7 +833,7 @@
                     }
                 ],
                 "className": "OrcaViewNavigator",
-                "lineNumber": 10,
+                "lineNumber": 13,
                 "object": true,
                 "properties": [
                     {
@@ -841,7 +841,7 @@
                         "designable": true,
                         "final": false,
                         "index": 0,
-                        "lineNumber": 13,
+                        "lineNumber": 16,
                         "name": "viewDirection",
                         "notify": "viewDirectionChanged",
                         "override": false,
@@ -859,7 +859,7 @@
                         "designable": true,
                         "final": false,
                         "index": 1,
-                        "lineNumber": 14,
+                        "lineNumber": 17,
                         "name": "viewUp",
                         "notify": "viewUpChanged",
                         "override": false,
@@ -871,6 +871,23 @@
                         "user": false,
                         "virtual": false,
                         "write": "setViewUp"
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "index": 2,
+                        "lineNumber": 18,
+                        "name": "hoverText",
+                        "notify": "hoverTextChanged",
+                        "override": false,
+                        "read": "hoverText",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false
                     }
                 ],
                 "qualifiedClassName": "OrcaViewNavigator",
@@ -878,15 +895,22 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 25,
+                        "lineNumber": 31,
                         "name": "viewDirectionChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 26,
+                        "lineNumber": 32,
                         "name": "viewUpChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 2,
+                        "lineNumber": 33,
+                        "name": "hoverTextChanged",
                         "returnType": "void"
                     },
                     {
@@ -897,8 +921,8 @@
                                 "type": "QVector3D"
                             }
                         ],
-                        "index": 2,
-                        "lineNumber": 27,
+                        "index": 3,
+                        "lineNumber": 34,
                         "name": "directionActivated",
                         "returnType": "void"
                     }
