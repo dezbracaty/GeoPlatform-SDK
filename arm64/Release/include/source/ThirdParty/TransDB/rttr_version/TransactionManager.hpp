@@ -7,6 +7,7 @@
 #include <any>
 #include <string>
 #include <functional>
+#include <exception>
 #include <variant>
 #include <chrono>
 #include <unordered_map>
@@ -17,6 +18,11 @@
 namespace trans {
     class TransDB;
 }
+namespace GeoPlatform::Document {
+    class BaseDocument;
+}
+
+enum class TransactionCommitResult { NotRecorded, NoActiveTransaction, EmptyTransaction, Recorded };
 
 /**
  * @brief 新的事务管理器 - 支持对象生命周期管理
@@ -343,6 +349,43 @@ public:
     std::function<void()> onRedoStackChanged;
 
 private:
+    friend class GeoPlatform::Document::BaseDocument;
+    friend class TransactionGuard;
+
+    enum class DocumentChanges { Publish, Discard, BeginRollback, PauseRollback, ResumeRollback,
+                                 AbortRollback, PublishRollback };
+    enum class RollbackPhase { Inactive, Applying, WaitingForRemoval, FailedRemoval };
+    struct RollbackStep {
+        std::size_t pendingRemovals = 0;
+        bool applied = false;
+    };
+
+    struct Rollback {
+        RollbackPhase phase = RollbackPhase::Inactive;
+        uint64_t id = 0;
+        std::size_t reverseIndex = 0;
+        std::size_t pendingRemovals = 0;
+        const PropertyChange* propertyWrite = nullptr;
+        RollbackStep* step = nullptr;
+        std::exception_ptr observerFailure;
+        std::unique_ptr<Transaction> retired;
+    };
+
+    struct RollbackEffect {
+        std::size_t afterChangeCount;
+        std::function<void()> restore;
+        RollbackStep step{};
+    };
+
+    void finishDocumentChanges(DocumentChanges action, uint64_t id = 0, std::exception_ptr* failure = nullptr);
+    void commitLocked(TransactionCommitResult* result, bool* guardEnded);
+    void rollbackLocked(bool* guardEnded);
+    void rejectDuringRollback() const;
+    void pauseRollback();
+    void resumeRollback();
+    void publishRollback();
+    void failRollback(std::size_t reverseIndex, const char* changeType, bool duringDeferredRemoval = false) noexcept;
+
     /**
      * @brief 私有构造函数（单例）
      */
@@ -387,9 +430,9 @@ private:
 
     // 事件通知辅助函数（兼容旧回调字段 + 新监听器机制）
     void notifyTransactionBegun(const std::string& description);
-    void notifyTransactionCommitted(const Transaction& transaction);
-    void notifyUndoStackChanged();
-    void notifyRedoStackChanged();
+    void notifyTransactionCommitted(const Transaction& transaction, std::exception_ptr* failure = nullptr);
+    void notifyUndoStackChanged(std::exception_ptr* failure = nullptr);
+    void notifyRedoStackChanged(std::exception_ptr* failure = nullptr);
 
 private:
     mutable std::recursive_mutex m_mutex;              // 递归互斥锁
@@ -400,6 +443,12 @@ private:
     ObjectLifecycleCallback m_objectLifecycleCallback; // 对象生命周期回调
     OwnershipReplayHandler m_ownershipReplayHandler; // undo/redo 回放 ownership 边变化
     DependencyRelationReplayHandler m_dependencyRelationReplayHandler; // undo/redo 回放 dependency relation 边变化
+    std::function<void(DocumentChanges, uint64_t, std::exception_ptr*)> m_documentChanges;
+    Rollback m_rollback;
+    // Indexed by the forward record position, which remains stable if the
+    // caller appends repair edits after a failed rollback.
+    std::vector<RollbackStep> m_rollbackSteps;
+    std::vector<RollbackEffect> m_rollbackEffects;
     TransactionMetadata m_currentContextMetadata;      // 当前调用上下文标签
     uint64_t m_nextTransactionId{1};                   // 单调递增事务ID
 
@@ -486,6 +535,10 @@ public:
      * @brief 手动提交事务
      */
     void commit();
+
+    // Set the outcome before publishing synchronous observers, including when an
+    // observer's exception prevents this call from returning normally.
+    void commitWithResult(TransactionCommitResult& result);
 
     /**
      * @brief 手动回滚事务

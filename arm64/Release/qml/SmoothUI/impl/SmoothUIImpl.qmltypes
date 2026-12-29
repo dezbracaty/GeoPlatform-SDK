@@ -7,6 +7,20 @@ import QtQuick.tooling 1.2
 
 Module {
     Component {
+        file: "SmoothUI.h"
+        name: "AnimationEventBinding"
+        accessSemantics: "reference"
+        prototype: "QObject"
+        exports: ["SmoothUI.impl/AnimationEventBinding 1.0"]
+        exportMetaObjectRevisions: [256]
+        Method { name: "finish" }
+        Method {
+            name: "report"
+            Parameter { name: "animation"; type: "QObject"; isPointer: true }
+            Parameter { name: "running"; type: "bool" }
+        }
+    }
+    Component {
         file: "BaseDBObject.hpp"
         name: "BaseDBObject"
         accessSemantics: "reference"
@@ -227,9 +241,10 @@ Module {
         Property { name: "topmost"; type: "bool"; notify: "topmostChanged"; index: 2 }
         Property { name: "disabled"; type: "bool"; notify: "disabledChanged"; index: 3 }
         Property { name: "fixSize"; type: "bool"; notify: "fixSizeChanged"; index: 4 }
-        Property { name: "dark"; type: "bool"; notify: "darkChanged"; index: 5 }
-        Property { name: "windowEffect"; type: "int"; notify: "windowEffectChanged"; index: 6 }
-        Property { name: "useQtFrameless"; type: "bool"; notify: "useQtFramelessChanged"; index: 7 }
+        Property { name: "addAppBarHeight"; type: "bool"; index: 5 }
+        Property { name: "dark"; type: "bool"; notify: "darkChanged"; index: 6 }
+        Property { name: "windowEffect"; type: "int"; notify: "windowEffectChanged"; index: 7 }
+        Property { name: "useQtFrameless"; type: "bool"; notify: "useQtFramelessChanged"; index: 8 }
         Signal { name: "appbarChanged" }
         Signal { name: "buttonMaximizedChanged" }
         Signal { name: "topmostChanged" }
@@ -713,6 +728,15 @@ Module {
         Method {
             name: "reportComponentEvent"
             Parameter { name: "event"; type: "QString" }
+        }
+        Method {
+            name: "reportComponentOpened"
+            Parameter { name: "event"; type: "QString" }
+        }
+        Method { name: "reportComponentClosed" }
+        Method {
+            name: "reportDialogOpened"
+            Parameter { name: "owner"; type: "QWindow"; isPointer: true }
         }
     }
     Component {

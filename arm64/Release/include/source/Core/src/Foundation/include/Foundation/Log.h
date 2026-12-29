@@ -161,7 +161,7 @@ private:
     } while (0)
 
 // 渲染相关的日志宏（用于VTK渲染）
-#ifdef GP_LOG_RENDER
+#ifdef GEOPLATFORM_LOG_RENDER
 #define LOG_RENDER(...) LOG_DEBUG(__VA_ARGS__)
 #else
 #define LOG_RENDER(...) \
@@ -170,7 +170,7 @@ private:
 #endif
 
 // 性能相关的日志宏
-#ifdef GP_LOG_PERF
+#ifdef GEOPLATFORM_LOG_PERF
 #define LOG_PERF(...) LOG_DEBUG(__VA_ARGS__)
 #else
 #define LOG_PERF(...) \

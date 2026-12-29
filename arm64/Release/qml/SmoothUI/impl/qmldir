@@ -6,6 +6,8 @@ designersupported
 typeinfo SmoothUIImpl.qmltypes
 prefer :/qt/qml/SmoothUI/impl/
 Objects 1.0 Objects.qml
+WindowLifecycle 1.0 WindowLifecycle.qml
+ItemLifecycle 1.0 ItemLifecycle.qml
 SyntaxHighlighter 1.0 SyntaxHighlighter.qml
 depends QtQuick
 

@@ -1,17 +1,22 @@
 #pragma once
 
-#include <memory>
+#include <QtGlobal>
 
-namespace GPlatform::Rendering {
+#include <functional>
 
-class IRenderViewLifecycleSink;
+class QObject;
+class QString;
+
+namespace GeoPlatform::Rendering {
+
+void configureRenderDbRefreshReporter(std::function<void()> reporter);
+void reportRenderDbRefreshed();
 
 void configureGraphicsBeforeApplication();
 void configureGraphicsAfterApplication();
-void configureRenderViewLifecycleSink(
-    std::shared_ptr<IRenderViewLifecycleSink> sink);
+// Request a fresh synchronized output from a bound viewport on the GUI thread.
+bool requestViewFrame(qulonglong viewId, QObject* lifetime,
+                      std::function<void(const QString&)> completion,
+                      QString& error);
 
-// Render-host internal access to the application-composed lifecycle port.
-std::shared_ptr<IRenderViewLifecycleSink> renderViewLifecycleSink();
-
-} // namespace GPlatform::Rendering
+} // namespace GeoPlatform::Rendering

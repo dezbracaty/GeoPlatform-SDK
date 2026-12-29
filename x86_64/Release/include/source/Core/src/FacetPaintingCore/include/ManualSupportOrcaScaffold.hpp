@@ -12,6 +12,7 @@
 #include <memory>
 #include <set>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 /**
@@ -358,6 +359,8 @@ public:
     bool on_mouse_left_down(const MouseInput& input);
     bool on_mouse_dragging(const MouseInput& input);
     bool on_mouse_left_up(const MouseInput& input);
+    // Independent of whether a mouse event was consumed.
+    bool take_stroke_label_change() noexcept { return std::exchange(m_strokeLabelsChanged, false); }
     void reset_session();
     std::vector<LeafTriangle> collect_leaf_triangles() const;
     /** Complete split surface, including leaves with NoLabel. */
@@ -513,7 +516,7 @@ private:
     std::vector<GapFillCandidate> collect_gap_fill_candidates(float maxArea) const;
     std::vector<int> original_facets_in_height_range(float bottom, float top) const;
 
-    void request_update_render_data(bool fullRefresh);
+    bool subtree_has_other_label(int facetIdx, FacetLabelId label) const;
     void update_model_object();
     void serialize_triangle_selector();
     void deserialize_triangle_selector();
@@ -543,7 +546,7 @@ private:
     float m_cursorRadiusMm{8.0f};
     bool m_triangleSplittingEnabled{true};
     FacetLabelId m_activePaintState{label(PaintState::Enforcer)};
-    bool m_renderDataDirty{false};
+    bool m_strokeLabelsChanged{false};
     float m_oldCursorRadiusSqr{0.0f};
     float m_edgeLimit{0.05f};
     float m_edgeLimitSqr{0.0025f};

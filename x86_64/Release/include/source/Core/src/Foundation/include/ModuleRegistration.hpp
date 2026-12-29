@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-namespace GPlatform {
+namespace GeoPlatform {
 
 using ModuleRegistration = void (*)();
 
@@ -74,18 +74,18 @@ public:
     }
 };
 
-} // namespace GPlatform
+} // namespace GeoPlatform
 
-#define GPLATFORM_DETAIL_JOIN_IMPL(Left, Right) Left##Right
-#define GPLATFORM_DETAIL_JOIN(Left, Right) GPLATFORM_DETAIL_JOIN_IMPL(Left, Right)
-#define GPLATFORM_DETAIL_STRINGIFY_IMPL(Value) #Value
-#define GPLATFORM_DETAIL_STRINGIFY(Value) GPLATFORM_DETAIL_STRINGIFY_IMPL(Value)
+#define GEOPLATFORM_DETAIL_JOIN_IMPL(Left, Right) Left##Right
+#define GEOPLATFORM_DETAIL_JOIN(Left, Right) GEOPLATFORM_DETAIL_JOIN_IMPL(Left, Right)
+#define GEOPLATFORM_DETAIL_STRINGIFY_IMPL(Value) #Value
+#define GEOPLATFORM_DETAIL_STRINGIFY(Value) GEOPLATFORM_DETAIL_STRINGIFY_IMPL(Value)
 
-#define GPLATFORM_ADD_MODULE_REGISTRATION(ModuleAccessor, ...)                    \
+#define GEOPLATFORM_ADD_MODULE_REGISTRATION(ModuleAccessor, ...)                    \
     namespace {                                                                    \
-    const GPlatform::ModuleRegistrationEntry GPLATFORM_DETAIL_JOIN(               \
-        gplatformModuleRegistration_, __LINE__){                                  \
+    const GeoPlatform::ModuleRegistrationEntry GEOPLATFORM_DETAIL_JOIN(               \
+        geoplatformModuleRegistration_, __LINE__){                                  \
         ModuleAccessor(),                                                         \
-        __FILE__ ":" GPLATFORM_DETAIL_STRINGIFY(__LINE__),                        \
+        __FILE__ ":" GEOPLATFORM_DETAIL_STRINGIFY(__LINE__),                        \
         +[]() { __VA_ARGS__; }};                                                   \
     }

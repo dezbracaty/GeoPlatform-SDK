@@ -5,17 +5,30 @@ classname SmoothUI_ControlsPlugin
 designersupported
 typeinfo SmoothUIControls.qmltypes
 prefer :/qt/qml/SmoothUI/Controls/
+ColorAnimation 1.0 ColorAnimation.qml
+NumberAnimation 1.0 NumberAnimation.qml
+ParallelAnimation 1.0 ParallelAnimation.qml
+PropertyAnimation 1.0 PropertyAnimation.qml
+RotationAnimator 1.0 RotationAnimator.qml
+SequentialAnimation 1.0 SequentialAnimation.qml
+Transition 1.0 Transition.qml
 StandardButton 1.0 StandardButton.qml
+ConfirmationDialog 1.0 ConfirmationDialog.qml
+SelectionDialog 1.0 SelectionDialog.qml
 NavigationView 1.0 NavigationView.qml
 PaneItem 1.0 PaneItem.qml
 AppBar 1.0 AppBar.qml
 Breadcrumb 1.0 Breadcrumb.qml
 PaneItemExpander 1.0 PaneItemExpander.qml
 AccentColor 1.0 AccentColor.qml
+AccentDecoration 1.0 AccentDecoration.qml
+internal AccentSurface AccentSurface.qml
 IconButton 1.0 IconButton.qml
 Icon 1.0 Icon.qml
 AutoLoader 1.0 AutoLoader.qml
 ColorResource 1.0 ColorResource.qml
+LifecycleWindow 1.0 LifecycleWindow.qml
+LifecycleColorDialog 1.0 LifecycleColorDialog.qml
 FramelessWindow 1.0 FramelessWindow.qml
 ListTile 1.0 ListTile.qml
 AutoSuggestBox 1.0 AutoSuggestBox.qml
