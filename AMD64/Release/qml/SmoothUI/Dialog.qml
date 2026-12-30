@@ -16,6 +16,7 @@ import SmoothUI.impl
 
 T.Dialog {
     id: control
+    Component.onCompleted: Theme.observePopup(control)
 
     Connections {
         target: control
@@ -70,7 +71,9 @@ T.Dialog {
         rightPadding: control.rightPadding
         topPadding: Theme.dialogPadding
         bottomPadding: Theme.dialogPadding
-        background: Rectangle {
+        background: AccentDecoration {
+            role: AccentDecoration.Heading
+            indicatorWidth: 80
             x: 1; y: 1
             width: parent.width - 2
             height: parent.height - 1
@@ -81,6 +84,7 @@ T.Dialog {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 height: Theme.borderWidth
+                visible: !parent.emphasized
                 color: control.SmoothUI.theme.res.dividerStrokeColorDefault
             }
         }

@@ -1,16 +1,12 @@
 /*!
 \qmltype AutoLoader
 \inqmlmodule SmoothUI.Controls
-\brief A Loader with automatic cleanup on destruction.
+\brief A theme-neutral Loader.
 
-Extends \l Loader while preserving its theme-neutral lifecycle.
-Automatically clears the source component on destruction
-to prevent memory leaks.
+Uses \l Loader's native cleanup so loaded items are released with their
+QML context.
 */
 import QtQuick
-import QtQuick.Controls
 
 Loader {
-    id: control
-    Component.onDestruction: sourceComponent = undefined
 }

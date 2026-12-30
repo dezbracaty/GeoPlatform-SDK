@@ -2,6 +2,7 @@
 
 #include <string>
 #include <cstdint>
+#include <functional>
 
 namespace trans {
 
@@ -40,24 +41,38 @@ namespace trans {
      */
     class TypeID {
     public:
-        TypeID() : m_value(0) {
-        }
-        explicit TypeID(uint32_t value) : m_value(value) {
+        constexpr TypeID() noexcept = default;
+        explicit constexpr TypeID(std::uint32_t value) noexcept : m_value(value) {
         }
 
-        uint32_t getValue() const {
+        constexpr std::uint32_t getValue() const noexcept {
             return m_value;
         }
-        bool isValid() const {
+        constexpr bool isValid() const noexcept {
             return m_value != 0;
         }
 
-        bool operator==(const TypeID& other) const {
+        constexpr bool operator==(const TypeID& other) const noexcept {
             return m_value == other.m_value;
+        }
+        constexpr bool operator!=(const TypeID& other) const noexcept {
+            return !(*this == other);
+        }
+        constexpr bool operator<(const TypeID& other) const noexcept {
+            return m_value < other.m_value;
         }
 
     private:
-        uint32_t m_value;
+        std::uint32_t m_value{0};
     };
 
 } // namespace trans
+
+namespace std {
+    template <>
+    struct hash<trans::TypeID> {
+        std::size_t operator()(const trans::TypeID& type) const noexcept {
+            return std::hash<std::uint32_t>{}(type.getValue());
+        }
+    };
+}

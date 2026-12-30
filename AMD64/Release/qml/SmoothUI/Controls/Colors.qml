@@ -14,6 +14,8 @@ import QtQuick
 import SmoothUI.impl
 
 QtObject {
+    id: palette
+
     readonly property color transparent : "#00000000"
     readonly property color black : "#FF000000"
     readonly property color white : "#FFFFFFFF"
@@ -63,6 +65,8 @@ QtObject {
     }
     readonly property AccentColor yellow : AccentColor{
         normal: "#ffffeb3b"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         Component.onCompleted: {
             darkest("#fff9a825")
             darker("#fffbc02d")
@@ -74,6 +78,8 @@ QtObject {
     }
     readonly property AccentColor orange : AccentColor{
         normal: "#fff7630c"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         Component.onCompleted: {
             darkest("#ff993d07")
             darker("#ffac4508")
@@ -85,6 +91,8 @@ QtObject {
     }
     readonly property AccentColor red : AccentColor{
         normal: "#ffe81123"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         Component.onCompleted: {
             darkest("#ff8f0a15")
             darker("#ffa20b18")
@@ -96,6 +104,8 @@ QtObject {
     }
     readonly property AccentColor magenta : AccentColor{
         normal: "#ffb4009e"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         Component.onCompleted: {
             darkest("#ff6f0061")
             darker("#ff7e006e")
@@ -107,6 +117,8 @@ QtObject {
     }
     readonly property AccentColor purple : AccentColor{
         normal: "#FF744da9"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         Component.onCompleted: {
             darkest("#ff472f68")
             darker("#ff513576")
@@ -118,6 +130,8 @@ QtObject {
     }
     readonly property AccentColor blue : AccentColor{
         normal: "#ff0078d4"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         hoverLight: "#006CBD"
         pressedLight: "#005AA8"
         hoverDark: "#8DCAF6"
@@ -133,6 +147,22 @@ QtObject {
     }
     readonly property AccentColor teal : AccentColor{
         normal: "#ff00b294"
+        gradientLight: ({
+            normal: ["#79f4a5", "#5cecc5", "#49cae8"],
+            hovered: ["#99f8b6", "#6ff2d1", "#62dcf0"],
+            pressed: ["#73df9f", "#47d7b6", "#48c4db"],
+            focus: "#076f73",
+            selectionText: "#055d59",
+            selectionSurface: ["#dcf9ec", "#e7f8fc"]
+        })
+        gradientDark: ({
+            normal: ["#75f0a8", "#56e6c7", "#4dcbe8"],
+            hovered: ["#89f6b5", "#6bedcf", "#5cdbef"],
+            pressed: ["#64de9d", "#4bd1b7", "#46c0dc"],
+            focus: "#93f3de",
+            selectionText: "#9af4dd",
+            selectionSurface: ["#264946", "#1a303c"]
+        })
         Component.onCompleted: {
             darkest("#ff006e5b")
             darker("#ff007c67")
@@ -144,6 +174,8 @@ QtObject {
     }
     readonly property AccentColor green : AccentColor{
         normal: "#ff107c10"
+        gradientLight: palette.presetGradient(normal, false)
+        gradientDark: palette.presetGradient(normal, true)
         Component.onCompleted: {
             darkest("#ff094c09")
             darker("#ff0c5d0c")
@@ -164,6 +196,45 @@ QtObject {
         teal,
         green,
     ]
+
+    function presetGradient(baseColor, dark) {
+        const hue = Qt.alpha(baseColor, 1).hslHue
+        const leadingHue = (hue + 0.967) % 1
+        const trailingHue = (hue + 0.018) % 1
+
+        // Use relative luminance so a yellow stop and a violet stop have comparable contrast.
+        function stops(stateOffset, saturation) {
+            const offset = stateOffset + (dark ? -0.018 : 0)
+            return [colorAtLuminance(leadingHue, saturation, 0.70 + offset),
+                    colorAtLuminance(hue, saturation, 0.61 + offset),
+                    colorAtLuminance(trailingHue, saturation, 0.49 + offset)]
+        }
+
+        const surfaceSaturation = dark ? 0.33 : 0.68
+        return {
+            normal: stops(0, 0.78),
+            hovered: stops(0.066, 0.82),
+            pressed: stops(-0.085, 0.72),
+            focus: colorAtLuminance(hue, 0.65, dark ? 0.66 : 0.10),
+            selectionSurface: [colorAtLuminance(leadingHue, surfaceSaturation, dark ? 0.056 : 0.875),
+                               colorAtLuminance(trailingHue, surfaceSaturation, dark ? 0.027 : 0.930)]
+        }
+    }
+
+    function colorAtLuminance(hue, saturation, luminance) {
+        // For fixed hue and saturation, luminance increases with HSL lightness.
+        let low = 0
+        let high = 1
+        for (let step = 0; step < 12; ++step) {
+            const middle = (low + high) / 2
+            if (calculateLuminance(Qt.hsla(hue, saturation, middle, 1)) < luminance)
+                low = middle
+            else
+                high = middle
+        }
+        return Qt.hsla(hue, saturation, (low + high) / 2, 1)
+    }
+
     //! \brief Calculates the relative luminance of a color according to WCAG.
     function calculateLuminance(color) {
         var r = color.r / 1.0

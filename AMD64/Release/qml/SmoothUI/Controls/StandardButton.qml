@@ -22,6 +22,19 @@ T.Button {
     property var accentColor: SmoothUI.theme.accentColor
     //! \brief Whether to force the highlighted appearance
     property bool forceHighlighted: highlighted
+    //! Selection in a group of views or options, independent of primary action emphasis.
+    property bool optionSelected: false
+    readonly property bool solidHighlight: forceHighlighted || optionSelected
+    readonly property bool gradientSelection: background === standardBackground
+        && Theme.gradientEnabledFor(control) && optionSelected && enabled
+        && accentColor instanceof AccentColor
+    // Only the standard background can guarantee that the accent text matches its fill.
+    readonly property bool accentAppearance: background === standardBackground
+        && Theme.gradientEnabledFor(control)
+        && accentColor instanceof AccentColor
+        && forceHighlighted && !optionSelected && !checkable && !checked && !autoExclusive && !flat
+    readonly property bool behindModal: accentAppearance && Theme.isBehindModal(control)
+    readonly property bool gradientPrimary: accentAppearance && enabled && !behindModal
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
@@ -35,7 +48,12 @@ T.Button {
     focusPolicy: Qt.TabFocus
     font: Typography.body
     SmoothUI.textColor: {
-        if(control.forceHighlighted){
+        if (control.gradientSelection)
+            return control.accentColor.gradientSelectionTextFor(control.SmoothUI.dark)
+        if (control.accentAppearance && !control.behindModal)
+            return control.enabled ? control.accentColor.gradientTextColor
+                                   : control.SmoothUI.theme.res.textFillColorDisabled
+        if(control.solidHighlight && !control.behindModal){
             if(!control.enabled){
                 return control.SmoothUI.theme.res.textOnAccentFillColorDisabled
             }
@@ -80,17 +98,43 @@ T.Button {
         }
     }
     background: FocusItem{
+        id: standardBackground
         implicitHeight: Theme.controlHeight
         implicitWidth: Theme.controlHeight
         radius: control.SmoothUI.radius
-        target: control
+        target: control.gradientPrimary || control.gradientSelection || control.behindModal ? null : control
         ControlBackground {
             id: control_background
             anchors.fill: parent
             radius: control.SmoothUI.radius
             target: control
-            highlighted: control.forceHighlighted
-            visible: !control.flat || control.down || control.checked || control.forceHighlighted
+            highlighted: !control.accentAppearance && control.solidHighlight
+            visible: !control.gradientPrimary && !control.gradientSelection
+                && (!control.flat || control.down || control.checked || control.solidHighlight)
+        }
+        Loader {
+            anchors.fill: parent
+            active: control.gradientSelection
+            sourceComponent: AccentDecoration {
+                accentColor: control.accentColor
+                SmoothUI.dark: control.SmoothUI.dark
+                radius: control.SmoothUI.radius
+                selected: true
+                keyboardFocus: control.visualFocus
+                indicatorWidth: 44
+            }
+        }
+        Loader {
+            anchors.fill: parent
+            active: control.gradientPrimary
+            sourceComponent: AccentSurface {
+                accentColor: control.accentColor
+                dark: control.SmoothUI.dark
+                radius: control.SmoothUI.radius
+                hovered: control.enabled && control.hovered
+                pressed: control.pressed
+                focused: control.visualFocus
+            }
         }
     }
 }

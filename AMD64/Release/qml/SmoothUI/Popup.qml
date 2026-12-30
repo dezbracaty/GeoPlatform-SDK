@@ -14,6 +14,7 @@ import SmoothUI.impl
 
 T.Popup {
     id: control
+    Component.onCompleted: Theme.observePopup(control)
 
     Connections {
         target: control

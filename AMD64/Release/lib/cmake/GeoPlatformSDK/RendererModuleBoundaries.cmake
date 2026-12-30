@@ -210,9 +210,10 @@ function(geoplatform_assert_renderer_library_boundaries host_target backend_targ
         foreach(_library IN LISTS _sdk_links)
             if(_library MATCHES "(^|::)(vtk|VTK|filament|Filament)" OR
                _library STREQUAL "RendererBackendVtk" OR
-               _library STREQUAL "RendererBackendFilament")
+               _library STREQUAL "RendererBackendFilament" OR
+               _library STREQUAL "FacetPaintingCore")
                 message(FATAL_ERROR
-                    "RendererBackendSDK exposes concrete backend dependency ${_library}")
+                    "RendererBackendSDK exposes implementation dependency ${_library}")
             endif()
         endforeach()
     endif()
@@ -242,18 +243,6 @@ function(geoplatform_assert_application_renderer_boundary application_target bac
     # types. This phase forbids backend implementation access from the app;
     # removing all domain-level VTK types is a separate migration.
     _geoplatform_assert_target_sources_hide_renderer_internals(${application_target} FALSE)
-endfunction()
-
-function(geoplatform_assert_registered_renderer_library_boundaries host_target)
-    get_property(_backend_targets GLOBAL PROPERTY
-        GEOPLATFORM_RENDERER_BACKEND_TARGETS)
-    if(NOT _backend_targets)
-        message(FATAL_ERROR "No registered renderer backends to validate")
-    endif()
-    foreach(_backend_target IN LISTS _backend_targets)
-        geoplatform_assert_renderer_library_boundaries(
-            ${host_target} ${_backend_target})
-    endforeach()
 endfunction()
 
 function(geoplatform_assert_registered_renderer_application_boundary application_target)

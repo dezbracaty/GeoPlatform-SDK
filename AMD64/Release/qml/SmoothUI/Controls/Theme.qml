@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Templates as T
 import SmoothUI.impl
 
 /*!
@@ -73,6 +74,20 @@ Objects {
     property int animationCurve: Easing.OutCubic
     //! \brief The primary color for accent generation
     property var primaryColor: Colors.blue
+    //! Use gradients for highlighted standard actions in this theme.
+    property bool accentGradientEnabled: false
+    //! A quieter accent for value controls while action gradients are enabled.
+    readonly property AccentColor neutralInputAccent: AccentColor {
+        normal: "#547279"
+        hoverLight: "#47666e"
+        pressedLight: "#39575e"
+        hoverDark: "#98babd"
+        pressedDark: "#73979c"
+        Component.onCompleted: {
+            dark("#547279")
+            lighter("#85a9ad")
+        }
+    }
     //! \brief The computed accent color
     property var accentColor: ofAccentColor(primaryColor)
     //! \brief The resolved color resource for the current theme
@@ -320,7 +335,94 @@ Objects {
     //! \brief Resolve theme properties for a control
     function of(control){
         var accent = ofAccentColor(control.SmoothUI.primaryColor)
-        return {res:ofDark(control.SmoothUI.dark),accentColor: accent}
+        return {res: ofDark(control.SmoothUI.dark), accentColor: accent,
+                accentGradientEnabled: Theme.accentGradientEnabled}
+    }
+
+    function gradientEnabledFor(target) {
+        return target.SmoothUI.theme?.accentGradientEnabled ?? accentGradientEnabled
+    }
+
+    function inputAccentFor(target) {
+        const theme = target.SmoothUI.theme ?? of(target)
+        return gradientEnabledFor(target) ? neutralInputAccent : theme.accentColor
+    }
+
+    //! The border of a custom range handle using the standard input role.
+    function rangeHandleStyleFor(target, hovered, pressed) {
+        const theme = target.SmoothUI.theme ?? of(target)
+        return {width: pressed ? focusBorderWidth : borderWidth,
+                color: hovered || pressed ? inputAccentFor(target).defaultBrushFor(target.SmoothUI.dark)
+                                          : theme.res.popupBorderColor}
+    }
+
+    // Keep track of the actual popup surfaces. A modal popup may block input
+    // without a visual dimmer, and focus can move within a popup or into a child.
+    property var _visiblePopupScopes: []
+
+    function observePopup(popup) {
+        popupScope.createObject(popup, {popup: popup})
+    }
+
+    function _setPopupVisible(scope, visible) {
+        const scopes = _visiblePopupScopes
+        const index = scopes.indexOf(scope)
+        if (visible && index < 0)
+            _visiblePopupScopes = scopes.concat([scope])
+        else if (!visible && index >= 0)
+            _visiblePopupScopes = scopes.filter(entry => entry !== scope)
+    }
+
+    function _containsItem(ancestor, item) {
+        for (let current = item; ancestor && current; current = current.parent) {
+            if (current === ancestor)
+                return true
+        }
+        return false
+    }
+
+    function isBehindModal(target) {
+        const window = target.Window.window
+        if (!window)
+            return false
+        let modal = null
+        let owner = null
+        const scopes = _visiblePopupScopes
+        for (const scope of scopes) {
+            if (!scope?.popup || !scope.panel || scope.window !== window)
+                continue
+            if (scope.popup.modal && (!modal || scope.popup.z >= modal.popup.z))
+                modal = scope
+            if (_containsItem(scope.panel, target))
+                owner = scope
+        }
+        if (!modal || owner === modal)
+            return false
+        // Item popups are siblings in the overlay. Follow their declared
+        // anchor to keep a popup opened from inside a modal in the foreground.
+        let anchor = owner?.popup.parent
+        for (let depth = 0; anchor && depth < scopes.length; ++depth) {
+            if (_containsItem(modal.panel, anchor))
+                return false
+            const ancestor = scopes.find(scope => scope?.window === window
+                && _containsItem(scope.panel, anchor))
+            anchor = ancestor?.popup.parent
+        }
+        return true
+    }
+
+    Component {
+        id: popupScope
+        QtObject {
+            id: scope
+            required property T.Popup popup
+            readonly property bool visible: popup?.visible ?? false
+            readonly property Item panel: popup?.contentItem?.parent ?? null
+            readonly property var window: popup?.parent ? popup.parent.Window.window : null
+            onVisibleChanged: control._setPopupVisible(scope, visible)
+            Component.onCompleted: control._setPopupVisible(scope, visible)
+            Component.onDestruction: control._setPopupVisible(scope, false)
+        }
     }
 
     //! \brief Get the AccentColor for a given primary color
@@ -333,7 +435,7 @@ Objects {
             primaryColor = Theme.primaryColor
         }
         if(primaryColor instanceof AccentColor){
-            accent = color
+            accent = primaryColor
         }else{
             var primaryColorStr = String(primaryColor)
             switch(primaryColorStr){

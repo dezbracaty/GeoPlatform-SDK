@@ -16,7 +16,7 @@ T.CheckBox {
     id: control
     SmoothUI.theme: Theme.of(control)
     //! \brief The accent color brush used for highlights and selection states.
-    property var accentColor: SmoothUI.theme.accentColor
+    property var accentColor: Theme.inputAccentFor(control)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,

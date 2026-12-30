@@ -43,6 +43,28 @@ Item {
     property real bottomPadding : 0
     //! \brief Width threshold for text elision; 0 disables elision.
     property real elideWidth: 0
+    //! \brief Bounds of the displayed label, or the icon when the label is absent.
+    readonly property rect displayedContentBounds: {
+        const layout = loader_content.item
+        if (!layout)
+            return Qt.rect(0, 0, 0, 0)
+        const label = layout.labelItem
+        const showText = label.visible && label.text !== ""
+        const item = showText ? label : layout.iconItem
+        const available = Math.max(0, label.width - label.leftPadding - label.rightPadding)
+        const width = showText ? Math.min(available, label.contentWidth) : item.width
+        let x = showText ? label.leftPadding : 0
+        let y = 0
+        for (let ancestor = item; ancestor && ancestor !== control; ancestor = ancestor.parent) {
+            x += ancestor.x
+            y += ancestor.y
+        }
+        if (showText && label.effectiveHorizontalAlignment === Text.AlignRight)
+            x += available - width
+        else if (showText && label.effectiveHorizontalAlignment === Text.AlignHCenter)
+            x += (available - width) / 2
+        return Qt.rect(x, y, width, item.height)
+    }
     // Width of the text next to the icon when it needs to wrap.
     property real wrappedTextWidth: 0
     implicitWidth: Math.ceil(internal.fullContentWidth) + control.leftPadding + control.rightPadding
@@ -133,6 +155,8 @@ Item {
     Component{
         id: comp_row
         Item{
+            property alias labelItem: label_text
+            property alias iconItem: label_icon
             width: childrenRect.width + control.leftPadding + control.rightPadding
             height: childrenRect.height + control.topPadding + control.bottomPadding
             x: control.leftPadding
@@ -141,6 +165,7 @@ Item {
                 layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
                 spacing: label_text.text === ""  ? 0 : control.spacing
                 AutoLoader{
+                    id: label_icon
                     sourceComponent: comp_icon
                     visible: control.display !== Button.TextOnly
                     anchors.verticalCenter: parent.verticalCenter
@@ -162,6 +187,8 @@ Item {
     Component{
         id: comp_column
         Item{
+            property alias labelItem: label_text
+            property alias iconItem: label_icon
             width: childrenRect.width + control.leftPadding + control.rightPadding
             height: childrenRect.height + control.topPadding + control.bottomPadding
             x: control.leftPadding
@@ -169,6 +196,7 @@ Item {
             Column{
                 spacing: label_text.text === ""  ? 0 : control.spacing
                 AutoLoader{
+                    id: label_icon
                     sourceComponent: comp_icon
                     anchors{
                         horizontalCenter: parent.horizontalCenter
@@ -187,6 +215,8 @@ Item {
     Component{
         id: comp_column_reverse
         Item{
+            property alias labelItem: label_text
+            property alias iconItem: label_icon
             width: childrenRect.width + control.leftPadding + control.rightPadding
             height: childrenRect.height + control.topPadding + control.bottomPadding
             x: control.leftPadding
@@ -203,6 +233,7 @@ Item {
                     }
                 }
                 AutoLoader{
+                    id: label_icon
                     sourceComponent: comp_icon
                     anchors{
                         horizontalCenter: parent.horizontalCenter

@@ -33,6 +33,8 @@ T.TabButton {
     width: implicitWidth
     font: Typography.body
     SmoothUI.textColor: {
+        if (control.checked && control.enabled && selection.emphasized)
+            return selection.selectedTextColor
         if(control.highlighted){
             if(!control.enabled){
                 return control.SmoothUI.theme.res.textOnAccentFillColorDisabled
@@ -71,7 +73,7 @@ T.TabButton {
         implicitWidth: 120
         implicitHeight: Theme.controlHeight
         radius: control.SmoothUI.radius
-        target: control
+        target: selection.emphasized ? null : control
         ControlBackground {
             id: control_background
             anchors.fill: parent
@@ -79,7 +81,17 @@ T.TabButton {
             target: control
             accentColor: control.accentColor
             highlighted: control.highlighted
-            visible: control.checked
+            visible: control.checked && !selection.emphasized
+        }
+        AccentDecoration {
+            id: selection
+            anchors.fill: parent
+            color: "transparent"
+            radius: control.SmoothUI.radius
+            accentColor: control.accentColor
+            selected: control.checked && control.enabled
+            keyboardFocus: control.visualFocus
+            indicatorWidth: 26
         }
         Rectangle{
             radius: control.SmoothUI.radius

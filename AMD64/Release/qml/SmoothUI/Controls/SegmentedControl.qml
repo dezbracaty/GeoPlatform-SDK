@@ -37,6 +37,7 @@ T.TabBar {
         highlight: Item {
             z: 2
             Rectangle {
+                visible: !Theme.gradientEnabledFor(control)
                 height: 3
                 radius: 1.5
                 width: 18

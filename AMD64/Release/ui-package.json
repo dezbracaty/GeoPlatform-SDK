@@ -9,8 +9,8 @@
     },
     "SmoothUI.Controls": {
       "path": "SmoothUI/Controls",
-      "qml_count": 127,
-      "qrc_sha256": "c52dcdfa34ca2d5099873e7d69c953f881b8c08c5d0b501255bafd292502a031",
+      "qml_count": 131,
+      "qrc_sha256": "d5b0a9ce994d38fa2b76a2e030d42e95cb78448ca64eeb04aef77600ebe80f49",
       "resource_qrc_sha256": "a11d679ece74b601af331fc3f0659efaadca1afd8fbd5bfe2d575b5f169f8bbb",
       "target": "SmoothUIControls"
     },
@@ -35,7 +35,7 @@
     },
     ":/qt/qml/SmoothUI/CheckBox.qml": {
       "path": "qml/SmoothUI/CheckBox.qml",
-      "sha256": "6ec021a8960e73031ef02465b8ee2b1ed3531f72df2366057f4f1f40ebf74d89"
+      "sha256": "7b05337aca9ba140ee107b36d3c9777c4d1a639919198aa3ba54491117cf8d9e"
     },
     ":/qt/qml/SmoothUI/ComboBox.qml": {
       "path": "qml/SmoothUI/ComboBox.qml",
@@ -43,7 +43,15 @@
     },
     ":/qt/qml/SmoothUI/Controls/AccentColor.qml": {
       "path": "qml/SmoothUI/Controls/AccentColor.qml",
-      "sha256": "6ebad1f29de0e84d3a10aba30ad1ff29c7f180eae92b0bd6dafb9c0597666ff2"
+      "sha256": "506761a19f6cd51e9b13b58b825bbe3630f24fb8e86d27f4a9ad30570f805ccf"
+    },
+    ":/qt/qml/SmoothUI/Controls/AccentDecoration.qml": {
+      "path": "qml/SmoothUI/Controls/AccentDecoration.qml",
+      "sha256": "78c6c61ec0d546de7a22cca3d0fae1bc10b7f319e9421bcf2bf2d210d2d881ff"
+    },
+    ":/qt/qml/SmoothUI/Controls/AccentSurface.qml": {
+      "path": "qml/SmoothUI/Controls/AccentSurface.qml",
+      "sha256": "e9df417c8be672c0a684f37d59f20d9f9278c80909cc597da011e5c339380d7a"
     },
     ":/qt/qml/SmoothUI/Controls/Acrylic.qml": {
       "path": "qml/SmoothUI/Controls/Acrylic.qml",
@@ -59,7 +67,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/AutoLoader.qml": {
       "path": "qml/SmoothUI/Controls/AutoLoader.qml",
-      "sha256": "3252fc062a6c8bdd1c5a2f2255f373c7374784590b07f0c3d004b064c8ff4b77"
+      "sha256": "81424106198c4b914897c63f6d3369ac9eae8030af638c355bb2dea2d7c10c57"
     },
     ":/qt/qml/SmoothUI/Controls/AutoSuggestBox.qml": {
       "path": "qml/SmoothUI/Controls/AutoSuggestBox.qml",
@@ -111,11 +119,15 @@
     },
     ":/qt/qml/SmoothUI/Controls/Colors.qml": {
       "path": "qml/SmoothUI/Controls/Colors.qml",
-      "sha256": "3e5c8282f273bac1f3c93006335e3b6ef53c6975519d4f218e41492dd687165b"
+      "sha256": "bd8ba55e16c66acb44aadd7981f64678bdbc4d2c37c562a3c3022ee6a9eccf18"
+    },
+    ":/qt/qml/SmoothUI/Controls/ConfirmationDialog.qml": {
+      "path": "qml/SmoothUI/Controls/ConfirmationDialog.qml",
+      "sha256": "cdec6bdfb53bcf29b5fb486fda1154ba901eb52c128f36b0e6ba23dee8760d74"
     },
     ":/qt/qml/SmoothUI/Controls/ContentDialog.qml": {
       "path": "qml/SmoothUI/Controls/ContentDialog.qml",
-      "sha256": "ef894e076043ac193fa9327cacf2bd8165219ebbdcb3c4e80f5c2b5c09ddf898"
+      "sha256": "fb6427cfed7f0d09800bf47eef52d3861a8c5882a90d4aa9cd0592b9dd703f43"
     },
     ":/qt/qml/SmoothUI/Controls/ContentPage.qml": {
       "path": "qml/SmoothUI/Controls/ContentPage.qml",
@@ -211,7 +223,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/IconLabel.qml": {
       "path": "qml/SmoothUI/Controls/IconLabel.qml",
-      "sha256": "88c03161b8cca3960904ed2b976846f0864048c21a3f6e0488507c3d3677c924"
+      "sha256": "32cfcf2a898891849635495015413d6e3093259d59aa38987206af992718c774"
     },
     ":/qt/qml/SmoothUI/Controls/InfoBadge.qml": {
       "path": "qml/SmoothUI/Controls/InfoBadge.qml",
@@ -411,15 +423,19 @@
     },
     ":/qt/qml/SmoothUI/Controls/SegmentedButton.qml": {
       "path": "qml/SmoothUI/Controls/SegmentedButton.qml",
-      "sha256": "ac741054cffafdb8b3a5a8693aa305d7ce3dcff157d33208ebde64810699cd65"
+      "sha256": "a0739bc4dae58589efa71a7940dd77054cab029218ade128c7706e1af0cd0e4b"
     },
     ":/qt/qml/SmoothUI/Controls/SegmentedControl.qml": {
       "path": "qml/SmoothUI/Controls/SegmentedControl.qml",
-      "sha256": "81a37a410b3bf42854d2b21c4792347fd3662a1cfca682ba9e3eda0ef521098c"
+      "sha256": "c113e7627674735e536ec78407ff9f05991bd50ed28b165c111c3ff0dfe535ee"
     },
     ":/qt/qml/SmoothUI/Controls/SelectionArea.qml": {
       "path": "qml/SmoothUI/Controls/SelectionArea.qml",
       "sha256": "01c1f265e7a18b2db428ba63f5cd9af4a74c024326d591aa36fad0e2c835ae18"
+    },
+    ":/qt/qml/SmoothUI/Controls/SelectionDialog.qml": {
+      "path": "qml/SmoothUI/Controls/SelectionDialog.qml",
+      "sha256": "4a74c062cb097357884ecbb9b7d04d913ecd59fe0ccd672b499ae36035289c10"
     },
     ":/qt/qml/SmoothUI/Controls/SequentialAnimation.qml": {
       "path": "qml/SmoothUI/Controls/SequentialAnimation.qml",
@@ -471,7 +487,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/StandardButton.qml": {
       "path": "qml/SmoothUI/Controls/StandardButton.qml",
-      "sha256": "cf4b72d69f9797560d540fdd6d5de3cddf14b8817c1ec60269789c95cccc4d06"
+      "sha256": "f482c7360a5166a9ca8b88d597d7ddcd90feb1e1e60122f2b9086147594c652e"
     },
     ":/qt/qml/SmoothUI/Controls/Starter.qml": {
       "path": "qml/SmoothUI/Controls/Starter.qml",
@@ -507,7 +523,7 @@
     },
     ":/qt/qml/SmoothUI/Controls/Theme.qml": {
       "path": "qml/SmoothUI/Controls/Theme.qml",
-      "sha256": "75e3af68c0f855df50fa9a2214fc59c603df4fe93a1a073b67af4bd1d9bcb4c8"
+      "sha256": "b64228f9c868fd2520a8b71cd102a39352b16f6ea43302c5e5a258f28405efb6"
     },
     ":/qt/qml/SmoothUI/Controls/TimePicker.qml": {
       "path": "qml/SmoothUI/Controls/TimePicker.qml",
@@ -571,7 +587,7 @@
     },
     ":/qt/qml/SmoothUI/Dialog.qml": {
       "path": "qml/SmoothUI/Dialog.qml",
-      "sha256": "0e0cc4a9fdcadeb2ec840b7498c900599ff65026d5cd6c70942e68f874b9a058"
+      "sha256": "29c81a53f87df17a705a0de81c65f9b53247a8142788592fb378ab99833c8081"
     },
     ":/qt/qml/SmoothUI/DialogButtonBox.qml": {
       "path": "qml/SmoothUI/DialogButtonBox.qml",
@@ -635,7 +651,7 @@
     },
     ":/qt/qml/SmoothUI/Popup.qml": {
       "path": "qml/SmoothUI/Popup.qml",
-      "sha256": "5186771ce3473bb461f6c8f7573b1d6f7b26018334a9762e9e3952c961efe1fd"
+      "sha256": "46d6790bef59d2e48ab78db656d96a0fe9291bd54d050cc80266cfab95526284"
     },
     ":/qt/qml/SmoothUI/ProgressBar.qml": {
       "path": "qml/SmoothUI/ProgressBar.qml",
@@ -655,7 +671,7 @@
     },
     ":/qt/qml/SmoothUI/RangeSlider.qml": {
       "path": "qml/SmoothUI/RangeSlider.qml",
-      "sha256": "8a06ae56b8d1b9cfe0ff25d15ddb128b9f002a197e73c6c3a3dc1caf286704bb"
+      "sha256": "e4f08a46e2791729e352f9d824aeb6edecd58d64deab401403a4394f31b2018e"
     },
     ":/qt/qml/SmoothUI/ScrollBar.qml": {
       "path": "qml/SmoothUI/ScrollBar.qml",
@@ -671,7 +687,7 @@
     },
     ":/qt/qml/SmoothUI/Slider.qml": {
       "path": "qml/SmoothUI/Slider.qml",
-      "sha256": "1b0dfb6197509be9fc0f6b1ded892ebb57f1c4513ff677d70c19c5a58712241d"
+      "sha256": "1efece0f828e9cfcf78fbe9d5dfd1b292dd549f5fc78209d457d29eb3281898a"
     },
     ":/qt/qml/SmoothUI/SpinBox.qml": {
       "path": "qml/SmoothUI/SpinBox.qml",
@@ -687,7 +703,7 @@
     },
     ":/qt/qml/SmoothUI/Switch.qml": {
       "path": "qml/SmoothUI/Switch.qml",
-      "sha256": "887de222777862ae778d73444251d900fb19c5c666dc54b92cb09eab29b591f0"
+      "sha256": "965271f9a8eece37cb03b7b05fb1096e413a15196f5e64942117378706da6ad7"
     },
     ":/qt/qml/SmoothUI/TabBar.qml": {
       "path": "qml/SmoothUI/TabBar.qml",

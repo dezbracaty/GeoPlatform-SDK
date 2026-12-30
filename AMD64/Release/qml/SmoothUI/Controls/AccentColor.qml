@@ -17,6 +17,11 @@ Objects {
     property var pressedLight: null
     property var hoverDark: null
     property var pressedDark: null
+    //! Optional light and dark gradient overrides. Each can supply normal,
+    //! hovered and pressed stops, and a focus color.
+    property var gradientLight: null
+    property var gradientDark: null
+    readonly property color gradientTextColor: "#092e31"
     //! \brief The base accent color value.
     required property var normal
     QtObject{
@@ -116,5 +121,44 @@ Objects {
         if(isDark === null || isDark === undefined) isDark = Theme.dark
         const brush = isDark ? pressedDark : pressedLight
         return brush !== null && brush !== undefined ? brush : Colors.withOpacity(defaultBrushFor(isDark),0.7)
+    }
+
+    //! Returns the three opaque stops of an opt-in highlighted gradient.
+    function gradientStopsFor(isDark, hovered, pressed) {
+        const overrides = isDark ? gradientDark : gradientLight
+        const stops = pressed ? overrides?.pressed : hovered ? overrides?.hovered : overrides?.normal
+        if (stops)
+            return stops
+
+        // Keep the gradient light enough for its dark foreground.
+        const lift = pressed ? 0.49 : hovered ? 0.62 : isDark ? 0.48 : 0.55
+        const state = pressed ? tertiaryBrushFor(isDark)
+                    : hovered ? secondaryBrushFor(isDark) : defaultBrushFor(isDark)
+        const light = Qt.rgba(1, 1, 1, lift)
+        return [
+            Qt.tint(Qt.alpha(lighter(), 1), light),
+            Qt.tint(Qt.alpha(normal, 1), light),
+            Qt.tint(Qt.alpha(state, 1), light)
+        ]
+    }
+
+    function gradientFocusFor(isDark) {
+        const overrides = isDark ? gradientDark : gradientLight
+        return overrides?.focus ?? Qt.tint(Qt.alpha(defaultBrushFor(isDark), 1),
+                                         isDark ? "#59ffffff" : "#a60c2229")
+    }
+
+    function gradientSelectionTextFor(isDark) {
+        const overrides = isDark ? gradientDark : gradientLight
+        return overrides?.selectionText ?? gradientFocusFor(isDark)
+    }
+
+    function gradientSelectionSurfaceFor(isDark, baseColor) {
+        const overrides = isDark ? gradientDark : gradientLight
+        if (overrides?.selectionSurface)
+            return overrides.selectionSurface
+        const stops = gradientStopsFor(isDark, false, false)
+        return [Qt.tint(baseColor, Qt.alpha(stops[0], 0.18)),
+                Qt.tint(baseColor, Qt.alpha(stops[2], 0.10))]
     }
 }
