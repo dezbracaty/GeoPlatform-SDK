@@ -509,7 +509,7 @@
   "qml/SmoothUIDock/SmoothUITabBar.qml": "b03044b275c401e8ebe8a697b8e6bd70e43a930d61edf83d4d059db32440fac0",
   "qml/SmoothUIDock/SmoothUITitleBar.qml": "fa15f718881dd80a2166fcdea34d785c5e11b65e3ab71b4d0cf2e837d3cb0ead",
   "qml/SmoothUIDock/qmldir": "2a4ae8578e1ebab65e8985b08a1e5a9a18f881920f279be382b3ba819e2bcc85",
-  "sdk-build.json": "77458f237a7b26119930165707bdfb87648c2a0640618c7e126fb875182483bc",
+  "sdk-build.json": "dd2a08949a47a2d58ca36f3671ff2504d54420ca859e7f37a50b10867fa6c674",
   "share/licenses/ThirdParty/SmoothUIDock/KDDockWidgets/LICENSE.GPL.txt": "f589e7b6041b47b67d3515627d6c288966741d629e031dc76ddc7e9d11a11d92",
   "share/licenses/ThirdParty/SmoothUIDock/KDDockWidgets/LICENSE.txt": "dae642f8054f6e1501c584406097ea1ecc4c7d6843852ab8c6e605906f6d6c73",
   "share/renderer/pillars_2k.hdr": "e4b5a3e432eab8104c9b8e452357655a672774516c7a36f5beab07f460588be8",
